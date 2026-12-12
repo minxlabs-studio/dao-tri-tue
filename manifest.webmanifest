@@ -1,12 +1,12 @@
 {
   "name": "Đảo Trí Tuệ: vừa chơi vừa học",
   "short_name": "Đảo Trí Tuệ",
-  "description": "Game vừa chơi vừa học cho bé 3 đến 5 tuổi cùng mèo Mướp: đếm số, màu sắc, hình khối, con vật và tiếng Anh.",
+  "description": "Game vừa chơi vừa học cho bé 3 đến 5 tuổi cùng mèo Min: đếm số, màu sắc, hình khối, con vật và tiếng Anh.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#0b6fb8",
   "theme_color": "#0b6fb8",
   "icons": [
