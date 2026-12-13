@@ -1776,7 +1776,7 @@ function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.
 function pickIsl(k){if(!islOpen(k)){jingle('no');const need=islNeed(k-1)-islCleared(k-1);return speak(`Bé cần thêm ${need} ngôi sao ở ${ISLANDS[k-1].n} để mở đảo này nhé!`)}
   S.isl=k;save();renderMap();note(660,.15);bi(ISLANDS[k].n,ISLANDS[k].en)}
 const mapL=()=>{const m=$('map');return m&&m.clientWidth>m.clientHeight*1.05};
-const mp=p=>mapL()?(innerHeight<=520?[100-p[1]+2,33+(p[0]-22)*.76]:[100-p[1]+2,25+(p[0]-22)*.84]):[p[0],20+(p[1]-18)*.8];
+const mp=p=>mapL()?(innerHeight<=520?[100-p[1]+2,41+(p[0]-22)*.68]:[100-p[1]+2,25+(p[0]-22)*.84]):[p[0],20+(p[1]-18)*.8];
 let walking=false;
 const catAt=(mc,p0)=>{const p=mp(p0),sd=p[0]<50?1:-1;mc.dataset.sd=sd;if(mapL()){mc.style.left=`calc(${p[0]}% + ${sd*15}vmin)`;mc.style.top=`calc(${p[1]}% + 4vmin)`}else{mc.style.left=`calc(${p[0]}% + ${sd*16}vmin)`;mc.style.top=`calc(${p[1]}% + 5vmin)`}};
 function goStop(id){
