@@ -1514,7 +1514,7 @@ function renderHero(){$('hero').classList.toggle('art',ILLON());const hm=$('hMin
  $('hgrid').innerHTML=MISSIONS.map((m,i)=>`<button class="hcard ${open(i)?'':'lock'} ${heroDone(i)?'done':''}" data-hm2="${i}" ${open(i)?'':'disabled'} aria-label="${m.n}"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.scene[m.sc])}')`:''}"></span><b>${i+1}</b>${heroDone(i)?'<i>⭐</i>':open(i)?'':'<i>🔒</i>'}<small>${m.n}</small></button>`).join('')
   +`<button class="hcard bonus" data-hm2="team" aria-label="Túi quà Việt Nam"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.scene[0])}')`:''}"></span><b>🎁</b><small>Túi quà Việt Nam</small></button>`
   +`<button class="hcard bonus" data-hm2="dan" aria-label="Dán hình"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.stk[0])}')`:''}"></span><b>🧩</b><small>Dán hình</small></button>`;
- setTimeout(()=>{if($('hero').classList.contains('on'))speak('Chào bé! Mình là siêu nhân Min! Bé chọn một nhiệm vụ để cùng Min giúp các bạn nhé!')},400)}
+ setTimeout(()=>{if($('hero').classList.contains('on')&&!HERO.on)speak('Chào bé! Mình là siêu nhân Min! Bé chọn một nhiệm vụ để cùng Min giúp các bạn nhé!')},400)}
 let hTok=0;
 function hScene(o){const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg').parentElement.style.setProperty('--hb',ILLON()?`url('${hU(o.bg)}')`:'none');h.classList.toggle('nobg',!ILLON());
  const hh=$('hstHero');hh.style.display=o.nohero?'none':'';hh.src=ILLON()&&!o.nohero?hU(HIMG.hero[o.pose||1]):'';hh.className='hhero '+(o.anim||'fly');
@@ -1870,7 +1870,8 @@ function renderMap(){
   if(S.pend!=null&&!$('story').classList.contains('on')){const k=S.pend;S.pend=null;save();
     if(k>=ISLANDS.length)story('Hoan hô! Bé đã tìm đủ bốn ngôi sao. Cầu vồng sáng rực rồi! Min và các bạn cảm ơn bé nhiều lắm!','🐰🐬🐘🐦<br>🌈⭐⭐⭐⭐','Tuyệt vời!',()=>speakEn('You are a star!'));
     else story(`Bé tìm được ngôi sao của ${ISLANDS[k-1].fr[1]} rồi! Cây cầu sang ${ISLANDS[k].n} đã mở. Mình đi tiếp nhé!`,`${ISLANDS[k-1].fr[0]}⭐ ➜ ${ISLANDS[k].ic}`,'Sang đảo mới!',()=>{S.isl=k;save();renderMap()})}
-  else if(S.seen.intro&&!S.seen[ii]&&!$('story').classList.contains('on')){S.seen[ii]=1;save();story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}
+  else if(S.seen.intro&&!S.seen[ii]&&!$('story').classList.contains('on')){S.seen[ii]=1;save();{const bgs=['assets/q1.webp','assets/s2.webp','assets/q2.webp','assets/q4.webp'];
+   if(ILLON())hScene({bg:bgs[ii],nohero:1,lines:I.story.split(/(?<=[!.?])\s+/),next:()=>{$('hst').classList.remove('on');speakEn(I.en)}});else story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}}
 }
 function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');SFX.pop&&SFX.pop();
   const nx=document.querySelector(`[data-stop="${f.dataset.next}"]`);
@@ -1993,7 +1994,7 @@ function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenE
 function goFull(on=true){const d=document.documentElement;try{if(on){const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}else{const x=document.exitFullscreen||document.webkitExitFullscreen;if(x&&fsOn())x.call(document)}}catch(e){}}
 const fsOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 $('playBtn').onclick=()=>{bgmOn=true;goFull();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
-  if(!S.seen.intro){show('home');playIntro(()=>renderMap())}else show('home');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
+  if(!S.seen.intro){show('home');playIntro(()=>{renderMap();if(!heroDone(0)){show('hero');setTimeout(()=>startMission(0),250)}})}else show('home');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
   };
 if(!fsOK||matchMedia('(display-mode: fullscreen)').matches)$('fsBtn').style.display='none';
 $('introBtn').onclick=e=>{e.stopPropagation();document.querySelector('#home details').open=false;playIntro()};
