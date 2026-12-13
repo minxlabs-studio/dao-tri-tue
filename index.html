@@ -1401,7 +1401,7 @@ $('zoom').onclick=e=>{if(e.target.id==='zoom')$('zoom').classList.remove('on')};
 
 /* ---------- v2: four islands, new games, Min's room ---------- */
 const ISLANDS=[
- {n:'Đảo Vườn Cây',en:'Garden Island',ic:'🍎',sea:'#7fd0f5',land:['#ffe29a','#9be07a'],fr:['🐰','bạn Thỏ','rabbit'],stops:['tao','the','to'],
+ {n:'Sơn Tinh Thủy Tinh',en:'Garden Island',ic:'🍎',sea:'#7fd0f5',land:['#ffe29a','#9be07a'],fr:['🐰','bạn Thỏ','rabbit'],stops:['tao','the','to'],
   deco:[['🌴',6,24,'sway'],['🌷',46,58,'sway'],['🍄',50,86,'sway'],['🦋',38,14,'fly'],['🐝',60,70,'fly'],['⛵',2,46,'boat']],
   story:'Ngày xưa có cây khế ra quả ngọt trong vườn nhà tranh! Chim thần bay tới ăn khế rồi hứa trả vàng! Bé cùng Min chơi thật giỏi để giúp bạn Thỏ hái khế nhé!'},
  {n:'Đảo Biển Xanh',en:'Ocean Island',ic:'🐬',sea:'#3fa9f5',land:['#ffe9b0','#ffd98a'],fr:['🐬','bạn Cá Heo','dolphin'],stops:['ao','bong','anh'],
@@ -1546,6 +1546,8 @@ function heroWon(){burst(40);jingle('win');const m=HERO.m;HERO.gi++;
  if(HERO.gi<HERO.g.length){hScene(M.mid?{bg:M.mid.bg,nohero:1,lines:M.mid.lines,next:heroPlay}:{bg:HIMG.scene[M.sc],nohero:1,lines:['Giỏi lắm! Còn một thử thách nữa!'],next:heroPlay});return}
  S.hero=S.hero||{};S.hero[m]=1;save();HERO.on=false;
  hScene({bg:HIMG.scene[M.sc],nohero:1,burst:1,lines:[...M.win,...(M.fin||(M.after?[]:['Nhiệm vụ hoàn thành! Siêu nhân Min cảm ơn bé!']))],next:()=>{const fin=()=>{$('hst').classList.remove('on');show('hero')};if(M.after)hScene({bg:M.after.bg,nohero:1,burst:1,lines:M.after.lines.concat(['Nhiệm vụ hoàn thành! Siêu nhân Min cảm ơn bé!']),next:fin});else fin()}})}
+const BEATS=[{bg:'assets/s2.webp',lines:['Nước bắt đầu rút!']},{bg:'assets/s1.webp',lines:['Sơn Tinh và dân làng cùng đắp đê giữ làng!']},{bg:'assets/q3.webp',lines:['Nước trong trở lại!','Thủy Tinh xin lỗi và trả lại mảnh sao thứ nhất!']},{bg:'assets/s3.webp',lines:['Vua Hùng mở tiệc mừng cả làng!']},{bg:'assets/s3.webp',lines:['Cả làng cùng ăn bánh chưng!','Min học được điều hay! Cả làng đoàn kết sẽ giữ được đê!']}];
+function playBeat(){if(!S.pendBeat)return;S.pendBeat=0;const b=BEATS[S.beat0||0];if(!b||!ILLON()){save();return}S.beat0=(S.beat0||0)+1;save();HERO.on=false;hScene({bg:b.bg,nohero:1,burst:S.beat0>=BEATS.length,lines:b.lines,next:()=>{$('hst').classList.remove('on')}})}
 function showTeam(){let t=$('team');if(!t){t=document.createElement('div');t.id='team';$('hero').appendChild(t)}
  t.innerHTML=`<button class="tback" data-tb="1" aria-label="Quay lại">◀</button><h3>Túi quà Việt Nam</h3><div class="tg">${MONS.map((n,i)=>`<button class="tm ${heroDone(i)?'':'lk'}" data-tm="${i}" style="${ILLON()?`background-image:url('${hU(HIMG.scene[i])}')`:''}" aria-label="${n}"><i>${heroDone(i)?GIFE[i]:'🔒'}</i>${heroDone(i)?'<small>'+n+'</small>':''}</button>`).join('')}</div>`;
  t.classList.add('on');speak('Đây là Túi quà Việt Nam!')}
@@ -1847,7 +1849,7 @@ if(REMOTE){
 /* ---------- screens ---------- */
 function show(id){if(id!=='splash')SFX.whoosh();hideHand();armHint(id==='act'?(PL<=2?3500:9000):5000);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
   if(id!=='act')try{speechSynthesis.cancel()}catch(e){}
-  if(id==='hero'){$('hst').classList.remove('on');renderHero()}if(id==='home'){renderMap();if(!$('story').classList.contains('on')&&bgmOn)setTimeout(()=>{if($('home').classList.contains('on')&&!$('story').classList.contains('on'))speak(GUIDE.home)},700)}if(id==='dict'){renderDict();setTimeout(()=>speak('Bé chạm vào hình để nghe tên tiếng Việt và tiếng Anh nhé!'),200)}if(id==='book'){renderBook();speak(GUIDE.book)}if(id==='room'){renderRoom();speak('Phòng của Min nè! Bé chọn đồ cho Min mặc nhé!')}}
+  if(id==='hero'){$('hst').classList.remove('on');renderHero()}if(id==='home'){renderMap();if(S.pendBeat)setTimeout(playBeat,500);if(!$('story').classList.contains('on')&&bgmOn)setTimeout(()=>{if($('home').classList.contains('on')&&!$('story').classList.contains('on'))speak(GUIDE.home)},700)}if(id==='dict'){renderDict();setTimeout(()=>speak('Bé chạm vào hình để nghe tên tiếng Việt và tiếng Anh nhé!'),200)}if(id==='book'){renderBook();speak(GUIDE.book)}if(id==='room'){renderRoom();speak('Phòng của Min nè! Bé chọn đồ cho Min mặc nhé!')}}
 function renderMap(){
   if(!islOpen(S.isl||0))S.isl=0;const ii=S.isl||0,I=ISLANDS[ii];const ids=I.stops,pos=islPos(ii,ids.length);mapFit();
   $('isl').innerHTML=ISLANDS.map((J,k)=>`<button style="${REMOTE?`--th:url('${ART['isl'+k]}')`:''}" class="${k===ii?'sel':''} ${islOpen(k)?'':'lock'} ${islDone(k)?'star':''}" data-isl="${k}"><span>${islOpen(k)?J.ic:'🔒'}</span>${J.n.replace('Đảo ','')}</button>`).join('');
@@ -1872,7 +1874,9 @@ function renderMap(){
     if(k>=ISLANDS.length)story('Hoan hô! Bé đã tìm đủ bốn ngôi sao. Cầu vồng sáng rực rồi! Min và các bạn cảm ơn bé nhiều lắm!','🐰🐬🐘🐦<br>🌈⭐⭐⭐⭐','Tuyệt vời!',()=>speakEn('You are a star!'));
     else story(`Bé tìm được ngôi sao của ${ISLANDS[k-1].fr[1]} rồi! Cây cầu sang ${ISLANDS[k].n} đã mở. Mình đi tiếp nhé!`,`${ISLANDS[k-1].fr[0]}⭐ ➜ ${ISLANDS[k].ic}`,'Sang đảo mới!',()=>{S.isl=k;save();renderMap()})}
   else if(S.seen.intro&&!S.seen[ii]&&!$('story').classList.contains('on')){S.seen[ii]=1;save();{const bgs=['assets/q1.webp','assets/s2.webp','assets/q2.webp','assets/q4.webp'];
-   if(ILLON())hScene({bg:bgs[ii],nohero:1,lines:I.story.split(/(?<=[!.?])\s+/),next:()=>{$('hst').classList.remove('on');speakEn(I.en)}});else story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}}
+   const PRE0=(MISSIONS[0].pre||[]).slice();const go=()=>{const p=PRE0.shift();if(p)hScene({bg:p.bg,nohero:1,lines:p.lines,next:go});else{$('hst').classList.remove('on');speak('Bé cùng Min chơi thật giỏi để giúp cả làng giữ đê nhé!',()=>speakEn(I.en))}};
+   if(ILLON()){if(ii===0)go();else hScene({bg:bgs[ii],nohero:1,lines:I.story.split(/(?<=[!.?])\s+/),next:()=>{$('hst').classList.remove('on');speakEn(I.en)}})}
+   else story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}}
 }
 function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');SFX.pop&&SFX.pop();
   const nx=document.querySelector(`[data-stop="${f.dataset.next}"]`);
@@ -1917,7 +1921,7 @@ function win(){
   $('newRank').innerHTML=(after!==before?`<div class="newrank"><span>${after[2]}</span>Danh hiệu mới: ${after[1]}</div>`:'')+(S.pend!=null?`<div class="newrank"><span>⭐</span>Tìm được ngôi sao của ${ISLANDS[islOf(cur)].fr[1]}!</div>`:'')+(ITEMS.some(it=>it[4]===cleared())?`<div class="newrank"><span>🎀</span>Phòng Min có đồ mới!</div>`:'');
   $('nextLvBtn').style.display=PL<MAXL&&PL+1<=unlocked(cur)?'':'none';
   const missing=STICKERS.filter(s=>!S.stickers.includes(s));const st=missing.length?pick(missing):pick(STICKERS);S.stickers.push(st);save();
-  $('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+(jump?2:1)}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
+  if(islOf(cur)===0&&(S.beat0||0)<BEATS.length){S.pendBeat=1}$('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+(jump?2:1)}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
 }
 let giftT=0;
 function giftReset(){const g=$('giftBox');g.style.display='';g.classList.remove('open');$('newSticker').style.display='none';clearTimeout(giftT);giftT=setTimeout(()=>{if($('reward').classList.contains('on')&&g.style.display!=='none')giftOpen()},4500)}
@@ -1995,7 +1999,7 @@ function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenE
 function goFull(on=true){const d=document.documentElement;try{if(on){const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}else{const x=document.exitFullscreen||document.webkitExitFullscreen;if(x&&fsOn())x.call(document)}}catch(e){}}
 const fsOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 $('playBtn').onclick=()=>{bgmOn=true;goFull();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
-  if(!S.seen.intro){show('home');playIntro(()=>{renderMap();if(!heroDone(0)){show('hero');setTimeout(()=>startMission(0),250)}})}else show('home');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
+  if(!S.seen.intro){show('home');playIntro(()=>renderMap())}else show('home');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
   };
 if(!fsOK||matchMedia('(display-mode: fullscreen)').matches)$('fsBtn').style.display='none';
 $('introBtn').onclick=e=>{e.stopPropagation();document.querySelector('#home details').open=false;playIntro()};
