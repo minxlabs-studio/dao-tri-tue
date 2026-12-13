@@ -1476,7 +1476,7 @@ A.viet={title:'Bé tập viết',rounds:3,
   const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');this.glyph(q,'#000');
   const d=q.getImageData(0,0,W,H).data,st=Math.max(10,Math.round(Math.min(W,H)/26)),ins=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>100;
   this.pts=[];for(let y=st/2|0;y<H;y+=st)for(let x=st/2|0;x<W;x+=st)if(ins(x,y))this.pts.push({x,y,hit:false});
-  this.rad=st*1.6;this.draw();
+  this.rad=st*2.6;this.draw();
   let down=false,last=null;const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
   cv.onpointerdown=e=>{if(this.lock)return;down=true;cv.setPointerCapture(e.pointerId);last=pos(e);this.ink(last,last)};
   cv.onpointermove=e=>{if(!down||this.lock)return;const p=pos(e);this.ink(last,p);last=p};
@@ -1492,9 +1492,9 @@ A.viet={title:'Bé tập viết',rounds:3,
  done(){return this.pts.filter(p=>p.hit).length/Math.max(1,this.pts.length)},
  mark(){const f=this.done();$('tpg').style.width=Math.round(f*100)+'%';const nx=this.pts.find(p=>!p.hit),t=$('tgo');if(nx&&t){t.style.left=nx.x+'px';t.style.top=nx.y+'px'}},
  check(end){if(this.lock)return;const f=this.done();
-  if(f>=.86){this.lock=true;const it=this.it;burst(30);jingle('ok');mood('happy','hop');sparkle($('tbox'));
+  if(f>=.62||(end&&f>=.5)){this.lock=true;const it=this.it;burst(30);jingle('ok');mood('happy','hop');sparkle($('tbox'));
     bi(`${praise()} Bé viết ${it[1]} đẹp quá! Tiếng Anh là:`,it[2],()=>{if(++this.r>=this.rounds)win();else this.round()})}
-  else if(end&&f>.4&&!this.half){this.half=1;speak('Bé tô tiếp phần còn lại nhé!')}},
+  else if(end&&f>.25&&!this.half){this.half=1;speak('Bé tô tiếp phần còn lại nhé!')}},
  target(){return !this.lock&&$('tgo')}};
 ISLANDS[0].stops.push('viet');
 
