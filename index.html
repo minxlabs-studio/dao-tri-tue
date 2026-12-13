@@ -1522,7 +1522,7 @@ function hScene(o){const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg'
  const cl=$('hstCl');if(o.cloud!=null&&ILLON()){cl.src=hU(HIMG.cloud[o.cloud]);cl.style.display=''}else cl.style.display='none';
  if(!o.nohero){h.classList.remove('intro');$('hstDots').innerHTML=''}
  $('hstT').textContent=o.lines.join(' ');h.classList.add('on');$('hstGo').classList.remove('ready');
- let k=0;const tk=++hTok;const nx=()=>{if(!h.classList.contains('on')||tk!==hTok)return;if(k>=o.lines.length){$('hstGo').classList.add('ready');return}speak(o.lines[k++],()=>setTimeout(nx,250))};setTimeout(nx,500);
+ let k=0;const tk=++hTok;const nx=()=>{if(!h.classList.contains('on')||tk!==hTok)return;if(k>=o.lines.length){$('hstGo').classList.add('ready');setTimeout(()=>{if(h.classList.contains('on')&&tk===hTok)$('hstGo').click()},o.burst?2200:900);return}speak(o.lines[k++],()=>setTimeout(nx,250))};setTimeout(nx,500);
  HERO.next=o.next;if(o.burst)setTimeout(()=>{burst(60);jingle('win')},300)}
 const INTRO=[
  {bg:'062755_ae23102b-5046-4b90-860e-38d8d02e9e96',lines:['Ngày xửa ngày xưa, thời vua Hùng dựng nước, có một ngôi làng nhỏ bên sông Hồng.','Ở đó có một chú mèo cam tên là Min.']},
