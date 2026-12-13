@@ -545,6 +545,19 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .mc .cnt.c5 i{width:31%;height:42%;font-size:calc(var(--cw,90px)*.25)}
 .mc .shd{font-size:calc(var(--cw,90px)*.62)}
 .mc .emo{position:static!important;transform:none!important;box-shadow:none!important;font-size:calc(var(--cw,90px)*.62)}
+.rnds{display:flex;gap:6px;justify-content:center;flex:none}
+.rnds i{width:clamp(28px,5vmin,40px);height:clamp(28px,5vmin,40px);border-radius:50%;display:grid;place-items:center;font:800 clamp(14px,2.6vmin,20px) "Baloo 2";font-style:normal;background:#ffffffb0;color:#8a96a8;border:3px solid #fff}
+.rnds i.now{background:#ffd166;color:#7a4a00;animation:breathe 1.6s ease-in-out infinite}
+.rnds i.on{background:#fff3c4;border-color:#ffb703;font-size:clamp(16px,3vmin,22px)}
+.mem .mc .fr{flex-direction:column;align-content:center}
+.mc .fr:has(.cw)>*:first-child{max-height:72%}
+.mem .mc .fr:has(.cw) .hfi{height:70%;width:auto;max-width:88%}
+.mc .fr:has(.cw) .emo,.mc .fr:has(.cw) .shd{font-size:calc(var(--cw,90px)*.48);height:70%}
+.mc .fr:has(.cw) .num{font-size:calc(var(--cw,90px)*.52)}
+.mc .cw{position:absolute;left:4px;right:4px;bottom:5%;font:800 clamp(12px,calc(var(--cw,90px)*.16),24px)/1 "Baloo 2";font-style:normal;color:#1d6fb8;text-align:center;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cdown{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);z-index:40;font:800 min(42vmin,260px)/1 "Baloo 2";color:#ff7a00;-webkit-text-stroke:6px #fff;text-shadow:0 10px 0 #ffd166,0 14px 30px #0003;pointer-events:none}
+#cdown.go{animation:cdPop .9s ease-out forwards}
+@keyframes cdPop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.85);opacity:0}}
 </style>
 </head>
 <body>
@@ -1181,7 +1194,7 @@ const islOpen=i=>i===0||islCleared(i-1)>=islNeed(i-1);
 const islDone=i=>islCleared(i)>=islNeed(i);
 STOPS.push({id:'the',n:'Lật thẻ',ic:'🐾',c:'#3d5adf'},{id:'bong',n:'Bóng bay',ic:'🎈',c:'#ff5a8a'},{id:'nha',n:'Nhà của thú',ic:'🏡',c:'#8a5a2b'},{id:'mau',n:'Xếp màu',ic:'🧺',c:'#f08c00'});
 Object.assign(LVINFO,{
- the:['3 cặp thẻ','4 cặp thẻ','6 cặp + tìm bóng','Tìm bóng, đếm số','8 cặp, bóng, số'],
+ the:['5 vòng, 2–4 cặp','5 vòng, có tìm bóng','6 vòng, bóng và số','6 vòng, đến 7 cặp','7 vòng, đến 8 cặp'],
  bong:['Bóng 2 màu','Bóng 3 màu','Số 1 đến 5','Số 1 đến 10','Nghe màu tiếng Anh'],
  nha:['2 ngôi nhà','3 ngôi nhà','4 ngôi nhà','Nhiều con vật hơn','6 con vật liền'],
  mau:['2 giỏ màu','3 giỏ màu','4 giỏ màu','Nhiều đồ hơn','5 giỏ màu']});
@@ -1212,20 +1225,26 @@ let storyNext=null;
 // 8. Memory cards
 A.the={title:'Lật thẻ tìm cặp',rounds:2,
  TH:[[0,1,2,6,10,11,15,16,19,22,27,28,29,30,31,39],[3,9,12,13,18,23,24,25,26],[4,5,7,8,14,17,20,21,32,33,34,35,36,37,38]],
- CFG:[null,[['same',3,3000],['same',3,2600]],[['same',4,2600],['same',4,2400]],[['same',6,2600],['shadow',3,0]],[['shadow',4,0],['count',3,0]],[['same',8,3000],['shadow',5,0],['count',4,0]]],
+ CFG:[null,[['same',2,3000],['same',3,3000],['same',3,2600],['shadow',2,2600],['same',4,2600]],
+  [['same',4,2600],['same',4,2400],['shadow',3,0],['count',2,0],['same',5,2400]],
+  [['same',5,2400],['shadow',3,0],['same',6,2400],['count',3,0],['shadow',4,0],['same',6,2000]],
+  [['shadow',4,0],['count',3,0],['same',6,2000],['shadow',5,0],['count',4,0],['same',7,2000]],
+  [['same',6,2000],['shadow',5,0],['count',4,0],['same',8,2400],['shadow',6,0],['count',5,0],['same',8,2000]]],
  start(){this.r=0;this.rounds=this.CFG[PL].length;this.th=rnd(0,2);this.round()},
  round(){const [mode,pairs,peek]=this.CFG[PL][this.r];this.mode=mode;this.pairs=pairs;this.th=(this.th+1)%3;
   const pool=shuffle(this.TH[mode==='shadow'?0:this.th].map(i=>EN[i]));const cards=[];
   if(mode==='count'){const nums=shuffle([1,2,3,4,5].slice(0,Math.max(pairs,PL===5?5:4))).slice(0,pairs);
-    nums.forEach((n,j)=>{const w=pool[j];cards.push({k:n,w,n,html:`<b class="num">${n}</b>`},{k:n,w,n,html:`<span class="cnt c${n}">${Array(n).fill(w[0]).map(x=>`<i>${x}</i>`).join('')}</span>`})})}
-  else pool.slice(0,pairs).forEach((w,j)=>cards.push({k:j,w,html:mode==='shadow'?`<span class="emo">${w[0]}</span>`:pic(w[0],w[1])},{k:j,w,html:mode==='shadow'?`<span class="shd">${w[0]}</span>`:pic(w[0],w[1])}));
-  this.cards=shuffle(cards);this.open=[];this.got=0;this.lock=true;this.miss=0;
-  $('stage').innerHTML=`<div class="memw"><div class="prog memp">${'<i></i>'.repeat(pairs)}</div><div class="mem" id="mem">${this.cards.map((c,i)=>`<button class="mc ${peek?'up':''}" data-mc="${i}" aria-label="thẻ"><span class="bk">${ILLON()?illImg(ILL.min[0],'bkmin'):'⭐'}</span><span class="fr">${c.html}</span></button>`).join('')}</div></div>`;
+    nums.forEach((n,j)=>{const w=pool[j];cards.push({k:n,w,n,html:`<b class="num">${n}</b><em class="cw">${NUM_EN[n]}</em>`},{k:n,w,n,html:`<span class="cnt c${n}">${Array(n).fill(w[0]).map(x=>`<i>${x}</i>`).join('')}</span>`})})}
+  else pool.slice(0,pairs).forEach((w,j)=>cards.push({k:j,w,html:(mode==='shadow'?`<span class="emo">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`},{k:j,w,html:(mode==='shadow'?`<span class="shd">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`}));
+  this.cards=shuffle(cards);this.open=[];this.got=0;this.lock=true;this.miss=0;const tok=this.tok=(this.tok||0)+1;{const o=$('cdown');o&&o.remove()}
+  $('stage').innerHTML=`<div class="memw"><div class="rnds">${Array.from({length:this.rounds},(_,k)=>`<i class="${k<this.r?'on':k===this.r?'now':''}">${k<this.r?'⭐':k+1}</i>`).join('')}</div><div class="prog memp">${'<i></i>'.repeat(pairs)}</div><div class="mem" id="mem">${this.cards.map((c,i)=>`<button class="mc ${peek?'up':''}" data-mc="${i}" aria-label="thẻ"><span class="bk">${ILLON()?illImg(ILL.min[0],'bkmin'):'⭐'}</span><span class="fr">${c.html}</span></button>`).join('')}</div></div>`;
   memFit();setTimeout(memFit,380);setTimeout(memFit,900);mood('idle');
   const go=()=>{this.lock=false;if(mode==='shadow')talk('Bé tìm hình và cái bóng của nó nhé! Chạm vào một thẻ để lật.',null,'Tìm hình và cái bóng!');
    else if(mode==='count')talk('Bé đếm số hình trên thẻ, rồi tìm thẻ số giống vậy nhé!',null,'Đếm hình, tìm số!');
    else talk('Bé lật hai thẻ giống nhau nhé! Chạm vào một thẻ để lật.',null,'Tìm 2 thẻ giống nhau!')};
-  if(peek){talk('Bé nhìn thật kỹ nhé! Min sắp úp thẻ lại rồi đó.',()=>setTimeout(()=>{if(cur!=='the')return;document.querySelectorAll('.mc').forEach((x,i)=>setTimeout(()=>x.classList.remove('up'),i*40));note(520,.1);setTimeout(go,500)},Math.max(600,peek-1800)),'Nhìn kỹ nhé! 👀')}
+  if(peek){const flip=()=>{if(cur!=='the'||tok!==this.tok)return;document.querySelectorAll('.mc').forEach((x,i)=>setTimeout(()=>x.classList.remove('up'),i*40));note(520,.1);setTimeout(go,500)};
+   const cd=k=>{if(cur!=='the'||tok!==this.tok)return;const o=$('cdown');if(!k){o&&o.remove();return flip()}let el=o;if(!el){el=document.createElement('div');el.id='cdown';$('stage').appendChild(el)}el.textContent=k;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');note(440+(4-k)*120,.14,'square',.1);$('say').textContent=k+'…';speak(NUMS[k]);setTimeout(()=>cd(k-1),950)};
+   talk('Bé nhìn thật kỹ nhé! Min sắp úp thẻ lại rồi đó.',()=>setTimeout(()=>cd(3),Math.max(300,peek-2600)),'Nhìn kỹ nhé! 👀')}
   else go()},
  tap(b){const i=+b.dataset.mc;if(this.lock||b.classList.contains('up'))return;b.classList.add('up');note(700,.12);const c=this.cards[i];this.open.push(i);
   const en=this.mode==='count'?NUM_EN[c.n]:c.w[1];enChip(en);
@@ -1235,7 +1254,7 @@ A.the={title:'Lật thẻ tìm cặp',rounds:2,
     const pi=document.querySelectorAll('.memp i')[this.got-1];if(pi)pi.classList.add('on');
     jingle('ok');mood('happy','hop');const done=this.got>=this.pairs;if(done)burst(30);this.lock=done;
     const vi=this.mode==='count'?`Số ${NUMS[c.n]}!`:this.mode==='shadow'?`${cap(c.w[2])}! Đúng là cái bóng rồi!`:`${cap(c.w[2])}!`;
-    bi(`${vi} ${done?praise():'Giống nhau rồi!'}`,en,()=>{if(done){if(++this.r>=this.rounds)win();else this.round()}})}
+    bi(`${vi} ${done?praise():'Giống nhau rồi!'}`,en,()=>{if(done){if(++this.r>=this.rounds)win();else{const ri=document.querySelectorAll('.rnds i')[this.r-1];if(ri){ri.className='on';ri.textContent='⭐';sparkle(ri)}jingle('pop');talk('Thêm một bài nữa nhé!',()=>{if(cur==='the')this.round()},'Thêm một vòng nữa! ⭐')}}})}
   else{this.lock=true;this.miss++;speakEn(en);setTimeout(()=>{document.querySelectorAll(`[data-mc="${a}"],[data-mc="${d}"]`).forEach(x=>x.classList.remove('up'));this.lock=false;mood('idle')},1200)}},
  target(){if(this.lock)return null;const up=[...document.querySelectorAll('.mc.up:not(.ok)')];
   if(up.length===1){const i=+up[0].dataset.mc,k=this.cards[i].k;const j=this.cards.findIndex((x,m)=>x.k===k&&m!==i);return document.querySelector(`[data-mc="${j}"]`)}
@@ -1566,6 +1585,15 @@ function win(){
 function renderBook(){$('page').innerHTML=STICKERS.map(s=>`<div class="sl ${S.stickers.includes(s)?'has':'empty'}">${s}</div>`).join('')}
 
 /* ---------- events ---------- */
+// A child often rests one finger on the screen; browsers then skip the click for the other finger.
+const TD={};let tSup=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;TD[e.pointerId]={x:e.clientX,y:e.clientY,multi:Object.keys(TD).length>0}},true);
+document.addEventListener('pointercancel',e=>{delete TD[e.pointerId]},true);
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const d=TD[e.pointerId];delete TD[e.pointerId];
+  if(!d||!d.multi||Math.hypot(e.clientX-d.x,e.clientY-d.y)>30)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest('button,[data-r]');if(!b||b.disabled)return;
+  tSup={b,t:Date.now()};b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))},true);
+document.addEventListener('click',e=>{if(e.isTrusted&&tSup&&Date.now()-tSup.t<700&&tSup.b.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener('click',e=>{
   if(!viVoice)findVoice();
   const r=e.target.closest('[data-r]');if(r&&cur==='to'&&$('act').classList.contains('on'))return A.to.fill(r);
