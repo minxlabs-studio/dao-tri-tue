@@ -1525,10 +1525,10 @@ function hScene(o){const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg'
  let k=0;const tk=++hTok;const nx=()=>{if(!h.classList.contains('on')||tk!==hTok)return;if(k>=o.lines.length){$('hstGo').classList.add('ready');return}speak(o.lines[k++],()=>setTimeout(nx,250))};setTimeout(nx,500);
  HERO.next=o.next;if(o.burst)setTimeout(()=>{burst(60);jingle('win')},300)}
 const INTRO=[
- {bg:'062755_ae23102b-5046-4b90-860e-38d8d02e9e96',lines:['Ngày xửa ngày xưa có một ngôi làng nhỏ bên dòng sông.','Ở đó có một chú mèo cam tên là Min.']},
- {bg:'062756_ce6855fb-3f94-4477-8cf5-dbed76b38327',lines:['Viên Ngọc Ánh Sáng giữ cho cả làng luôn vui vẻ.']},
- {bg:'assets/q6.webp',lines:['Một đêm giông bão Vua Mây Đen bay tới!','Hắn làm vỡ Viên Ngọc thành sáu mảnh sao!','Sáu mảnh sao rơi vào sáu truyện cổ tích.']},
- {bg:'assets/title.webp',lines:['Min đeo mặt nạ xanh và áo choàng đỏ.','Min nhảy lên lưng Chim Đại Bàng!','Siêu nhân Min xuất phát!','Bé cùng Min đi tìm các mảnh sao nhé!']}];
+ {bg:'062755_ae23102b-5046-4b90-860e-38d8d02e9e96',lines:['Ngày xửa ngày xưa, thời vua Hùng dựng nước, có một ngôi làng nhỏ bên sông Hồng.','Ở đó có một chú mèo cam tên là Min.']},
+ {bg:'062756_ce6855fb-3f94-4477-8cf5-dbed76b38327',lines:['Làng có Viên Ngọc Ánh Sáng, giữ cho cả làng luôn bình yên.']},
+ {bg:'assets/q6.webp',lines:['Một đêm giông bão, Mây Đen bay tới!','Hắn làm vỡ Viên Ngọc thành sáu mảnh sao!','Sáu mảnh sao rơi vào sáu truyện cổ tích.']},
+ {bg:'assets/title.webp',lines:['Min đeo mặt nạ xanh và áo choàng đỏ.','Siêu nhân Min lên đường!','Bé cùng Min đi tìm các mảnh sao nhé!']}];
 function playIntro(done){let i=0;const pg=()=>{if(i>=INTRO.length){$('hst').classList.remove('on','intro');$('hstDots').innerHTML='';S.seen.intro=1;save();done&&done();return}
   const o=INTRO[i++];hScene({bg:o.bg,nohero:1,lines:o.lines,burst:i===INTRO.length,next:pg});$('hstDots').innerHTML=INTRO.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')};
  $('hst').classList.add('intro');pg()}
