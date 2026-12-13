@@ -1993,7 +1993,7 @@ if(matchMedia('(display-mode: standalone)').matches)$('installBox').style.displa
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const em=['⭐','✨','💛'];for(let i=0;i<4;i++){const d=document.createElement('span');d.className='tapsp';d.textContent=em[i%3];d.style.left=e.clientX-6+'px';d.style.top=e.clientY-6+'px';
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
-if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&document.querySelector('#splash.on')){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 $('splashCat').innerHTML=cat('happy');armHint(2500);
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function goFull(on=true){const d=document.documentElement;try{if(on){const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}else{const x=document.exitFullscreen||document.webkitExitFullscreen;if(x&&fsOn())x.call(document)}}catch(e){}}
