@@ -1216,7 +1216,7 @@ A.the={title:'Lật thẻ tìm cặp',rounds:2,
   else pool.slice(0,pairs).forEach((w,j)=>cards.push({k:j,w,html:pic(w[0],w[1])},{k:j,w,html:mode==='shadow'?`<span class="shd">${pic(w[0],w[1])}</span>`:pic(w[0],w[1])}));
   this.cards=shuffle(cards);this.open=[];this.got=0;this.lock=true;this.miss=0;
   $('stage').innerHTML=`<div class="memw"><div class="prog memp">${'<i></i>'.repeat(pairs)}</div><div class="mem" id="mem">${this.cards.map((c,i)=>`<button class="mc ${peek?'up':''}" data-mc="${i}" aria-label="thẻ"><span class="bk">${ILLON()?illImg(ILL.min[0],'bkmin'):'⭐'}</span><span class="fr">${c.html}</span></button>`).join('')}</div></div>`;
-  memFit();mood('idle');
+  memFit();setTimeout(memFit,380);setTimeout(memFit,900);mood('idle');
   const go=()=>{this.lock=false;if(mode==='shadow')talk('Bé tìm hình và cái bóng của nó nhé! Chạm vào một thẻ để lật.',null,'Tìm hình và cái bóng!');
    else if(mode==='count')talk('Bé đếm số hình trên thẻ, rồi tìm thẻ số giống vậy nhé!',null,'Đếm hình, tìm số!');
    else talk('Bé lật hai thẻ giống nhau nhé! Chạm vào một thẻ để lật.',null,'Tìm 2 thẻ giống nhau!')};
