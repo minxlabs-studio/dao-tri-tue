@@ -1745,8 +1745,8 @@ function renderMap(){
   mapArt(ii);music(ii);
   const minL=Math.min(...ids.map(id=>unlocked(id)));
   {const ni=Math.max(0,ids.findIndex(id=>unlocked(id)===minL)),np=mp(pos[ni]),ai0=Math.max(0,ids.indexOf(S.atId)),f=$('friend');
-   let sd=mapL()?(np[1]<50?1:-1):(np[0]<50?1:-1);if(ai0===ni)sd=-sd;
-   if(mapL()){f.style.left=np[0]+'%';f.style.top=`calc(${np[1]}% + ${sd*15}vmin)`}else{f.style.left=`calc(${np[0]}% + ${sd*17}vmin)`;f.style.top=`calc(${np[1]}% + 3vmin)`}
+   let sd=np[0]<50?1:-1;if(ai0===ni)sd=-sd;
+   if(mapL()){f.style.left=`calc(${np[0]}% + ${sd*15}vmin)`;f.style.top=`calc(${np[1]}% + 3vmin)`}else{f.style.left=`calc(${np[0]}% + ${sd*17}vmin)`;f.style.top=`calc(${np[1]}% + 3vmin)`}
    f.dataset.next=ids[ni];f.setAttribute('aria-label','Hỏi '+I.fr[1]);
    f.innerHTML=(REMOTE&&ART['fr'+ii]?`<img src="${ART['fr'+ii]}" alt="" draggable="false" onerror="this.outerHTML='<div class=fe>${I.fr[0]}</div>'">`:`<div class="fe">${I.fr[0]}</div>`)+`<span class="need">${islDone(ii)?'⭐':'💬'}</span>`}
   $('stops').innerHTML=ids.map((id,i)=>{const s=STOPS.find(x=>x.id===id),u=unlocked(id);return `<button class="stop ${u===minL&&u<=MAXL?'next':''}" data-stop="${id}" style="left:${mp(pos[i])[0]}%;top:${mp(pos[i])[1]}%;--c:${s.c};--dl:${i*.12}s">${u>MAXL?'<span class="crown">👑</span>':''}<span class="ic">${stopIc(s)}</span><b>${s.n}</b><span class="lvd">${Array.from({length:MAXL},(_,k)=>`<i class="${k<u-1?'on':''}"></i>`).join('')}</span></button>`}).join('');
@@ -1772,7 +1772,7 @@ function pickIsl(k){if(!islOpen(k)){jingle('no');const need=islNeed(k-1)-islClea
 const mapL=()=>{const m=$('map');return m&&m.clientWidth>m.clientHeight*1.05};
 const mp=p=>mapL()?[100-p[1]+2,25+(p[0]-22)*.84]:[p[0],20+(p[1]-18)*.8];
 let walking=false;
-const catAt=(mc,p0)=>{const p=mp(p0),sd=mapL()?(p[1]<50?1:-1):(p[0]<50?1:-1);mc.dataset.sd=sd;if(mapL()){mc.style.left=p[0]+'%';mc.style.top=`calc(${p[1]}% + ${sd*14}vmin)`}else{mc.style.left=`calc(${p[0]}% + ${sd*16}vmin)`;mc.style.top=`calc(${p[1]}% + 5vmin)`}};
+const catAt=(mc,p0)=>{const p=mp(p0),sd=p[0]<50?1:-1;mc.dataset.sd=sd;if(mapL()){mc.style.left=`calc(${p[0]}% + ${sd*15}vmin)`;mc.style.top=`calc(${p[1]}% + 4vmin)`}else{mc.style.left=`calc(${p[0]}% + ${sd*16}vmin)`;mc.style.top=`calc(${p[1]}% + 5vmin)`}};
 function goStop(id){
   if(walking)return;const ids=ISLANDS[S.isl||0].stops,i=ids.indexOf(id),pos=ISL_POS[ids.length][i],s=STOPS.find(x=>x.id===id);const mc=$('mapCat');
   const enter=()=>{walking=false;mc.classList.remove('walk');open(id)};
