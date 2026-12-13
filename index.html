@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b6fb8">
 <meta name="description" content="Game vừa chơi vừa học cho bé 3 đến 5 tuổi: đếm số, màu sắc, hình khối, con vật và tiếng Anh cùng mèo Min.">
-<meta property="og:title" content="Đảo Trí Tuệ: bé vừa chơi vừa học cùng mèo Min">
+<meta property="og:title" content="Mèo Min phiêu lưu ký: bé vừa chơi vừa học cùng mèo Min">
 <meta property="og:description" content="Đếm số, màu sắc, hình khối, con vật và tiếng Anh cho bé mẫu giáo. Không cần biết đọc.">
 <meta property="og:image" content="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,10 +13,10 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Đảo Trí Tuệ">
+<meta name="apple-mobile-web-app-title" content="Mèo Min">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Đảo Trí Tuệ</title>
-<meta name="claude:search" content="Đảo Trí Tuệ là trò chơi học tập cho bé mẫu giáo khoảng 3 đến 5 tuổi, không cần biết đọc. Chú mèo Min dẫn bé đi qua bản đồ đảo với bảy khu: hái táo đếm số, học tiếng Anh bằng nghe và nối cặp, cho mèo ăn cá đúng màu, trốn tìm con vật, xếp hình thành nhà và ô tô, đàn con vật và tô màu. Có giọng đọc tiếng Việt, nút to, không đếm giờ, nhận hình dán vào sổ.">
+<title>Mèo Min phiêu lưu ký</title>
+<meta name="claude:search" content="Mèo Min phiêu lưu ký là trò chơi học tập cho bé mẫu giáo khoảng 3 đến 5 tuổi, không cần biết đọc. Chú mèo Min dẫn bé đi qua bản đồ đảo với bảy khu: hái táo đếm số, học tiếng Anh bằng nghe và nối cặp, cho mèo ăn cá đúng màu, trốn tìm con vật, xếp hình thành nhà và ô tô, đàn con vật và tô màu. Có giọng đọc tiếng Việt, nút to, không đếm giờ, nhận hình dán vào sổ.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#0b6fb8,#0a2f57);--sea2:light-dark(#1d8fe0,#0e4479);--sand:#ffd166;--coral:#ff5a5f;--leaf:#2bb673;--cat:#ff9f43;
@@ -376,7 +376,11 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .mc .bk{background:linear-gradient(135deg,#ff9f43,#ffd166);border-radius:18px}
 /* splash */
 #splash{min-height:100vh;background:linear-gradient(180deg,#5ec8ff,#bdeeff) center/cover;position:relative;justify-content:flex-end;align-items:center;text-align:center;padding:20px 16px max(40px,env(safe-area-inset-bottom))}
-#splash.art{background-image:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,40,80,.35)),var(--title)}
+#splash.art{background-image:linear-gradient(180deg,rgba(0,40,80,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,40,80,.35)),var(--title);background-size:cover;background-position:center}
+#splash{justify-content:center!important}#splash .ttl{top:max(4vh,env(safe-area-inset-top))}
+#splash h1{line-height:1.02}
+#splash #playBtn{position:absolute;left:50%;top:auto;bottom:max(7vh,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;animation:pulseC 1.4s ease-in-out infinite}
+@keyframes pulseC{50%{transform:translateX(-50%) scale(1.07)}}
 #splash .ttl{position:absolute;top:max(5vh,env(safe-area-inset-top));left:0;right:0;padding:0 12px}
 #splash h1{font-size:clamp(40px,11vw,72px);color:#fff;text-shadow:0 4px 0 #ff7a45,0 8px 0 #1a7fc0,0 12px 24px rgba(0,0,0,.3);animation:bob 3s ease-in-out infinite}
 #splash .sub{display:inline-block;margin-top:10px;background:#fff;color:#1a5f99;border-radius:99px;padding:4px 16px;font:800 clamp(16px,4vw,20px) "Baloo 2";box-shadow:0 4px 0 #0002}
@@ -682,13 +686,13 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 <body>
 
 <section id="splash" class="on">
-  <div class="ttl"><h1>Đảo Trí Tuệ</h1><span class="sub">Hành trình của mèo Min</span></div>
+  <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
 </section>
 
 <section id="home"><div class="wrap">
-  <div class="top"><img id="muop" alt="Mèo Min"><h1>Đảo Trí Tuệ</h1>
+  <div class="top"><img id="muop" alt="Mèo Min"><h1>Mèo Min phiêu lưu ký</h1>
     <div class="inav"><button class="chip nav" id="islPrev" aria-label="Đảo trước">◀</button><div class="ipill"><b id="islName2"></b><small id="rankMini"></small></div><button class="chip nav" id="islNext" aria-label="Đảo sau">▶</button></div>
     <button class="chip" id="parBtn" aria-label="Dành cho bố mẹ (giữ để mở)"><span class="pring"></span>⚙️</button></div>
   <div class="hg"><div class="s1"><div class="rank" id="rank"></div>
@@ -1736,7 +1740,7 @@ function mapArt(i){const m=$('map'),u=ART['isl'+i];if(!REMOTE||!u){m.classList.r
   if(artOK[u]===false)return;const im=new Image();im.onload=()=>{artOK[u]=true;set()};im.onerror=()=>{artOK[u]=false};im.src=u}
 if(REMOTE){
   const cb=new Image();cb.onload=()=>{document.documentElement.style.setProperty('--cb',`url("${ART.cardback}")`);document.documentElement.classList.add('hascb')};cb.src=ART.cardback;
-  const ti=new Image();ti.onload=()=>{$('splash').style.setProperty('--title',`url("${ART.title}")`);$('splash').classList.add('art')};ti.src=ART.title;
+  const SPB='https://d8j0ntlcm91z4.cloudfront.net/user_3CyzP6kG4W5GF3IVvyzZbp8nyMD/hf_20261213_085116_';const spU=()=>SPB+(innerWidth>innerHeight*1.15?'508fbbcd-4670-41e1-a9f0-c017cfd5728e':'708759ae-5845-4b37-bf86-a92c30978067')+'.png';const spSet=()=>{const u=spU(),ti=new Image();ti.onload=()=>{$('splash').style.setProperty('--title',`url("${u}")`);$('splash').classList.add('art')};ti.src=u};spSet();addEventListener('resize',()=>{if($('splash').classList.contains('on'))spSet()});
 }
 /* ---------- screens ---------- */
 function show(id){if(id!=='splash')SFX.whoosh();hideHand();armHint(id==='act'?(PL<=2?3500:9000):5000);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
