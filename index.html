@@ -1891,7 +1891,7 @@ let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').style.display=''});
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$('installBtn').style.display='none'};
 if(matchMedia('(display-mode: standalone)').matches)$('installBox').style.display='none';
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.querySelector('#act.on')){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 $('splashCat').innerHTML=cat('happy');armHint(2500);
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function goFull(on=true){const d=document.documentElement;try{if(on){const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}else{const x=document.exitFullscreen||document.webkitExitFullscreen;if(x&&fsOn())x.call(document)}}catch(e){}}
