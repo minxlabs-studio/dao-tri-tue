@@ -670,7 +670,13 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 #home .tab.on{background:#ffd166;box-shadow:0 5px 0 #e09a00}
 #home details{top:calc(max(8px,env(safe-area-inset-top)) + 80px)!important}
 #home details .vb{min-height:56px}
-@media (orientation:landscape) and (max-height:520px){#home .tab{min-height:64px}#home .tab b{display:none}#home .top{display:flex!important}}
+@media (orientation:landscape) and (max-height:520px){
+ #home .top{display:flex!important;padding-right:calc(max(8px,env(safe-area-inset-right)) + 84px)!important}
+ #home .inav{justify-content:flex-start}
+ #home .tabs{left:auto;top:0;width:auto;flex-direction:column;justify-content:center;gap:5px;padding:6px max(8px,env(safe-area-inset-right)) 6px 8px;background:linear-gradient(90deg,transparent,rgba(8,60,110,.3) 40%)}
+ #home .tab{min-height:64px;width:72px;flex:none;border-radius:20px}#home .tab b{display:none}
+ #home #parBtn{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}
+ #home .stop{width:clamp(76px,22vh,96px)!important}}
 </style>
 </head>
 <body>
@@ -1770,7 +1776,7 @@ function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.
 function pickIsl(k){if(!islOpen(k)){jingle('no');const need=islNeed(k-1)-islCleared(k-1);return speak(`Bé cần thêm ${need} ngôi sao ở ${ISLANDS[k-1].n} để mở đảo này nhé!`)}
   S.isl=k;save();renderMap();note(660,.15);bi(ISLANDS[k].n,ISLANDS[k].en)}
 const mapL=()=>{const m=$('map');return m&&m.clientWidth>m.clientHeight*1.05};
-const mp=p=>mapL()?[100-p[1]+2,25+(p[0]-22)*.84]:[p[0],20+(p[1]-18)*.8];
+const mp=p=>mapL()?(innerHeight<=520?[100-p[1]+2,33+(p[0]-22)*.76]:[100-p[1]+2,25+(p[0]-22)*.84]):[p[0],20+(p[1]-18)*.8];
 let walking=false;
 const catAt=(mc,p0)=>{const p=mp(p0),sd=p[0]<50?1:-1;mc.dataset.sd=sd;if(mapL()){mc.style.left=`calc(${p[0]}% + ${sd*15}vmin)`;mc.style.top=`calc(${p[1]}% + 4vmin)`}else{mc.style.left=`calc(${p[0]}% + ${sd*16}vmin)`;mc.style.top=`calc(${p[1]}% + 5vmin)`}};
 function goStop(id){
