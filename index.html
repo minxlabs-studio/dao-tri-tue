@@ -690,6 +690,12 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .bprog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffd166,#ffb703)}
 .bprog b{position:relative;display:block;text-align:center;font:800 20px/34px "Baloo 2";color:#10233d}
 .sl.empty{filter:grayscale(1) opacity(.45)}
+
+.rstars{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}
+.rstars i{font-style:normal;font-size:clamp(44px,12vw,64px);filter:grayscale(1) opacity(.35);transform:scale(.8)}
+.rstars i.on{filter:none;transform:scale(1);animation:pop .5s backwards}
+.rstars i:nth-child(2){animation-delay:.2s}.rstars i:nth-child(3){animation-delay:.4s}
+.rstars small{flex-basis:100%;font:800 17px "Baloo 2";color:#fff;text-shadow:0 2px 0 #0003}
 </style>
 </head>
 <body>
@@ -792,7 +798,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 
 <section id="reward"><div class="reward"><div>
   <svg viewBox="0 0 200 205" id="rewCat" style="width:130px;margin:0 auto" aria-hidden="true"></svg>
-  <h2 id="rewTitle">Bé giỏi quá!</h2>
+  <h2 id="rewTitle">Bé giỏi quá!</h2><div class="rstars" id="rewStars"></div>
   <div id="lvUp"></div>
   <p style="font-size:20px;margin:8px 0 0">Min tặng bé một món quà bất ngờ!</p>
   <button class="gift" id="giftBox" aria-label="Hộp quà bất ngờ">🎁</button><span class="sticker" id="newSticker" style="display:none"></span>
@@ -1013,7 +1019,7 @@ const SFX={
    [1568,1976,2349,2637].forEach((f,i)=>tone(f,.4,'sine',.05,1+i*.06));noise(.6,.04,1,7000)},
  tap:()=>tone(1150,.06,'sine',.045,0,1500),
  whoosh:()=>noise(.28,.06,0,900)};
-const jingle=k=>(SFX[k]||SFX.ok)();
+let ERR=0;const jingle=k=>{if(k==='no')ERR++;(SFX[k]||SFX.ok)()};window.__jg=jingle;
 // background music: one looping track per island, quieter while Min talks
 let bgm=null,bgmI=-1,bgmOn=false,duckT=0;const BGV=.2;
 function fadeTo(v,ms){if(!bgm)return;const a=bgm,s=a.volume,t0=performance.now();ms=ms||400;
@@ -1805,19 +1811,20 @@ function open(id){cur=id;music(Math.max(0,islOf(id)));const st=STOPS.find(s=>s.i
   $('lpath').innerHTML=Array.from({length:MAXL},(_,k)=>{const L=k+1,open=L<=u,done=L<u;return `<div class="lnode"><button class="lbtn ${done?'done':''} ${L===u?'now':''}" data-lvl="${L}" ${open?'':'disabled'} aria-label="Cấp ${L}">${open?(done?'★':L):'🔒'}</button><span>Cấp ${L}<br><small>${LVINFO[id][k]}</small></span></div>`}).join('');
   $('trophy').textContent=u>MAXL?'👑 Bé đã qua hết 5 cấp ở đây!':'';
   $('lvSay').textContent=u>MAXL?'Bé chọn cấp nào cũng được!':`Bé chơi cấp ${u} nhé!`;show('levels');speak(u>MAXL?'Bé giỏi quá, chọn cấp nào cũng được!':`Bé chạm vào số ${u} để chơi nhé!`)}
-function play(L){PL=L;$('actTitle').textContent=`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
+function play(L){PL=L;ERR=0;$('actTitle').textContent=`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
 function win(){
   if(HERO.on)return heroWon();
   const islBefore=ISLANDS.filter((_,k)=>islDone(k)).length;const before=rankOf(cleared());S.done[cur]=(S.done[cur]||0)+1;let up=false;
-  if(PL===unlocked(cur)&&PL<=MAXL){S.lv[cur]=PL+1;up=true}
+  const stars=ERR===0?3:ERR<=2?2:1,hard=ERR>=5;let jump=false;
+  if(PL===unlocked(cur)&&PL<=MAXL&&!hard){const step=stars===3&&PL<MAXL?2:1;S.lv[cur]=PL+step;up=true;jump=step===2}
   const after=rankOf(cleared());const islAfter=ISLANDS.filter((_,k)=>islDone(k)).length;
   if(islAfter>islBefore&&islDone(islOf(cur)))S.pend=islOf(cur)+1;
-  $('rewTitle').textContent=`Xong cấp ${PL}!`;
-  $('lvUp').innerHTML=up?(PL<MAXL?`<span class="lvup">Mở khóa cấp ${PL+1} 🔓</span>`:'<span class="lvup">Qua hết 5 cấp! 👑</span>'):'';
+  $('rewTitle').textContent=`Xong cấp ${PL}!`;$('rewStars').innerHTML=[1,2,3].map(i=>`<i class="${i<=stars?'on':''}">⭐</i>`).join('')+`<small>${stars===3?(jump?'Không sai lần nào: nhảy cấp luôn!':'Không sai lần nào!'):hard?'Mình chơi lại cấp này cho giỏi hơn nhé':'Không sai lần nào thì được 3 sao và nhảy cấp'}</small>`;
+  $('lvUp').innerHTML=up?(PL<MAXL?`<span class="lvup">Mở khóa cấp ${PL+(jump?2:1)} 🔓</span>`:'<span class="lvup">Qua hết 5 cấp! 👑</span>'):'';
   $('newRank').innerHTML=(after!==before?`<div class="newrank"><span>${after[2]}</span>Danh hiệu mới: ${after[1]}</div>`:'')+(S.pend!=null?`<div class="newrank"><span>⭐</span>Tìm được ngôi sao của ${ISLANDS[islOf(cur)].fr[1]}!</div>`:'')+(ITEMS.some(it=>it[4]===cleared())?`<div class="newrank"><span>🎀</span>Phòng Min có đồ mới!</div>`:'');
   $('nextLvBtn').style.display=PL<MAXL&&PL+1<=unlocked(cur)?'':'none';
   const missing=STICKERS.filter(s=>!S.stickers.includes(s));const st=missing.length?pick(missing):pick(STICKERS);S.stickers.push(st);save();
-  $('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+1}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
+  $('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+(jump?2:1)}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
 }
 let giftT=0;
 function giftReset(){const g=$('giftBox');g.style.display='';g.classList.remove('open');$('newSticker').style.display='none';clearTimeout(giftT);giftT=setTimeout(()=>{if($('reward').classList.contains('on')&&g.style.display!=='none')giftOpen()},4500)}
@@ -1875,7 +1882,7 @@ $('testBtn').onclick=()=>speak('Chào bé, mình là mèo Min!',()=>speakEn('Hel
 vLabels();
 $('sayBtn').onclick=()=>{if((cur==='anh'||cur==='bong')&&A[cur].replay&&!lastSay)return A[cur].replay();speak(lastSay)};
 $('againBtn').onclick=()=>play(PL);
-$('nextLvBtn').onclick=()=>play(PL+1);
+$('nextLvBtn').onclick=()=>play(Math.min(PL+1,Math.max(1,unlocked(cur))));
 $('sndBtn').onclick=()=>{S.sound=!S.sound;save();if(!S.sound&&bgm)bgm.pause();renderMap();if(!S.sound)try{speechSynthesis.cancel()}catch(e){}};
 findVoice();setTimeout(findVoice,800);
 let deferredInstall=null;
