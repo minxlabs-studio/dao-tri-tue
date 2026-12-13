@@ -489,7 +489,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .stop .ic{font-size:clamp(34px,8vmin,64px)}
 #mapCat{width:clamp(70px,14vmin,130px)!important;transform:translate(-50%,-70%)!important}
 #friend{position:absolute;width:clamp(76px,15vmin,140px)!important;transform:translate(-50%,-75%)!important;pointer-events:auto!important;background:none;border:0;padding:0;z-index:4;cursor:pointer}
-#friend.wave img,#friend.wave .fe{animation:fwave .7s ease-in-out 2}
+#friend.hi img,#friend.hi .fe{animation:fwave .7s ease-in-out 2}
 @keyframes fwave{25%{transform:rotate(-10deg) translateY(-8px)}75%{transform:rotate(10deg) translateY(-8px)}}
 @media (max-width:520px){#home .top h1{display:none}#home .s2 .dictBtn{width:56px;height:56px}#home .s2 .dictBtn span:first-child{font-size:28px}}
 #friend .need{animation:pop .4s backwards,bob 1.6s ease-in-out infinite!important}
@@ -1419,7 +1419,7 @@ function renderMap(){
     else story(`Bé tìm được ngôi sao của ${ISLANDS[k-1].fr[1]} rồi! Cây cầu sang ${ISLANDS[k].n} đã mở. Mình đi tiếp nhé!`,`${ISLANDS[k-1].fr[0]}⭐ ➜ ${ISLANDS[k].ic}`,'Sang đảo mới!',()=>{S.isl=k;save();renderMap()})}
   else if(!S.seen[ii]&&!$('story').classList.contains('on')){S.seen[ii]=1;save();story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}
 }
-function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.remove('wave');void f.offsetWidth;f.classList.add('wave');SFX.pop&&SFX.pop();
+function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');SFX.pop&&SFX.pop();
   const nx=document.querySelector(`[data-stop="${f.dataset.next}"]`);
   if(islDone(ii)){const last=ii>=ISLANDS.length-1;speak(last?`Cảm ơn bé đã tìm lại ngôi sao cho mình! Bé giỏi quá!`:`Cảm ơn bé đã tìm lại ngôi sao cho mình! Bé sang đảo tiếp theo chơi nhé!`);if(!last)pointAt(document.querySelector(`[data-isl="${ii+1}"]`));return}
   const need=islNeed(ii)-islCleared(ii);
