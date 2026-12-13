@@ -1498,7 +1498,7 @@ A.the={title:'Lật thẻ tìm cặp',rounds:2,
   [['same',5,0],['shadow',3,0],['same',6,0],['count',3,0],['shadow',4,0],['same',6,0]],
   [['shadow',4,0],['count',3,0],['same',6,0],['shadow',5,0],['count',4,0],['same',7,0]],
   [['same',6,0],['shadow',5,0],['count',4,0],['same',8,0],['shadow',6,0],['count',5,0],['same',8,0]]],
- start(){this.r=0;this.rounds=HERO.on?Math.min(2,this.CFG[PL].length):this.CFG[PL].length;this.th=rnd(0,3);this.round()},
+ start(){this.r=0;this.rounds=HERO.on?Math.min(2,this.CFG[PL].length):this.CFG[PL].length;this.th=HERO.on?0:rnd(0,3);this.round()},
  round(){const [mode,pairs,peek]=this.CFG[PL][this.r];this.mode=mode;this.pairs=pairs;this.th=(this.th+1)%4;
   const pool=shuffle(this.TH[mode==='shadow'?0:this.th].map(i=>EN[i]));const cards=[];
   if(mode==='count'){const nums=shuffle([1,2,3,4,5].slice(0,Math.max(pairs,PL===5?5:4))).slice(0,pairs);
@@ -1536,15 +1536,15 @@ const HIMG={"hero0": ["050654_fc7bceca-dcea-4a34-8e34-fa4f9cd42b1c", "050655_698
 HIMG.hero=F3.hero;HIMG.scene=[1,2,3,4,5,6].map(i=>`assets/q${i}.webp`);ART.fr0=illU(F3.fr[0]);ART.fr1=illU(F3.fr[1]);ART.fr2=illU(F3.fr[2]);ART.fr3=illU(F3.fr[3]);const hU=k=>k.startsWith('assets/')?k:ILLB+k+'.png';
 const MONS=['Bánh chưng','Quả khế','Đàn thần','Đèn lồng','Cây tre','Trống đồng'],GIFE=['🟩','🌟','🎻','🏮','🎋','🥁'];
 const MISSIONS=[
- {n:'Sơn Tinh Thủy Tinh',sc:2,steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o)=>({g,l,o});return[
+ {n:'Sơn Tinh Thủy Tinh',sc:2,an:['con voi','con gà','con ngựa','con hổ','con gấu','con khỉ','con nai','con rùa','con cua'],steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o,t)=>({g,l,o,t});return[
 S_('mi1',['Vua Hùng|Ta có con gái là Mỵ Nương. Ta muốn chọn chàng rể tài giỏi!','Mỵ Nương|Con xin nghe lời cha!']),
 S_('mi4',['Sơn Tinh|Ta là Sơn Tinh ở núi Tản Viên! Ta chỉ tay là núi rừng mọc lên!','Quân thú|Gầm gừ! Chúng tôi là quân của Sơn Tinh!']),
 S_('mi5',['Thủy Tinh|Ta là Thủy Tinh! Ta vẫy tay là nước dâng cao!','Ba ba và cua|Chúng tôi là quân của Thủy Tinh!']),
 S_('mi7',['Vua Hùng|Ai mang sính lễ đến trước thì ta gả con gái!','Vua Hùng|Sính lễ là cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']),
 {q:{bg:'assets/mi7.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]}},
 S_('mi8',['Min|Sơn Tinh ơi, cho Min đi cùng giúp chàng nhé!','Sơn Tinh|Cảm ơn Min! Hai ta cùng đi gom lễ vật nào!']),
-S_('mi8',['Sơn Tinh|Trước tiên cần một trăm ván cơm nếp!','Min|Các bạn thú đến giúp gom cơm nếp! Bé đếm xem có mấy bạn nhé!']),
-G_('dem',1),
+S_('mi8',['Sơn Tinh|Trước tiên cần một trăm ván cơm nếp!','Min|Muốn đủ cơm nếp, bé đếm số cơm nếp và lá dong giúp Min nhé!']),
+G_('dem',1,null,[['🍚','bát cơm nếp','rice bowl'],['🍙','nắm xôi','rice ball'],['🍃','lá dong','leaf']]),
 S_('n4',['Dân làng|Cảm ơn bé! Giờ ta cần dựng nhà sàn để gói bánh chưng!','Min|Bé xếp các hình vào đúng chỗ để dựng nhà giúp Min nhé!']),
 G_('xep',1),
 {q:{bg:'assets/mi7.webp',ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['⬛','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},
@@ -1552,8 +1552,8 @@ S_('mi9',['Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!','Min|Muốn
 G_('tieng',1),
 S_('m1e',['Min|Có một cái bóng đen to lắm! Là con gì nhỉ?','Min|Muốn biết có phải voi không, bé tìm đúng cái bóng nhé!']),
 G_('bo',2),
-S_('m1e',['Voi chín ngà|Gầm! Ai dám vào rừng của ta!','Sơn Tinh|Voi ơi, ta cần ngà của ngươi để dâng Vua Hùng!','Min|Mỗi lần bé đếm đúng, Sơn Tinh sẽ ra một đòn! Bé đếm giúp nhé!']),
-G_('dem',2),
+S_('m1e',['Voi chín ngà|Gầm! Ai dám vào rừng của ta!','Sơn Tinh|Voi ơi, ta cần ngà của ngươi để dâng Vua Hùng!','Min|Mỗi lần bé đếm đúng, Sơn Tinh sẽ ra một đòn! Bé đếm voi và ngà voi giúp nhé!']),
+G_('dem',2,null,[['🐘','con voi','elephant'],['🦷','chiếc ngà','tusk']]),
 S_('m1e',['Voi chín ngà|Ta thua rồi! Ta xin theo chàng!','Min|Voi hạ ngà chào rồi! Giờ ta đi tìm gà chín cựa!']),
 S_('m1f',['Gà chín cựa|Cục tác! Ai dám đến đồi của ta!','Min|Gà thần mất cựa nên yếu rồi! Bé gắn đủ chín cựa cho gà nhé!']),
 G_('ga9',2,0),
@@ -1574,7 +1574,7 @@ G_('xep',2),
 S_('m1i',['Quân Thủy Tinh|Ba ba và rắn nước tấn công!','Min|Bé tìm các cặp bạn thú giống nhau để cùng chống lại quân Thủy Tinh nhé!']),
 G_('the',1),
 S_('n7',['Sơn Tinh|Nước dâng cao bao nhiêu, núi ta cao lên bấy nhiêu!','Min|Nước dâng cao! Bé đếm đúng thì núi cao thêm một bậc nhé!']),
-G_('dem',2),
+G_('dem',2,null,[['⛰️','ngọn núi','mountain'],['🪨','tảng đá','rock'],['🌊','con sóng','wave']]),
 S_('m1h',['Thủy Tinh|Ta thua rồi... Năm sau ta sẽ lại đến!','Min|Nước rút rồi! Bùn đất dính khắp các bạn! Bé tắm rửa cho các bạn nhé!']),
 G_('lau',1)]})(),pre:[{bg:'assets/mi1.webp',lines:['Ngày xưa, vua Hùng thứ mười tám có một người con gái tên là Mị Nương!']},{bg:'assets/mi2.webp',lines:['Nàng xinh đẹp hiền lành, ai gặp cũng yêu mến!']},{bg:'assets/mi3.webp',lines:['Vua Hùng muốn chọn cho con một người chồng tài giỏi!']},{bg:'assets/mi4.webp',lines:['Sơn Tinh ở núi Tản Viên! Chàng gọi được cả thú rừng đến giúp!']},{bg:'assets/mi5.webp',lines:['Thủy Tinh ở biển cả! Chàng sai được thủy tộc và sóng nước!']},{bg:'assets/mi6.webp',lines:['Hai chàng đều tài giỏi, Vua Hùng khó chọn lắm!']},{bg:'assets/mi7.webp',lines:['Vua nói: Ai mang sính lễ đến trước sẽ cưới được Mị Nương! Sính lễ có cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']},{bg:'assets/mi8.webp',lines:['Mèo Min gặp Sơn Tinh và xin làm bạn đồng hành, giúp chàng đi tìm sính lễ!']},{bg:'assets/mi9.webp',lines:['Đêm ấy, Sơn Tinh và Min lên đường qua khu rừng!']},{bg:'assets/mi10.webp',lines:['Phải đi thật nhanh thì mới đến trước Thủy Tinh!']}],introBg:'assets/m1e.webp',q0:{bg:'assets/mi10.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]},intro:['Cơm nếp và bánh chưng dân làng đã gói xong!','Giờ Sơn Tinh và Min đi lấy voi chín ngà!','Voi canh rừng rất mạnh! Bé đếm đúng ngà, Min và Sơn Tinh sẽ ra một đòn! Bé đếm giúp Min nhé!'],g:['dem','bo','mau'],mid:[{bg:'assets/m1f.webp',lines:['Voi chín ngà nể phục và hạ ngà chào!','Voi đi theo về dâng Vua Hùng!','Tiếp theo là gà chín cựa trên đồi!','Gà rất tinh ranh, trốn trong bụi! Bé tìm đúng cái bóng của gà để Min và Sơn Tinh bắt được nhé!'],quiz:{ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['<b style="font-size:.9em">⬛</b>','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},{bg:'assets/mi8.webp',lines:['Gà chín cựa chịu thua rồi!','Cuối cùng là ngựa chín hồng mao!','Ngựa phi nhanh như gió! Bé xếp đúng màu bộ lông để Min bắt kịp gió nhé!'],quiz:{ref:'🐎',say:'Hồng mao là lông màu đỏ! Bé chọn màu đỏ nhé!',yes:'Đúng rồi! Màu đỏ!',hint:'Màu đỏ giống quả táo chín nhé!',opts:[['<i class="hqc" style="background:#3b82f6"></i>','màu xanh dương'],['<i class="hqc" style="background:#ef4444"></i>','màu đỏ',1],['<i class="hqc" style="background:#facc15"></i>','màu vàng']]}}],winBg:'assets/n1.webp',win:['Bé giỏi quá! Bé đã giúp Sơn Tinh gom đủ sính lễ và thắng Thủy Tinh!'],after:[{bg:'assets/n2.webp',lines:['Vua Hùng mở tiệc mừng cả làng!','Cả làng cùng ăn bánh chưng!','Hằng năm Thủy Tinh vẫn dâng nước, nhưng cả làng đã biết đoàn kết đắp đê!','Min học được điều hay! Cùng nhau giữ làng, đoàn kết là sức mạnh!']}]},
  {n:'Cây khế',sc:0,intro:['Đại Bàng Tham Ăn muốn ăn hết khế trong vườn!','Min cưỡi Chim Đại Bàng bay tới vườn khế! Bé cùng Min hái trái cây nhé!'],g:['tao','dem'],mid:{bg:'assets/q1.webp',lines:['Khế đủ rồi!','Đại Bàng còn đòi đếm khế nữa! Bé đếm giúp Min nhé!']},win:['Min chia khế cho Đại Bàng!','Đại Bàng no nê và hết tham lam!','Min học được điều hay! Ăn quả nhớ kẻ trồng cây!']},
@@ -1625,7 +1625,7 @@ function heroPlay(){$('hst').classList.remove('on');const id=HERO.g[HERO.gi];cur
 function runStep(){const st=HERO.steps.shift();if(!st)return heroFinish(MISSIONS[HERO.m],HERO.m);HERO.si=(HERO.si||0)+1;
  if(st.s){HERO.lastBg=st.s.bg;hScene({bg:st.s.bg,nohero:1,lines:st.s.lines,next:runStep})}
  else if(st.q)hQuiz({bg:st.q.bg||HERO.lastBg,...st.q},runStep);
- else if(st.g){HERO.g=[st.g];HERO.gi=0;HERO.lv=st.l||1;if(A[st.g]&&st.o!=null)A[st.g].off=st.o;heroPlay()}}
+ else if(st.g){HERO.g=[st.g];HERO.gi=0;HERO.lv=st.l||1;HERO.th=st.t||null;if(A[st.g]&&st.o!=null)A[st.g].off=st.o;heroPlay()}}
 function heroWon(){burst(40);jingle('win');const m=HERO.m;HERO.gi++;
  if(m==='dan'){S.lv.dan=Math.min(MAXL,(S.lv.dan||1)+1);save();HERO.on=false;hScene({bg:HIMG.stk[(S.lv.dan+2)%4],pose:2,anim:'cheer',lines:['Bé giỏi quá!'],burst:1,next:()=>{$('hst').classList.remove('on');show('hero')}});return}
  const M=MISSIONS[m];
@@ -1758,7 +1758,7 @@ const gbtn='class="gopt"';
 A.dem={title:'Đếm cùng Min',rounds:4,
  start(){this.r=0;this.round()},
  round(){this.lock=false;this.hp=0;const max=[0,3,5,7,10,10][PL],no=[0,2,3,3,3,4][PL];const n=rnd(1,max);this.n=n;
-  const a=this.a=pick(COUNTA.filter(x=>x!==this.a));let opts=[n];while(opts.length<no){const v=rnd(1,max);if(!opts.includes(v))opts.push(v)}this.opts=shuffle(opts);
+  const MA=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].an;const pool=HERO.on&&HERO.th?HERO.th:MA?COUNTA.filter(x=>MA.includes(x[1])):COUNTA;const a=this.a=pick(pool.filter(x=>x!==this.a));let opts=[n];while(opts.length<no){const v=rnd(1,max);if(!opts.includes(v))opts.push(v)}this.opts=shuffle(opts);
   const cols=n<=3?n:n<=6?3:n<=8?4:5;
   $('stage').innerHTML=`<div class="cnt"><div class="field" style="--cols:${cols}">${Array.from({length:n},(_,i)=>`<span class="ci" style="--d:${i*.08}s">${a[0]}</span>`).join('')}</div>
    <div class="nums n${no}">${this.opts.map(v=>`<button ${gbtn} data-g="${v}" aria-label="số ${NUMS[v]}"><b>${v}</b><i>${'●'.repeat(v)}</i></button>`).join('')}</div></div>`;
@@ -1766,7 +1766,7 @@ A.dem={title:'Đếm cùng Min',rounds:4,
   mood('idle');talk(`Có bao nhiêu ${a[1]}? Bé đếm rồi chạm vào số đúng nhé!`,null,`Có mấy ${a[0]}?`)},
  help(){if(this.lock||this.hp)return;this.hp=1;const it=[...document.querySelectorAll('.ci')];it.forEach(e=>e.classList.remove('on'));this.cnt=0;it.forEach((e,i)=>setTimeout(()=>{if(cur!=='dem')return;e.classList.add('on');this.cnt=i+1;note(500+i*45,.12);speak(NUMS[i+1]);if(i===it.length-1){this.hp=0;setTimeout(()=>speak('Có '+NUMS[it.length]+'! Bé chạm vào số '+NUMS[it.length]+' nhé!'),900)}},i*1100))},
  tap(b){if(this.lock)return;const v=+b.dataset.g;
-  if(v===this.n){this.lock=true;sparkle(b);mood('happy','hop');jingle('ok');burst(18);const en=ANIMAL_EN[this.a[1]];
+  if(v===this.n){this.lock=true;sparkle(b);mood('happy','hop');jingle('ok');burst(18);const en=this.a[2]||ANIMAL_EN[this.a[1]];
     bi(`${cap(NUMS[v])} ${this.a[1]}! ${praise()} Tiếng Anh là:`,`${NUM_EN[v]} ${v>1?ENPL(en):en}`,()=>{if(++this.r>=this.rounds)win();else this.round()})}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');mood('sad','no-no');jingle('no');bi(`Đây là số ${NUMS[v]}. Bé đếm lại nhé!`,NUM_EN[v]);$('say').textContent='Bé đếm lại nhé!'}},
  target(){return !this.lock&&document.querySelector(`[data-g="${this.n}"]`)}};
@@ -1820,7 +1820,7 @@ A.ke={title:'Xếp theo quy luật',rounds:4,
 const SHADA=ANIMALS.filter(a=>ANIMAL_EN[a[1]]);
 A.bo={title:'Tìm cái bóng',rounds:4,
  start(){this.r=0;this.round()},
- round(){this.lock=false;const no=[0,3,4,5,6,6][PL];const pool=SHADA.slice(0,PL<=2?12:SHADA.length);const ch=shuffle(pool.filter(x=>x!==this.t)).slice(0,no);this.t=ch[0];this.ch=shuffle(ch);
+ round(){this.lock=false;const no=[0,3,4,5,6,6][PL];const MA=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].an;const pool=MA?SHADA.filter(x=>MA.includes(x[1])):SHADA.slice(0,PL<=2?12:SHADA.length);const ch=shuffle(pool.filter(x=>x!==this.t)).slice(0,no);this.t=ch[0];this.ch=shuffle(ch);
   $('stage').innerHTML=`<div class="shad"><div class="sh"><span id="shT">${this.t[0]}</span></div><div class="pond n${no}">${this.ch.map((a,i)=>`<button class="fish" data-g="${i}" aria-label="${a[1]}"><span style="font-size:clamp(56px,14vw,100px);line-height:1">${a[0]}</span></button>`).join('')}</div></div>`;
   mood('idle');talk('Đây là cái bóng của ai nhỉ? Bé tìm bạn có cái bóng này nhé!',null,'Bóng của ai đây?')},
  tap(b){if(this.lock)return;const a=this.ch[+b.dataset.g];
