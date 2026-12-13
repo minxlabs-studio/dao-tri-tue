@@ -779,6 +779,14 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .gh{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px;position:relative}.ghs{width:58px;height:58px;border-radius:14px;background-size:cover;border:3px solid #fff;box-shadow:0 4px 0 #0003;align-self:flex-end;position:relative;transition:all .3s}.ghs b{position:absolute;bottom:-16px;left:-8px;right:-8px;text-align:center;font:800 11px "Baloo 2";color:#10233d}.ghs.big{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);width:min(72vw,300px);height:min(72vw,300px);z-index:20;border-width:5px;box-shadow:0 10px 0 #0004,0 0 0 100vmax #000a}.ghs.big b{font-size:16px;color:#fff;bottom:-30px}
 .ghb{display:grid;gap:3px;background:#0002;border-radius:14px;padding:3px;margin-top:10px}.ghl{position:relative;border-radius:8px;overflow:hidden;background:#fff8}.ghl img{width:100%;height:100%;display:block;opacity:.18;filter:grayscale(1)}.ghl.ok img{opacity:1;filter:none}.ghl.no{animation:nono .4s}
 .ght{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;touch-action:none}.ghp{background-size:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 0 #0003;touch-action:none}.ghp.drag{opacity:.9;transform:scale(1.1)}
+
+#act.st{background:linear-gradient(rgba(255,246,224,.62),rgba(255,246,224,.82)),var(--stbg) center/cover no-repeat!important}
+#act.st .cloud,#act.st .hills{display:none}
+#act.st .abar{background:linear-gradient(#9a6a35,#6b4423)!important;box-shadow:0 4px 0 #4a2f18}
+
+.ci{position:relative;display:inline-block}.ci[data-n]::after{content:attr(data-n);position:absolute;top:-.75em;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;font:800 clamp(20px,5vw,30px) "Baloo 2";border-radius:50%;width:1.5em;height:1.5em;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #9f1239;animation:pop .3s}
+.cnt .field{position:relative}.ctot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(110px,34vw,190px) "Baloo 2";color:#ef4444;-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:0 8px 0 #0003;animation:pop .4s;pointer-events:none;z-index:3}
+.g9sp i.on{background:#ef4444;transform:scale(1.35);box-shadow:0 0 0 3px #fff}
 </style>
 </head>
 <body>
@@ -1544,7 +1552,7 @@ S_('mi7',['Vua Hùng|Ai mang sính lễ đến trước thì ta gả con gái!',
 {q:{bg:'assets/mi7.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]}},
 S_('mi8',['Min|Sơn Tinh ơi, cho Min đi cùng giúp chàng nhé!','Sơn Tinh|Cảm ơn Min! Hai ta cùng đi gom lễ vật nào!']),
 S_('mi8',['Sơn Tinh|Trước tiên cần một trăm ván cơm nếp!','Min|Muốn đủ cơm nếp, bé đếm số cơm nếp và lá dong giúp Min nhé!']),
-G_('dem',1,null,[['🍚','bát cơm nếp','rice bowl'],['🍙','nắm xôi','rice ball'],['🍃','lá dong','leaf']]),
+G_('dem',1,null,[['🍚','bát cơm nếp','rice bowl'],['🎋','ống cơm lam','bamboo tube'],['🍃','lá dong','leaf']]),
 S_('n4',['Dân làng|Cảm ơn bé! Giờ ta cần dựng nhà sàn để gói bánh chưng!','Min|Bé xếp các hình vào đúng chỗ để dựng nhà giúp Min nhé!']),
 G_('xep',1),
 {q:{bg:'assets/mi7.webp',ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['⬛','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},
@@ -1614,7 +1622,7 @@ function playIntro(done){let i=0;const pg=()=>{if(i>=INTRO.length){$('hst').clas
   const o=INTRO[i++];hScene({bg:o.bg,nohero:1,lines:o.lines,burst:i===INTRO.length,next:pg});$('hstDots').innerHTML=INTRO.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')};
  $('hst').classList.add('intro');pg()}
 function startMission(i){$('hst').classList.remove('intro');$('hstDots').innerHTML='';if(i==='dan'){HERO={on:true,m:'dan',gi:0,g:['dan']};return heroPlay()}
- const m=MISSIONS[i];if(m.steps){const k=heroDone(i)?0:((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};return runStep()}
+ const m=MISSIONS[i];if(m.steps){const k=heroDone(i)?0:((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};for(let j=k-1;j>=0;j--)if(m.steps[j].s){HERO.lastBg=m.steps[j].s.bg;break}return runStep()}
  HERO={on:true,m:i,gi:0,g:m.g};const pre=(m.pre||[]).slice();
  const go=()=>{const p=pre.shift();if(p)hScene({bg:p.bg,nohero:1,lines:p.lines,next:go});else hScene({bg:m.introBg||HIMG.scene[m.sc],nohero:1,lines:m.intro,next:()=>m.q0?hQuiz({bg:m.introBg||HIMG.scene[m.sc],...m.q0},heroPlay):heroPlay()})};go()}
 function heroLevel(id){if(HERO.lv)return HERO.lv;if(HERO.m==='dan')return Math.min(MAXL,S.lv.dan||1);return HERO.m<2?1:HERO.m<4?2:3}
@@ -1762,9 +1770,9 @@ A.dem={title:'Đếm cùng Min',rounds:4,
   const cols=n<=3?n:n<=6?3:n<=8?4:5;
   $('stage').innerHTML=`<div class="cnt"><div class="field" style="--cols:${cols}">${Array.from({length:n},(_,i)=>`<span class="ci" style="--d:${i*.08}s">${a[0]}</span>`).join('')}</div>
    <div class="nums n${no}">${this.opts.map(v=>`<button ${gbtn} data-g="${v}" aria-label="số ${NUMS[v]}"><b>${v}</b><i>${'●'.repeat(v)}</i></button>`).join('')}</div></div>`;
-  this.cnt=0;document.querySelectorAll('.ci').forEach(el=>el.onclick=()=>{if(el.classList.contains('on'))return;el.classList.add('on');this.cnt++;note(500+this.cnt*45,.12);speak(NUMS[this.cnt])});
+  this.cnt=0;document.querySelectorAll('.ci').forEach(el=>el.onclick=()=>{if(el.classList.contains('on'))return;el.classList.add('on');this.cnt++;el.dataset.n=this.cnt;note(500+this.cnt*45,.12);speak(NUMS[this.cnt])});
   mood('idle');talk(`Có bao nhiêu ${a[1]}? Bé đếm rồi chạm vào số đúng nhé!`,null,`Có mấy ${a[0]}?`)},
- help(){if(this.lock||this.hp)return;this.hp=1;const it=[...document.querySelectorAll('.ci')];it.forEach(e=>e.classList.remove('on'));this.cnt=0;it.forEach((e,i)=>setTimeout(()=>{if(cur!=='dem')return;e.classList.add('on');this.cnt=i+1;note(500+i*45,.12);speak(NUMS[i+1]);if(i===it.length-1){this.hp=0;setTimeout(()=>speak('Có '+NUMS[it.length]+'! Bé chạm vào số '+NUMS[it.length]+' nhé!'),900)}},i*1100))},
+ help(){if(this.lock||this.hp)return;this.hp=1;const it=[...document.querySelectorAll('.ci')];it.forEach(e=>{e.classList.remove('on');delete e.dataset.n});this.cnt=0;const tk=this.r;it.forEach((e,i)=>setTimeout(()=>{if(cur!=='dem'||this.r!==tk||!e.isConnected)return;e.classList.add('on');e.dataset.n=i+1;this.cnt=i+1;note(500+i*45,.12);speak(NUMS[i+1]);if(i===it.length-1){this.hp=0;setTimeout(()=>{if(!e.isConnected)return;const f=document.querySelector('.cnt .field');if(f){const t=document.createElement('div');t.className='ctot';t.textContent=it.length;f.appendChild(t);setTimeout(()=>t.remove(),2200)}speak('Có tất cả '+NUMS[it.length]+'! Bé chạm vào số '+NUMS[it.length]+' nhé!')},1000)}},i*1100))},
  tap(b){if(this.lock)return;const v=+b.dataset.g;
   if(v===this.n){this.lock=true;sparkle(b);mood('happy','hop');jingle('ok');burst(18);const en=this.a[2]||ANIMAL_EN[this.a[1]];
     bi(`${cap(NUMS[v])} ${this.a[1]}! ${praise()} Tiếng Anh là:`,`${NUM_EN[v]} ${v>1?ENPL(en):en}`,()=>{if(++this.r>=this.rounds)win();else this.round()})}
@@ -1869,7 +1877,7 @@ A.ga9={title:'Gà chín cựa',rounds:3,off:0,
    mood('idle');talk(`Bé nối các số từ một đến ${NUMS[N]} nhé!`,null,`Nối 1 đến ${N}!`)}},
  tap(b){if(this.lock)return;const v=+b.dataset.g;
   if(this.mode===1){const c=this.ch[v];if(c===this.T)return this.ok(b,`Đúng rồi! Gà này có ${NUMS[c]} cựa!`);
-   b.classList.remove('no');void b.offsetWidth;b.classList.add('no');jingle('no');mood('sad','no-no');talk(`Gà này có ${NUMS[c]} cựa. Mình đếm cùng nhé: ${Array.from({length:c},(_,i)=>NUMS[i+1]).join(', ')}. Bé tìm gà có ${NUMS[this.T]} cựa nhé!`,null,`Gà này ${c} cựa`);return}
+   b.classList.remove('no');void b.offsetWidth;b.classList.add('no');jingle('no');mood('sad','no-no');b.querySelectorAll('.g9sp i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>d.classList.add('on'),1800+i*620)});talk(`Gà này có ${NUMS[c]} cựa. Mình đếm cùng nhé: ${Array.from({length:c},(_,i)=>NUMS[i+1]).join(', ')}. Bé tìm gà có ${NUMS[this.T]} cựa nhé!`,null,`Gà này ${c} cựa`);return}
   if(v===this.k+1){this.k++;b.classList.add('done');sparkle(b);speak(NUMS[v]);
    if(this.mode===0){const s=$('gs'+v);s&&s.classList.add('on')}
    else{const l=$('g9l');if(l&&this.k>1){const a=this.pts[this.k-2],c=this.pts[this.k-1];l.innerHTML+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>`}}
@@ -2061,7 +2069,7 @@ function open(id){cur=id;music(Math.max(0,islOf(id)));const st=STOPS.find(s=>s.i
   $('lpath').innerHTML=Array.from({length:MAXL},(_,k)=>{const L=k+1,open=L<=u,done=L<u;return `<div class="lnode"><button class="lbtn ${done?'done':''} ${L===u?'now':''}" data-lvl="${L}" ${open?'':'disabled'} aria-label="Cấp ${L}">${open?(done?'★':L):'🔒'}</button><span>Cấp ${L}<br><small>${LVINFO[id][k]}</small></span></div>`}).join('');
   $('trophy').textContent=u>MAXL?'👑 Bé đã qua hết 5 cấp ở đây!':'';
   $('lvSay').textContent=u>MAXL?'Bé chọn cấp nào cũng được!':`Bé chơi cấp ${u} nhé!`;show('levels');speak(u>MAXL?'Bé giỏi quá, chọn cấp nào cũng được!':`Bé chạm vào số ${u} để chơi nhé!`)}
-function play(L){PL=L;ERR=0;$('actTitle').textContent=`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
+function play(L){PL=L;ERR=0;const st=HERO.on&&HERO.steps&&HERO.lastBg&&(/^assets\//.test(HERO.lastBg)||ILLON());$('act').classList.toggle('st',!!st);if(st)$('act').style.setProperty('--stbg',`url('${hU(HERO.lastBg)}')`);$('actTitle').textContent=HERO.on?A[cur].title:`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
 function win(){
   if(HERO.on)return heroWon();
   const islBefore=ISLANDS.filter((_,k)=>islDone(k)).length;const before=rankOf(cleared());S.done[cur]=(S.done[cur]||0)+1;let up=false;
