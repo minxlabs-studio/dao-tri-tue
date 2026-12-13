@@ -782,7 +782,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
     <div id="stops"></div>
     <div id="mapCat"></div><button id="friend" aria-label="Hỏi bạn"></button>
   </div>
-  <nav class="tabs"><button class="tab on" aria-label="Bản đồ"><span>🗺️</span><b>Bản đồ</b></button><button class="tab heroBtn" data-go="hero" aria-label="Siêu nhân Min"><span>🦸</span><b>Siêu nhân</b></button><button class="tab roomBtn" data-go="room" aria-label="Phòng của Min"><span>🎀</span><b>Phòng Min</b></button><button class="tab" data-go="dict" aria-label="Học từ"><span>📖</span><b>Học từ</b></button><button class="tab" data-go="book" aria-label="Sổ hình dán"><span>📒<i id="stickerCount">0</i></span><b>Sổ hình</b></button></nav>
+  <nav class="tabs"><button class="tab heroBtn" data-go="hero" aria-label="Truyện của Min"><span>📖</span><b>Truyện</b></button><button class="tab on" aria-label="Chơi tự do"><span>🎮</span><b>Chơi tự do</b></button><button class="tab roomBtn" data-go="room" aria-label="Phòng của Min"><span>🎀</span><b>Phòng Min</b></button><button class="tab" data-go="dict" aria-label="Học từ"><span>📖</span><b>Học từ</b></button><button class="tab" data-go="book" aria-label="Sổ hình dán"><span>📒<i id="stickerCount">0</i></span><b>Sổ hình</b></button></nav>
   <div class="s2">
   <button class="dictBtn" data-go="dict"><span>📖</span><span><b>Học từ cùng Min</b><small>Chạm vào hình, nghe tiếng Việt và tiếng Anh</small></span></button>
   <div class="hello"><p id="helloTxt">Chào bé! Mình là mèo Min. Mình cùng đi qua bốn hòn đảo, tìm ngôi sao cho các bạn nhé!</p></div></div></div>
@@ -807,7 +807,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
   </details>
 </div></section>
 
-<section id="hero"><div class="abar"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h2>🦸 Siêu nhân Min</h2></div>
+<section id="hero"><div class="abar"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h2>📖 Truyện của Min</h2></div>
  <div class="hbody"><div class="hleft"><img class="hmin" id="hMin" alt="" draggable="false"><div class="hmin0" id="hMin0">🦸</div></div><div class="hgrid" id="hgrid"></div></div></section>
 <div class="hst" id="hst"><div class="hbgw"><img class="hbg" id="hstBg" alt=""></div><img class="hcl" id="hstCl" alt=""><img class="hhero" id="hstHero" alt=""><p class="hsub" id="hstT"></p><div class="hdots" id="hstDots"></div><button class="hgo" id="hstGo" aria-label="Đi thôi">▶</button></div>
 <section id="levels">
@@ -1401,7 +1401,7 @@ $('zoom').onclick=e=>{if(e.target.id==='zoom')$('zoom').classList.remove('on')};
 
 /* ---------- v2: four islands, new games, Min's room ---------- */
 const ISLANDS=[
- {n:'Sơn Tinh Thủy Tinh',en:'Garden Island',ic:'🍎',sea:'#7fd0f5',land:['#ffe29a','#9be07a'],fr:['🐰','bạn Thỏ','rabbit'],stops:['tao','the','to'],
+ {n:'Đảo Vườn Cây',en:'Garden Island',ic:'🍎',sea:'#7fd0f5',land:['#ffe29a','#9be07a'],fr:['🐰','bạn Thỏ','rabbit'],stops:['tao','the','to'],
   deco:[['🌴',6,24,'sway'],['🌷',46,58,'sway'],['🍄',50,86,'sway'],['🦋',38,14,'fly'],['🐝',60,70,'fly'],['⛵',2,46,'boat']],
   story:'Ngày xưa có cây khế ra quả ngọt trong vườn nhà tranh! Chim thần bay tới ăn khế rồi hứa trả vàng! Bé cùng Min chơi thật giỏi để giúp bạn Thỏ hái khế nhé!'},
  {n:'Đảo Biển Xanh',en:'Ocean Island',ic:'🐬',sea:'#3fa9f5',land:['#ffe9b0','#ffd98a'],fr:['🐬','bạn Cá Heo','dolphin'],stops:['ao','bong','anh'],
@@ -1849,7 +1849,7 @@ if(REMOTE){
 /* ---------- screens ---------- */
 function show(id){if(id!=='splash')SFX.whoosh();hideHand();armHint(id==='act'?(PL<=2?3500:9000):5000);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
   if(id!=='act')try{speechSynthesis.cancel()}catch(e){}
-  if(id==='hero'){$('hst').classList.remove('on');renderHero()}if(id==='home'){renderMap();if(S.pendBeat)setTimeout(playBeat,500);if(!$('story').classList.contains('on')&&bgmOn)setTimeout(()=>{if($('home').classList.contains('on')&&!$('story').classList.contains('on'))speak(GUIDE.home)},700)}if(id==='dict'){renderDict();setTimeout(()=>speak('Bé chạm vào hình để nghe tên tiếng Việt và tiếng Anh nhé!'),200)}if(id==='book'){renderBook();speak(GUIDE.book)}if(id==='room'){renderRoom();speak('Phòng của Min nè! Bé chọn đồ cho Min mặc nhé!')}}
+  if(id==='hero'){$('hst').classList.remove('on');renderHero()}if(id==='home'){renderMap();if(!$('story').classList.contains('on')&&bgmOn)setTimeout(()=>{if($('home').classList.contains('on')&&!$('story').classList.contains('on'))speak(GUIDE.home)},700)}if(id==='dict'){renderDict();setTimeout(()=>speak('Bé chạm vào hình để nghe tên tiếng Việt và tiếng Anh nhé!'),200)}if(id==='book'){renderBook();speak(GUIDE.book)}if(id==='room'){renderRoom();speak('Phòng của Min nè! Bé chọn đồ cho Min mặc nhé!')}}
 function renderMap(){
   if(!islOpen(S.isl||0))S.isl=0;const ii=S.isl||0,I=ISLANDS[ii];const ids=I.stops,pos=islPos(ii,ids.length);mapFit();
   $('isl').innerHTML=ISLANDS.map((J,k)=>`<button style="${REMOTE?`--th:url('${ART['isl'+k]}')`:''}" class="${k===ii?'sel':''} ${islOpen(k)?'':'lock'} ${islDone(k)?'star':''}" data-isl="${k}"><span>${islOpen(k)?J.ic:'🔒'}</span>${J.n.replace('Đảo ','')}</button>`).join('');
@@ -1875,7 +1875,7 @@ function renderMap(){
     else story(`Bé tìm được ngôi sao của ${ISLANDS[k-1].fr[1]} rồi! Cây cầu sang ${ISLANDS[k].n} đã mở. Mình đi tiếp nhé!`,`${ISLANDS[k-1].fr[0]}⭐ ➜ ${ISLANDS[k].ic}`,'Sang đảo mới!',()=>{S.isl=k;save();renderMap()})}
   else if(S.seen.intro&&!S.seen[ii]&&!$('story').classList.contains('on')){S.seen[ii]=1;save();{const bgs=['assets/q1.webp','assets/s2.webp','assets/q2.webp','assets/q4.webp'];
    const PRE0=(MISSIONS[0].pre||[]).slice();const go=()=>{const p=PRE0.shift();if(p)hScene({bg:p.bg,nohero:1,lines:p.lines,next:go});else{$('hst').classList.remove('on');speak('Bé cùng Min chơi thật giỏi để giúp cả làng giữ đê nhé!',()=>speakEn(I.en))}};
-   if(ILLON()){if(ii===0)go();else hScene({bg:bgs[ii],nohero:1,lines:I.story.split(/(?<=[!.?])\s+/),next:()=>{$('hst').classList.remove('on');speakEn(I.en)}})}
+   if(ILLON()){hScene({bg:bgs[ii],nohero:1,lines:I.story.split(/(?<=[!.?])\s+/),next:()=>{$('hst').classList.remove('on');speakEn(I.en)}})}
    else story(I.story,`${I.fr[0]} ${I.ic}`,'Đi thôi!',()=>speakEn(I.en))}}
 }
 function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');SFX.pop&&SFX.pop();
@@ -1921,7 +1921,7 @@ function win(){
   $('newRank').innerHTML=(after!==before?`<div class="newrank"><span>${after[2]}</span>Danh hiệu mới: ${after[1]}</div>`:'')+(S.pend!=null?`<div class="newrank"><span>⭐</span>Tìm được ngôi sao của ${ISLANDS[islOf(cur)].fr[1]}!</div>`:'')+(ITEMS.some(it=>it[4]===cleared())?`<div class="newrank"><span>🎀</span>Phòng Min có đồ mới!</div>`:'');
   $('nextLvBtn').style.display=PL<MAXL&&PL+1<=unlocked(cur)?'':'none';
   const missing=STICKERS.filter(s=>!S.stickers.includes(s));const st=missing.length?pick(missing):pick(STICKERS);S.stickers.push(st);save();
-  if(islOf(cur)===0&&(S.beat0||0)<BEATS.length){S.pendBeat=1}$('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+(jump?2:1)}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
+  $('newSticker').textContent=st;giftReset();$('rewCat').innerHTML=cat('happy');show('reward');jingle('win');burst(60);speak(up&&PL<MAXL?`Bé giỏi quá! Bé đã mở khóa cấp ${PL+(jump?2:1)}!`:'Bé giỏi quá! Min tặng bé một hình dán!',()=>speakEn('Great job!'));
 }
 let giftT=0;
 function giftReset(){const g=$('giftBox');g.style.display='';g.classList.remove('open');$('newSticker').style.display='none';clearTimeout(giftT);giftT=setTimeout(()=>{if($('reward').classList.contains('on')&&g.style.display!=='none')giftOpen()},4500)}
@@ -1999,7 +1999,7 @@ function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenE
 function goFull(on=true){const d=document.documentElement;try{if(on){const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}else{const x=document.exitFullscreen||document.webkitExitFullscreen;if(x&&fsOn())x.call(document)}}catch(e){}}
 const fsOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 $('playBtn').onclick=()=>{bgmOn=true;goFull();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
-  if(!S.seen.intro){show('home');playIntro(()=>renderMap())}else show('home');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
+  if(!S.seen.intro){show('hero');playIntro(()=>{renderMap();if(!heroDone(0)){setTimeout(()=>startMission(0),250)}else show('hero')})}else show('hero');SFX.star();setTimeout(()=>{Object.values(GUIDE).forEach(t=>t&&prefetchVoice(t));['Giỏi quá!','Đúng rồi!','Bé tuyệt vời!','Hoan hô bé!','Bé thông minh quá!','Tiếng Anh là:'].forEach(prefetchVoice)},1200);
   };
 if(!fsOK||matchMedia('(display-mode: fullscreen)').matches)$('fsBtn').style.display='none';
 $('introBtn').onclick=e=>{e.stopPropagation();document.querySelector('#home details').open=false;playIntro()};
