@@ -724,6 +724,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 /* ---- v22 Flow 3D islands ---- */
 #mapImg,#mapBlur{position:absolute;inset:0;display:none;background:var(--mimg) center/cover no-repeat;z-index:0}
 .map.art #mapImg{display:block}
+.map.art.cont .stop{width:calc(var(--iw)*.25)!important}
 .map.art.cont #mapImg{background-size:auto 100%}
 .map.art.cont #mapBlur{display:block;inset:-6%;filter:blur(22px) saturate(1.15)}
 #home .map.art{background-image:none!important}
@@ -1850,7 +1851,7 @@ function friendTalk(){const ii=S.isl||0,I=ISLANDS[ii],f=$('friend');f.classList.
 function pickIsl(k){if(!islOpen(k)){jingle('no');const need=islNeed(k-1)-islCleared(k-1);return speak(`Bé cần thêm ${need} ngôi sao ở ${ISLANDS[k-1].n} để mở đảo này nhé!`)}
   S.isl=k;save();renderMap();note(660,.15);bi(ISLANDS[k].n,ISLANDS[k].en)}
 const mapL=()=>{const m=$('map');return m&&m.clientWidth>m.clientHeight*1.05};
-function mapFit(){const m=$('map');if(m)m.classList.toggle('cont',f3on()&&m.clientWidth/m.clientHeight>=1)}
+function mapFit(){const m=$('map');if(m){const c=f3on()&&m.clientWidth/m.clientHeight>=1;m.classList.toggle('cont',c);m.style.setProperty('--iw',(m.clientHeight*819/1456)+'px')}}
 const mp=p=>f3on()?mpArt(p):mp0(p);
 function mpArt(p){const m=$('map'),W=m.clientWidth||innerWidth,H=m.clientHeight||innerHeight,R=819/1456;let iw,ih,ox,oy;
  if(W/H>=1){ih=H;iw=H*R}else if(W/H<R){ih=H;iw=H*R}else{iw=W;ih=W/R}
