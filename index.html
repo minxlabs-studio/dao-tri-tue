@@ -845,6 +845,66 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
  .hq .tray{width:clamp(110px,42vh,190px);height:clamp(110px,42vh,190px);font-size:clamp(26px,10vh,44px)}
  .hqr{font-size:clamp(40px,22vh,72px)}
 }
+/* v59: story games + manners/picture quiz */
+.oi{height:1em;width:auto;vertical-align:middle;display:inline-block}
+.g9b .oi{height:36px}
+.hq .hqi{width:82%;height:82%;object-fit:contain}.hq .hqs{width:80%;height:80%}
+.hq .hqr1{font-size:clamp(46px,12vw,72px)}
+.hq .mnb{height:1.1em;width:auto;vertical-align:middle}
+.hq.man .hqo,.hq.pic .hqo{width:100%;max-width:760px}
+.hq.man .hqo{gap:8px}.hq.man button{width:clamp(96px,28vw,220px);height:auto;aspect-ratio:3/4;padding:6px;font-size:clamp(22px,6.4vw,40px)}
+.hq .mnr{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%;gap:4px}
+.hq .mnr .mnp{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.hq .mnr i{font-style:normal;line-height:1.2;white-space:nowrap}
+.hq.pic button{width:clamp(140px,42vw,330px);height:auto;aspect-ratio:16/10;padding:6px;overflow:hidden}
+.hq .hqp{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.hq button.hint{animation:hqp 1s ease-in-out 3;box-shadow:0 0 0 6px #ffd166,0 8px 0 #0004}
+@keyframes hqp{50%{transform:scale(1.08)}}
+.hq .cmpb{display:flex;align-items:flex-end;justify-content:center;width:70%;height:86%}
+.hq .cmpb{width:86%;height:94%}.hq .cmpb i{font-style:normal;display:flex;align-items:flex-start;justify-content:center;width:100%;height:var(--h);background:var(--c);border-radius:14px 14px 6px 6px;font-size:1.5em;padding-top:4px;box-sizing:border-box}
+.hcard i.hgo{background:#22c55e;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 #15803d;animation:pop .5s}
+.gb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:12px;padding:6px 0}
+.gbm{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gbs{display:flex;gap:8px;background:#fff9;border-radius:20px;padding:8px 12px}
+.gbs i{font-style:normal;font-size:34px;position:relative;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#fff;border:3px solid #e5d5b5;opacity:.55}
+.gbs i b{position:absolute;left:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:#ff7a00;color:#fff;font:800 15px/24px "Baloo 2";text-align:center}
+.gbs i.now{opacity:1;border-color:#ff7a00;animation:hqp 1s ease-in-out infinite}
+.gbs i.ok{opacity:1;border-color:#22c55e;background:#dcfce7}
+.gbk{width:min(52vw,230px);aspect-ratio:1/1;border:10px solid #8a5a2b;border-radius:14px;background:#f6e7c8;box-shadow:inset 0 0 0 4px #c89b5e,0 8px 0 #0003;position:relative;display:grid;place-items:center;overflow:hidden}
+.gbh{font:800 64px "Baloo 2";color:#c89b5e}
+.gbl{position:absolute;inset:calc(var(--i)*9%);background:var(--c);border-radius:8px;display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 3px #0002;animation:pop .35s}
+.gbf{width:92%;height:92%;object-fit:contain;animation:pop .5s}
+.gbt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;touch-action:none}
+.gbi{width:clamp(72px,19vw,96px);height:clamp(72px,19vw,96px);border-radius:24px;border:0;background:#fff;font-size:clamp(38px,10vw,52px);box-shadow:0 6px 0 #0003;touch-action:none;display:grid;place-items:center}
+.gbi.used{visibility:hidden}.gbi.no{animation:nono .4s}
+.ng{flex:1;display:grid;gap:12px;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));position:relative}
+.ngb{border:0;border-radius:26px;background:#ffffffb8;box-shadow:0 6px 0 #0002;padding:8px;min-height:110px;display:grid;place-items:center}
+.ngb .hsv{width:100%;max-width:210px;height:auto;animation:gallop .7s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes gallop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.ngb.no{animation:nono .4s}.ngb.got{background:#bff5b0}.ngb.got .hsv{animation:pop .5s}
+.ngh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#e11d2e;display:grid;place-items:center;font-size:84px;box-shadow:0 0 0 8px #fff,0 10px 0 #0003;animation:pop .4s;pointer-events:none;z-index:3}
+.dd{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:4px 0}
+.ddw{height:calc(26px + 14vh*var(--w));min-height:26px;background:linear-gradient(#7cc8f7,#1d7fd0);border-radius:20px;transition:height .6s;display:grid;place-items:center;overflow:hidden;font-size:28px;white-space:nowrap}
+.ddw span{animation:floaty 2s ease-in-out infinite}
+.ddr{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;background:linear-gradient(transparent 60%,#7a5a3a 60%);border-radius:0 0 18px 18px;padding:6px 6px 10px}
+.dds{display:grid;place-items:end center;border:3px dashed #7a5a3a;border-radius:14px;background:#fff8;padding:3px}
+.dds svg,.ddp svg{display:block;pointer-events:none}
+.dds.bao svg,.ddp.bao svg{width:clamp(64px,17vw,90px);height:auto}.dds.coc svg,.ddp.coc svg{width:auto;height:clamp(84px,22vw,116px)}
+.dds svg{opacity:.22;filter:grayscale(1)}.dds.ok{border-style:solid;border-color:transparent;background:none}.dds.ok svg{opacity:1;filter:none;animation:pop .35s}
+.dds.no{animation:nono .4s}.dds.pulse{animation:hqp 1s ease-in-out 3;border-color:#ff7a00}
+.ddt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end;min-height:120px;touch-action:none}
+.ddp{border:0;background:#fff;border-radius:20px;padding:8px;box-shadow:0 6px 0 #0003;touch-action:none;min-width:64px;min-height:64px;display:grid;place-items:center}
+@media (orientation:landscape) and (max-height:520px){
+ .gb{flex-direction:row;height:100%;justify-content:center;gap:22px;padding:0}
+ .gbm{flex-direction:row;gap:14px}.gbs{flex-direction:column;padding:6px}.gbs i{width:50px;height:50px;font-size:28px}
+ .gbk{width:calc(100dvh - 110px)}.gbt{max-width:210px}.gbi{width:84px;height:84px;font-size:44px}
+ .ng{grid-template-columns:repeat(4,minmax(0,1fr));height:100%}.ng.n2{grid-template-columns:repeat(2,minmax(0,34vw));justify-content:center}.ng.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ngb .hsv{max-height:calc(100dvh - 130px);width:auto;max-width:100%}
+ .dd{height:100%;gap:4px}.ddw{height:calc(18px + 8vh*var(--w));min-height:18px;font-size:18px}
+ .dds.bao svg,.ddp.bao svg{width:66px}.dds.coc svg,.ddp.coc svg{height:78px}.ddt{min-height:96px}.ddp{padding:5px}
+ .hq.man button{width:clamp(110px,22vw,190px);aspect-ratio:auto;height:calc(100dvh - 120px)}
+ .hq.pic button{width:clamp(160px,34vw,300px)}
+}
 </style>
 </head>
 <body>
@@ -1141,6 +1201,7 @@ function playEl(list,after,fallback){
 const clipKey=t=>String(t).toLowerCase().replace(/[!.?,]/g,'').trim();
 let STSPEAK=0;const ovOn=()=>{const a=$('hst'),b=$('hq');return (a&&a.classList.contains('on'))||(b&&b.classList.contains('on'))};
 function sSay(t,a){STSPEAK=1;try{speak(t,a)}finally{STSPEAK=0}}
+function sEn(w,a){STSPEAK=1;try{speakEn(w,a)}finally{STSPEAK=0}}
 function killVoice(){try{speechSynthesis.cancel()}catch(e){}if(curClip){try{curClip.pause()}catch(e){}}}
 function speak(txt,after){
   if(ovOn()&&!STSPEAK)return;
@@ -1185,7 +1246,7 @@ const SFX={
    [1568,1976,2349,2637].forEach((f,i)=>tone(f,.4,'sine',.05,1+i*.06));noise(.6,.04,1,7000)},
  tap:()=>tone(1150,.06,'sine',.045,0,1500),
  whoosh:()=>noise(.28,.06,0,900)};
-let ERR=0,WR=0;const jingle=k=>{if(k==='no'){ERR++;WR++;const w=WR,c=cur;if(w>=2)setTimeout(()=>{try{if(WR!==w||cur!==c||!$('act').classList.contains('on')||!A[cur])return;const h=A[cur].help;speak(h?(w>=3?'Min làm mẫu cho bé nhé! Bé nhìn và nghe Min đếm nha!':'Mình cùng đếm với Min nhé!'):'Bé nhìn thật kỹ rồi thử lại nhé! Bé làm được mà!');if(h)setTimeout(()=>{try{A[cur].help(w>=3)}catch(e){}},900)}catch(e){}},3600)}else WR=0;(SFX[k]||SFX.ok)()};
+let ERR=0,WR=0;const jingle=k=>{if(k==='no'){ERR++;WR++;const w=WR,c=cur;if(w>=2)setTimeout(()=>{try{if(WR!==w||cur!==c||!$('act').classList.contains('on')||!A[cur])return;const h=A[cur].help;speak(h?(cur!=='dem'?'Min chỉ cho bé cách làm nhé!':w>=3?'Min làm mẫu cho bé nhé! Bé nhìn và nghe Min đếm nha!':'Mình cùng đếm với Min nhé!'):'Bé nhìn thật kỹ rồi thử lại nhé! Bé làm được mà!');if(h)setTimeout(()=>{try{A[cur].help(w>=3)}catch(e){}},900)}catch(e){}},3600)}else WR=0;(SFX[k]||SFX.ok)()};
 // background music: one looping track per island, quieter while Min talks
 let bgm=null,bgmI=-1,bgmOn=false,duckT=0;const BGV=.2;
 function fadeTo(v,ms){if(!bgm)return;const a=bgm,s=a.volume,t0=performance.now();ms=ms||400;
@@ -1228,7 +1289,7 @@ const DICT=[
  {n:'Quần áo',ic:'👕',c:'#ff7eb6',it:[['👕','áo phông','T-shirt'],['👖','quần dài','pants'],['👗','váy','dress'],['🩳','quần đùi','shorts'],['👟','giày','shoes'],['🧦','tất','socks'],['🧢','mũ lưỡi trai','cap'],['👒','mũ rộng vành','hat'],['🧤','găng tay','gloves'],['🧣','khăn quàng','scarf'],['🧥','áo khoác','coat'],['👓','kính','glasses'],['🎒','cặp sách','school bag'],['☂️','cái ô','umbrella']]},
  {n:'Trong nhà',ic:'🏠',c:'#2bb673',it:[['🛏️','cái giường','bed'],['🪑','cái ghế','chair'],['🚪','cái cửa','door'],['🪟','cửa sổ','window'],['🛁','bồn tắm','bathtub'],['🪥','bàn chải đánh răng','toothbrush'],['🧼','xà phòng','soap'],['🥄','cái thìa','spoon'],['🍽️','cái đĩa','plate'],['🥤','cái cốc','cup'],['📺','ti vi','TV'],['💡','bóng đèn','light bulb'],['⏰','đồng hồ','clock'],['📚','quyển sách','book'],['✏️','bút chì','pencil'],['🔑','chìa khóa','key']]},
  {n:'Thiên nhiên',ic:'🌈',c:'#ffd000',it:[['☀️','mặt trời','sun'],['🌙','mặt trăng','moon'],['⭐','ngôi sao','star'],['☁️','đám mây','cloud'],['🌧️','mưa','rain'],['🌈','cầu vồng','rainbow'],['❄️','tuyết','snow'],['⚡','sấm sét','lightning'],['🌳','cái cây','tree'],['🌸','bông hoa','flower'],['🍃','lá cây','leaf'],['🌵','cây xương rồng','cactus'],['🌊','biển','sea'],['⛰️','ngọn núi','mountain'],['🔥','lửa','fire'],['🪨','hòn đá','rock']]},
- {n:'Cơ thể',ic:'🖐️',c:'#3d5adf',it:[['👀','đôi mắt','eyes'],['👂','cái tai','ear'],['👃','cái mũi','nose'],['👄','cái miệng','mouth'],['🦷','cái răng','tooth'],['👅','cái lưỡi','tongue'],['✋','bàn tay','hand'],['🦶','bàn chân','foot'],['💪','cánh tay','arm'],['🦵','cái chân','leg'],['💇','mái tóc','hair'],['😊','khuôn mặt','face']]}];
+ {n:'Cơ thể',ic:'🖐️',c:'#3d5adf',it:[['👀','đôi mắt','eyes'],['👂','cái tai','ear'],['👃','cái mũi','nose'],['👄','cái miệng','mouth'],['🦷','cái răng','tooth'],['👅','cái lưỡi','tongue'],['✋','bàn tay','hand'],['<img class="oi" src="assets/o-cua.webp" alt="">','bàn chân','foot'],['💪','cánh tay','arm'],['🦵','cái chân','leg'],['💇','mái tóc','hair'],['😊','khuôn mặt','face']]}];
 const KEY_EN=['cat','dog','frog','chick','pig','cow','sheep','elephant'];
 const KEY_VI=['con mèo','con chó','con ếch','gà con','con heo','con bò','con cừu','con voi'];
 
@@ -1376,7 +1437,7 @@ const EN=[['🐱','cat','con mèo'],['🐶','dog','con chó'],['🐟','fish','co
  ['🥚','egg','quả trứng'],['🥛','milk','sữa'],['🌸','flower','bông hoa'],['🐘','elephant','con voi'],['🐵','monkey','con khỉ'],['📚','book','quyển sách'],
  ['🎂','cake','bánh kem'],['🐷','pig','con heo'],['🌳','tree','cái cây'],['🏠','house','ngôi nhà'],['🐰','rabbit','con thỏ'],['🍦','ice cream','kem'],['🍊','orange','quả cam'],['🍇','grapes','chùm nho'],['🍓','strawberry','quả dâu'],['🐼','panda','gấu trúc'],['🐴','horse','con ngựa'],['🐑','sheep','con cừu'],['🦋','butterfly','con bướm'],['🐝','bee','con ong'],['🚌','bus','xe buýt'],['✈️','plane','máy bay'],['🚲','bike','xe đạp'],['🌙','moon','mặt trăng'],['🎈','balloon','bóng bay'],['🧸','teddy bear','gấu bông'],['👟','shoes','đôi giày'],['🐧','penguin','chim cánh cụt'],['🚒','fire truck','xe cứu hỏa'],['🚂','train','tàu hỏa'],['🚢','ship','tàu thủy'],['🚁','helicopter','trực thăng'],['🚓','police car','xe cảnh sát'],['🏍️','motorbike','xe máy'],['🚑','ambulance','xe cứu thương']];
 function speakEn(w,after){
-  if(ovOn())return;
+  if(ovOn()&&!STSPEAK)return;
   if(!S.sound){after&&setTimeout(after,400);return}
   duck(1800);
   if(REMOTE&&VO_EN[clipKey(w)])return playClip(VO_EN[clipKey(w)],after,()=>ttsEn(w,after));
@@ -1565,11 +1626,11 @@ A.the={title:'Lật thẻ tìm cặp',rounds:2,
   [['shadow',4,0],['count',3,0],['same',6,0],['shadow',5,0],['count',4,0],['same',7,0]],
   [['same',6,0],['shadow',5,0],['count',4,0],['same',8,0],['shadow',6,0],['count',5,0],['same',8,0]]],
  start(){this.r=0;this.rounds=HERO.on?Math.min(2,this.CFG[PL].length):this.CFG[PL].length;this.th=HERO.on?0:rnd(0,3);this.round()},
- round(){const [mode,pairs,peek]=this.CFG[PL][this.r];this.mode=mode;this.pairs=pairs;this.th=(this.th+1)%4;
-  const pool=shuffle(this.TH[mode==='shadow'?0:this.th].map(i=>EN[i]));const cards=[];
+ round(){let [mode,pairs,peek]=this.CFG[PL][this.r];const SC=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].cards;if(SC)mode='same';this.mode=mode;this.pairs=pairs;this.th=(this.th+1)%4;
+  const pool=SC?shuffle(SC.slice()):shuffle(this.TH[mode==='shadow'?0:this.th].map(i=>EN[i]));const cards=[];
   if(mode==='count'){const nums=shuffle([1,2,3,4,5].slice(0,Math.max(pairs,PL===5?5:4))).slice(0,pairs);
     nums.forEach((n,j)=>{const w=pool[j];cards.push({k:n,w,n,html:`<b class="num">${n}</b><em class="cw">${NUM_EN[n]}</em>`},{k:n,w,n,html:`<span class="cnt c${n}">${Array(n).fill(w[0]).map(x=>`<i>${x}</i>`).join('')}</span>`})})}
-  else pool.slice(0,pairs).forEach((w,j)=>cards.push({k:j,w,html:(mode==='shadow'?`<span class="emo">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`},{k:j,w,html:(mode==='shadow'?`<span class="shd">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`}));
+  else pool.slice(0,pairs).forEach((w,j)=>cards.push({k:j,w,html:(SC||mode==='shadow'?`<span class="emo">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`},{k:j,w,html:(SC?`<span class="emo">${w[0]}</span>`:mode==='shadow'?`<span class="shd">${w[0]}</span>`:pic(w[0],w[1]))+`<em class="cw">${w[1]}</em>`}));
   this.cards=shuffle(cards);this.open=[];this.got=0;this.lock=true;this.miss=0;const tok=this.tok=(this.tok||0)+1;{const o=$('cdown');o&&o.remove()}
   $('stage').innerHTML=`<div class="memw"><div class="rnds">${Array.from({length:this.rounds},(_,k)=>`<i class="${k<this.r?'on':k===this.r?'now':''}">${k<this.r?'⭐':k+1}</i>`).join('')}</div><div class="prog memp">${'<i></i>'.repeat(pairs)}</div><div class="mem" id="mem">${this.cards.map((c,i)=>`<button class="mc ${peek?'up':''}" data-mc="${i}" aria-label="thẻ"><span class="bk">${ILLON()?illImg(ILL.min[0],'bkmin'):'⭐'}</span><span class="fr">${c.html}</span></button>`).join('')}</div></div>`;
   memFit();setTimeout(memFit,380);setTimeout(memFit,900);mood('idle');
@@ -1602,47 +1663,73 @@ const HIMG={"hero0": ["050654_fc7bceca-dcea-4a34-8e34-fa4f9cd42b1c", "050655_698
 HIMG.hero=F3.hero;HIMG.scene=[1,2,3,4,5,6].map(i=>`assets/q${i}.webp`);ART.fr0=illU(F3.fr[0]);ART.fr1=illU(F3.fr[1]);ART.fr2=illU(F3.fr[2]);ART.fr3=illU(F3.fr[3]);const hU=k=>k.startsWith('assets/')?k:ILLB+k+'.png';
 const MONS=['Bánh chưng','Quả khế','Đàn thần','Đèn lồng','Cây tre','Trống đồng'],GIFE=['🟩','🌟','🎻','🏮','🎋','🥁'];
 const MISSIONS=[
- {n:'Sơn Tinh Thủy Tinh',sc:2,an:['con voi','con gà','con ngựa','con hổ','con gấu','con khỉ','con nai','con rùa','con cua'],steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o,t)=>({g,l,o,t});return[
-S_('mi1',['Vua Hùng|Ta có con gái là Mị Nương. Ta muốn chọn chàng rể tài giỏi!','Mị Nương|Con xin nghe lời cha!']),
-S_('mi4',['Sơn Tinh|Ta là Sơn Tinh ở núi Tản Viên! Ta chỉ tay là núi rừng mọc lên!','Quân thú|Gầm gừ! Chúng tôi là quân của Sơn Tinh!']),
-S_('mi5',['Thủy Tinh|Ta là Thủy Tinh! Ta vẫy tay là nước dâng cao!','Ba ba và cua|Chúng tôi là quân của Thủy Tinh!']),
-S_('mi7',['Vua Hùng|Ai mang sính lễ đến trước thì ta gả con gái!','Vua Hùng|Sính lễ là cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']),
-{q:{bg:'assets/mi7.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]}},
+ {n:'Sơn Tinh Thủy Tinh',sc:2,an:['con voi','con gà','con ngựa','con hổ','con gấu','con khỉ','con nai','con rùa','con cua'],steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o,t,mx)=>({g,l,o,t,mx}),IM=(f,c)=>`<img class="${c||'hqi'}" src="assets/${f}.webp" alt="" draggable="false">`,
+ MN=(p,x)=>`<span class="mnr">${IM('min'+p,'mnp')}<i>${x}</i></span>`,BC=IM('o-banhchung','mnb'),
+ DRUM=`<svg viewBox="0 0 100 100" class="hqs"><circle cx="50" cy="50" r="46" fill="#8a6a2f" stroke="#5a4218" stroke-width="4"/><circle cx="50" cy="50" r="35" fill="none" stroke="#e2bd62" stroke-width="3" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="24" fill="none" stroke="#e2bd62" stroke-width="2.5"/><polygon fill="#f6d77e" points="${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r=i%2?7:20;return (50+r*Math.sin(a)).toFixed(1)+','+(50-r*Math.cos(a)).toFixed(1)}).join(' ')}"/></svg>`,
+ BAR=(h,c,e)=>`<span class="cmpb" style="--h:${h}%;--c:${c}"><i>${e}</i></span>`;return[
+// ===== Lần chơi 1: đi tìm sính lễ =====
+S_('mi1',['Ngày xưa, vua Hùng thứ mười tám có con gái là Mị Nương xinh đẹp hiền lành.']),
+S_('mi3',['Vua Hùng|Ta muốn chọn chàng rể tài giỏi!']),
+S_('mi2',['Mị Nương|Con xin nghe lời cha!']),
+S_('mi4',['Sơn Tinh ở núi Tản Viên!','Sơn Tinh|Ta chỉ tay là núi rừng mọc lên!']),
+S_('mi5',['Thủy Tinh ở biển cả!','Thủy Tinh|Ta vẫy tay là nước dâng cao!']),
+S_('mi6',['Hai chàng đều tài giỏi, vua khó chọn lắm!']),
+S_('mi7',['Vua Hùng|Ai mang sính lễ đến trước thì ta gả con gái!']),
+S_('n8',['Vua Hùng|Sính lễ là cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']),
+{q:{bg:'assets/mi7.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',opts:[['🍚','cơm nếp'],[IM('o-banhchung'),'bánh chưng',1],[DRUM,'trống đồng']],hint:'Bánh chưng gói bằng lá, hình vuông nhé!',yes:'Đúng rồi! Đây là bánh chưng!'}},
+{q:{man:1,bg:'assets/mi8.webp',say:'Trên đường, Min gặp Sơn Tinh. Gặp người lớn, Min nên làm gì nhỉ?',opts:[[MN(3,'💨'),'Min chạy vụt qua, không chào'],[MN(0,'🙇'),'Min khoanh tay, cúi đầu chào',1],[MN(4,'🗯️'),'Min chỉ tay gọi ê']],hint:'Gặp người lớn mình khoanh tay, cúi đầu và chào nhé! Bé chọn lại nào!',yes:'Dạ, con chào chú Sơn Tinh ạ! Sơn Tinh khen: Min ngoan quá!'}},
 S_('mi8',['Min|Sơn Tinh ơi, cho Min đi cùng giúp chàng nhé!','Sơn Tinh|Cảm ơn Min! Hai ta cùng đi gom lễ vật nào!']),
-S_('mi8',['Sơn Tinh|Trước tiên cần một trăm ván cơm nếp!','Min|Muốn đủ cơm nếp, bé đếm số cơm nếp và lá dong giúp Min nhé!']),
-G_('dem',1,null,[['🍚','bát cơm nếp','rice bowl'],['🎋','ống cơm lam','bamboo tube'],['🍃','lá dong','leaf']]),
-S_('n4',['Dân làng|Cảm ơn bé! Giờ ta cần dựng nhà sàn để gói bánh chưng!','Min|Bé xếp các hình vào đúng chỗ để dựng nhà giúp Min nhé!']),
-G_('xep',1),
-{q:{bg:'assets/mi7.webp',ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['⬛','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},
-S_('mi9',['Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!','Min|Muốn tìm voi, bé lắng nghe tiếng kêu các con vật trong rừng nhé!']),
+S_('mi9',['Đêm ấy, Sơn Tinh và Min lên đường!']),
+S_('n4',['Sơn Tinh|Trước tiên cần một trăm ván cơm nếp!','Min|Các bạn thú mang cơm nếp đến! Bé đếm xem có mấy ván nhé!']),
+G_('dem',1,null,[['🍚','ván cơm nếp','rice bowl']]),
+S_('n4',['Min|Đủ cơm nếp rồi!','Dân làng|Giờ ta gói bánh chưng!','Min|Bé xếp lá dong, gạo nếp, đậu và thịt vào khuôn nhé!']),
+G_('goi',1),
+{q:{bg:'assets/n8.webp',say:'Bánh chưng xong rồi! Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',ref:'<span class="tray">🍚'+IM('o-banhchung','mnb')+'</span>',opts:[['⬛','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']],hint:'Hình tròn thì tròn xoe, không có góc nhé!',yes:'Đúng rồi! Đây là hình tròn!'}},
+S_('mi10',['Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!','Min|Bé lắng nghe tiếng kêu các con vật trong rừng nhé!']),
 G_('tieng',1),
-S_('m1e',['Min|Có một cái bóng đen to lắm! Là con gì nhỉ?','Min|Muốn biết có phải voi không, bé tìm đúng cái bóng nhé!']),
-G_('bo',2),
-S_('m1e',['Voi chín ngà|Gầm! Ai dám vào rừng của ta!','Sơn Tinh|Voi ơi, ta cần ngà của ngươi để dâng Vua Hùng!','Min|Mỗi lần bé đếm đúng, Sơn Tinh sẽ ra một đòn! Bé đếm voi và ngà voi giúp nhé!']),
-G_('dem',2,null,[['🐘','con voi','elephant'],['🦷','chiếc ngà','tusk']]),
-S_('m1e',['Voi chín ngà|Ta thua rồi! Ta xin theo chàng!','Min|Voi hạ ngà chào rồi! Giờ ta đi tìm gà chín cựa!']),
-S_('m1f',['Gà chín cựa|Cục tác! Ai dám đến đồi của ta!','Min|Gà thần mất cựa nên yếu rồi! Bé gắn đủ chín cựa cho gà nhé!']),
-G_('ga9',2,0),
+S_('mi10',['Min|Có một cái bóng đen to lắm!','Min|Bé tìm đúng cái bóng nhé!']),
+G_('bo',1),
+S_('m1e',['Voi chín ngà|Gầm! Ai dám vào rừng của ta!','Sơn Tinh|Voi ơi, ta cần ngà của ngươi để dâng Vua Hùng!','Min|Mỗi lần bé đếm đúng, Sơn Tinh sẽ ra một đòn!']),
+G_('dem',2,null,[[IM('o-nga','oi'),'chiếc ngà voi','tusk']],9),
+S_('m1e',['Voi chín ngà|Ta thua rồi! Ta xin theo chàng!','Min|Giờ ta đi tìm gà chín cựa!']),
+S_('m1f',['Gà chín cựa|Cục tác! Ai dám đến đồi của ta!','Min|Gà mất cựa nên yếu rồi! Bé gắn đủ chín cựa nhé!']),
+G_('ga9',4,0),
 S_('m1f',['Gà chín cựa|Ta chịu thua! Ta theo chàng về dâng Vua Hùng!','Min|Giờ ta đi tìm ngựa chín hồng mao!']),
-S_('mi8',['Ngựa|Hí hí! Bắt được ta thì ta mới theo!','Min|Ngựa phi nhanh như gió! Bé xếp đúng màu để Min bắt kịp ngựa nhé!']),
-G_('mau',1),
-{q:{bg:'assets/mi8.webp',ref:'🐎',say:'Hồng mao là lông màu đỏ! Bé chọn màu đỏ nhé!',yes:'Đúng rồi! Màu đỏ!',hint:'Màu đỏ giống quả táo chín nhé!',opts:[['<i class="hqc" style="background:#3b82f6"></i>','màu xanh dương'],['<i class="hqc" style="background:#ef4444"></i>','màu đỏ',1],['<i class="hqc" style="background:#facc15"></i>','màu vàng']]}},
-S_('mi8',['Sơn Tinh|Đủ voi, gà, ngựa rồi! Ta ghép hình mẫu để nhớ ba lễ vật nhé!']),
+S_('mi9',['Ngựa|Hí hí! Bắt được ta thì ta mới theo!','Min|Bé chọn đúng con ngựa bờm đỏ nhé!']),
+G_('ngua',1),
+{q:{bg:'assets/mi9.webp',say:'Hồng mao là lông màu đỏ! Bé chọn màu đỏ nhé!',ref:'<span class="hqr1">🔥</span>',opts:[['<span class="hqc" style="background:#3b82f6"></span>','màu xanh dương'],['<span class="hqc" style="background:#ef4444"></span>','màu đỏ',1],['<span class="hqc" style="background:#facc15"></span>','màu vàng']],hint:'Màu đỏ thì đỏ như lửa nhé!',yes:'Đúng rồi! Màu đỏ!',en:'red'}},
+S_('mi8',['Sơn Tinh|Đủ voi, gà, ngựa rồi!','Min|Bé ghép hình để nhớ ba lễ vật nhé!']),
 G_('ghep',1,0),
 S_('mi9',['Sơn Tinh|Trời sắp sáng rồi! Ta phải đến trước Thủy Tinh!','Min|Đường phía trước có nhiều chướng ngại! Bé kéo Min tìm đường nhé!']),
 G_('mecung',1,0),
 S_('n5',['Dân làng|Sơn Tinh đến rồi!']),
-S_('n8',['Vua Hùng|Sơn Tinh mang đủ sính lễ! Ta gả Mị Nương cho chàng!','Min|Dân làng cần dọn chỗ cho voi, gà, ngựa! Bé đưa các bạn về đúng nhà nhé!']),
+S_('n8',['Vua Hùng|Sơn Tinh mang đủ sính lễ! Ta gả Mị Nương cho chàng!']),
+S_('n5',['Min|Voi, gà và ngựa mệt rồi! Bé đưa các bạn về đúng nhà nhé!']),
 G_('nha',1),
-S_('m1h',['Thủy Tinh|Ta đến trễ ư? Mị Nương phải là của ta!','Thủy Tinh|Nước ơi, dâng lên!']),
-S_('n6',['Min|Nước dâng cao rồi! Muốn có chỗ trú, bé xếp các hình dựng nhà trên đồi cao nhé!']),
-G_('xep',2),
-S_('m1i',['Quân Thủy Tinh|Ba ba và rắn nước tấn công!','Min|Bé tìm các cặp bạn thú giống nhau để cùng chống lại quân Thủy Tinh nhé!']),
+{brk:{bg:'assets/n1.webp',lines:['Sơn Tinh rước Mị Nương về núi!','Min|Bé giỏi quá! Mai mình đi tiếp nhé!']}},
+// ===== Lần chơi 2: trận nước dâng =====
+S_('m1h',['Thủy Tinh|Ta đến trễ ư? Mị Nương phải là của ta!']),
+S_('n6',['Thủy Tinh|Nước ơi, dâng lên!']),
+S_('m1i',['Min|Nước dâng rồi! Bé xếp bao đất và cọc tre đắp đê nhé!']),
+G_('de',1),
+S_('n6',['Min|Đê chặn được nước rồi!','Quân Thủy Tinh|Ba ba và rắn nước tấn công!']),
+S_('m1i',['Min|Bé tìm các cặp bạn thú để cùng chống lại quân Thủy Tinh nhé!']),
 G_('the',1),
-S_('n7',['Sơn Tinh|Nước dâng cao bao nhiêu, núi ta cao lên bấy nhiêu!','Min|Nước dâng cao! Bé đếm đúng thì núi cao thêm một bậc nhé!']),
-G_('dem',2,null,[['⛰️','ngọn núi','mountain'],['🪨','tảng đá','rock'],['🌊','con sóng','wave']]),
-S_('m1h',['Thủy Tinh|Ta thua rồi... Năm sau ta sẽ lại đến!','Min|Nước rút rồi! Bùn đất dính khắp các bạn! Bé tắm rửa cho các bạn nhé!']),
-G_('lau',1)]})(),pre:[{bg:'assets/mi1.webp',lines:['Ngày xưa, vua Hùng thứ mười tám có một người con gái tên là Mị Nương!']},{bg:'assets/mi2.webp',lines:['Nàng xinh đẹp hiền lành, ai gặp cũng yêu mến!']},{bg:'assets/mi3.webp',lines:['Vua Hùng muốn chọn cho con một người chồng tài giỏi!']},{bg:'assets/mi4.webp',lines:['Sơn Tinh ở núi Tản Viên! Chàng gọi được cả thú rừng đến giúp!']},{bg:'assets/mi5.webp',lines:['Thủy Tinh ở biển cả! Chàng sai được thủy tộc và sóng nước!']},{bg:'assets/mi6.webp',lines:['Hai chàng đều tài giỏi, Vua Hùng khó chọn lắm!']},{bg:'assets/mi7.webp',lines:['Vua nói: Ai mang sính lễ đến trước sẽ cưới được Mị Nương! Sính lễ có cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']},{bg:'assets/mi8.webp',lines:['Mèo Min gặp Sơn Tinh và xin làm bạn đồng hành, giúp chàng đi tìm sính lễ!']},{bg:'assets/mi9.webp',lines:['Đêm ấy, Sơn Tinh và Min lên đường qua khu rừng!']},{bg:'assets/mi10.webp',lines:['Phải đi thật nhanh thì mới đến trước Thủy Tinh!']}],introBg:'assets/m1e.webp',q0:{bg:'assets/mi10.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]},intro:['Cơm nếp và bánh chưng dân làng đã gói xong!','Giờ Sơn Tinh và Min đi lấy voi chín ngà!','Voi canh rừng rất mạnh! Bé đếm đúng ngà, Min và Sơn Tinh sẽ ra một đòn! Bé đếm giúp Min nhé!'],g:['dem','bo','mau'],mid:[{bg:'assets/m1f.webp',lines:['Voi chín ngà nể phục và hạ ngà chào!','Voi đi theo về dâng Vua Hùng!','Tiếp theo là gà chín cựa trên đồi!','Gà rất tinh ranh, trốn trong bụi! Bé tìm đúng cái bóng của gà để Min và Sơn Tinh bắt được nhé!'],quiz:{ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['<b style="font-size:.9em">⬛</b>','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},{bg:'assets/mi8.webp',lines:['Gà chín cựa chịu thua rồi!','Cuối cùng là ngựa chín hồng mao!','Ngựa phi nhanh như gió! Bé xếp đúng màu bộ lông để Min bắt kịp gió nhé!'],quiz:{ref:'🐎',say:'Hồng mao là lông màu đỏ! Bé chọn màu đỏ nhé!',yes:'Đúng rồi! Màu đỏ!',hint:'Màu đỏ giống quả táo chín nhé!',opts:[['<i class="hqc" style="background:#3b82f6"></i>','màu xanh dương'],['<i class="hqc" style="background:#ef4444"></i>','màu đỏ',1],['<i class="hqc" style="background:#facc15"></i>','màu vàng']]}}],winBg:'assets/n1.webp',win:['Bé giỏi quá! Bé đã giúp Sơn Tinh gom đủ sính lễ và thắng Thủy Tinh!'],after:[{bg:'assets/n2.webp',lines:['Vua Hùng mở tiệc mừng cả làng!','Cả làng cùng ăn bánh chưng!','Hằng năm Thủy Tinh vẫn dâng nước, nhưng cả làng đã biết đoàn kết đắp đê!','Min học được điều hay! Cùng nhau giữ làng, đoàn kết là sức mạnh!']}]},
+S_('n7',['Sơn Tinh|Nước dâng cao bao nhiêu, núi ta cao lên bấy nhiêu!','Min|Bé đếm đúng thì núi cao thêm một bậc nhé!']),
+G_('dem',2,null,[['⛰️','ngọn núi','mountain']]),
+{q:{tall:1,bg:'assets/n7.webp',say:'Núi và nước, bên nào cao hơn? Bé chọn bên cao hơn nhé!',opts:[[BAR(42,'#3b9be8','🌊'),'nước, nước thấp hơn'],[BAR(92,'#6b8e4e','⛰️'),'núi',1]],hint:'Bé nhìn xem bên nào vươn lên cao hơn nhé!',yes:'Đúng rồi! Núi cao hơn nước!',en:'mountain'}},
+S_('m1h',['Thủy Tinh|Ta thua rồi... Năm sau ta sẽ lại đến!','Min|Nước rút rồi! Bùn dính khắp các bạn! Bé tắm rửa cho các bạn nhé!']),
+G_('lau',1),
+S_('n2',['Dân làng tặng Min một mâm bánh chưng. Các bạn thú chưa có bánh.']),
+{q:{man:1,bg:'assets/n2.webp',say:'Các bạn thú chưa có bánh. Min nên làm gì nhỉ?',opts:[[MN(1,BC+'➡️🐘🐒'),'Min chia bánh cho các bạn',1],[MN(0,BC+BC+'😋'),'Min ôm hết bánh ăn một mình'],[MN(3,BC+'🙈'),'Min giấu bánh đi']],hint:'Bạn chưa có thì mình chia cho bạn nhé! Bé chọn lại nào!',yes:'Chia nhau ăn mới vui! Các bạn thú nói: Cảm ơn Min!'}},
+{q:{pic:1,bg:'assets/n2.webp',say:'Bé còn nhớ không? Ai mang sính lễ đến trước?',opts:[[IM('mi5','hqp'),'Thủy Tinh. Thủy Tinh đến trễ'],[IM('mi4','hqp'),'Sơn Tinh',1]],hint:'Chàng ở trên núi đã đến từ sáng sớm nhé!',yes:'Đúng rồi! Sơn Tinh đến trước!'}},
+{q:{pic:1,bg:'assets/n2.webp',say:'Thủy Tinh đến trễ thì đã làm gì?',opts:[[IM('n6','hqp'),'Thủy Tinh dâng nước lên',1],[IM('n4','hqp'),'cảnh dân làng gói bánh']],hint:'Thủy Tinh giận nên gọi nước dâng lên nhé!',yes:'Đúng rồi! Thủy Tinh dâng nước, nhưng cả làng đã cùng nhau đắp đê!'}}
+]})(),
+snd:[['🐘','con voi','tu tu','elephant','toot toot'],['🐯','con hổ','gầm gừ','tiger','roar'],['🐵','con khỉ','khẹc khẹc','monkey','ooh ooh ah ah'],['🐦','con chim','chíp chíp','bird','tweet tweet'],['🐔','con gà','ò ó o','rooster','cock-a-doodle-doo'],['🐴','con ngựa','hí hí','horse','neigh']],
+homes:{h:[['🪵','ở chuồng voi','#a16207'],['🪺','ở ổ rơm','#ca8a04'],['🛖','ở tàu ngựa','#15803d']],a:[['🐘','con voi','elephant',0],['🐓','con gà','chicken',1],['🐎','con ngựa','horse',2]]},
+cards:[['🐯','tiger','con hổ'],['🐻','bear','con gấu'],['🐘','elephant','con voi'],['🐢','turtle','con rùa'],['🦀','crab','con cua'],['🐟','fish','con cá']],
+bath:['con voi','con gà','con ngựa','con hổ'],
+pre:[{bg:'assets/mi1.webp',lines:['Ngày xưa, vua Hùng thứ mười tám có một người con gái tên là Mị Nương!']},{bg:'assets/mi2.webp',lines:['Nàng xinh đẹp hiền lành, ai gặp cũng yêu mến!']},{bg:'assets/mi3.webp',lines:['Vua Hùng muốn chọn cho con một người chồng tài giỏi!']},{bg:'assets/mi4.webp',lines:['Sơn Tinh ở núi Tản Viên! Chàng gọi được cả thú rừng đến giúp!']},{bg:'assets/mi5.webp',lines:['Thủy Tinh ở biển cả! Chàng sai được thủy tộc và sóng nước!']},{bg:'assets/mi6.webp',lines:['Hai chàng đều tài giỏi, Vua Hùng khó chọn lắm!']},{bg:'assets/mi7.webp',lines:['Vua nói: Ai mang sính lễ đến trước sẽ cưới được Mị Nương! Sính lễ có cơm nếp, bánh chưng, voi chín ngà, gà chín cựa và ngựa chín hồng mao!']},{bg:'assets/mi8.webp',lines:['Mèo Min gặp Sơn Tinh và xin làm bạn đồng hành, giúp chàng đi tìm sính lễ!']},{bg:'assets/mi9.webp',lines:['Đêm ấy, Sơn Tinh và Min lên đường qua khu rừng!']},{bg:'assets/mi10.webp',lines:['Phải đi thật nhanh thì mới đến trước Thủy Tinh!']}],introBg:'assets/m1e.webp',q0:{bg:'assets/mi10.webp',say:'Vua Hùng cần bánh chưng! Bé chọn bánh chưng giúp Min nhé!',yes:'Đúng rồi! Đây là bánh chưng!',hint:'Bánh chưng gói bằng lá, hình vuông nhé!',opts:[['🍎','quả táo'],['<i class="bchung"></i>','bánh chưng',1],['🥁','cái trống']]},intro:['Cơm nếp và bánh chưng dân làng đã gói xong!','Giờ Sơn Tinh và Min đi lấy voi chín ngà!','Voi canh rừng rất mạnh! Bé đếm đúng ngà, Min và Sơn Tinh sẽ ra một đòn! Bé đếm giúp Min nhé!'],g:['dem','bo','mau'],mid:[{bg:'assets/m1f.webp',lines:['Voi chín ngà nể phục và hạ ngà chào!','Voi đi theo về dâng Vua Hùng!','Tiếp theo là gà chín cựa trên đồi!','Gà rất tinh ranh, trốn trong bụi! Bé tìm đúng cái bóng của gà để Min và Sơn Tinh bắt được nhé!'],quiz:{ref:'<span class="tray">🍚<i class="bchung" style="width:1em;height:1em;display:inline-block"></i>🐓</span>',say:'Mâm lễ vật hình tròn! Bé chọn hình tròn nhé!',yes:'Đúng rồi! Đây là hình tròn!',hint:'Hình tròn thì tròn xoe, không có góc nhé!',opts:[['<b style="font-size:.9em">⬛</b>','hình vuông'],['🔴','hình tròn',1],['🔺','hình tam giác']]}},{bg:'assets/mi8.webp',lines:['Gà chín cựa chịu thua rồi!','Cuối cùng là ngựa chín hồng mao!','Ngựa phi nhanh như gió! Bé xếp đúng màu bộ lông để Min bắt kịp gió nhé!'],quiz:{ref:'🐎',say:'Hồng mao là lông màu đỏ! Bé chọn màu đỏ nhé!',yes:'Đúng rồi! Màu đỏ!',hint:'Màu đỏ giống quả táo chín nhé!',opts:[['<i class="hqc" style="background:#3b82f6"></i>','màu xanh dương'],['<i class="hqc" style="background:#ef4444"></i>','màu đỏ',1],['<i class="hqc" style="background:#facc15"></i>','màu vàng']]}}],winBg:'assets/n2.webp',win:['Bé giỏi quá! Bé đã giúp Sơn Tinh gom đủ sính lễ và thắng Thủy Tinh!','Min học được điều hay! Đoàn kết là sức mạnh!','Min tặng bé một chiếc bánh chưng!']},
  {n:'Cây khế',sc:0,intro:['Đại Bàng Tham Ăn muốn ăn hết khế trong vườn!','Min cưỡi Chim Đại Bàng bay tới vườn khế! Bé cùng Min hái trái cây nhé!'],g:['tao','dem'],mid:{bg:'assets/q1.webp',lines:['Khế đủ rồi!','Đại Bàng còn đòi đếm khế nữa! Bé đếm giúp Min nhé!']},win:['Min chia khế cho Đại Bàng!','Đại Bàng no nê và hết tham lam!','Min học được điều hay! Ăn quả nhớ kẻ trồng cây!']},
  {n:'Thạch Sanh',sc:1,intro:['Chằn Tinh lông xanh làm cả khu rừng sợ hãi!','Min cưỡi trâu vào rừng sâu! Bé cùng Min đi tìm các bạn nhé!'],g:['rung','dan'],mid:{bg:'assets/q2.webp',lines:['Chằn Tinh nghe tiếng đàn bắt đầu buồn ngủ!','Đàn thần cần đúng hình! Bé dán hình vào đúng chỗ nhé!']},dan:0,win:['Tiếng đàn thần vang lên!','Chằn Tinh buồn ngủ rồi hiền lành!','Min học được điều hay! Người tốt luôn được giúp đỡ!']},
  {n:'Con Rồng cháu Tiên',sc:3,intro:['Rồng Con Nghịch xoáy lốc cuốn bóng bay và diều của cả làng!','Min cưỡi Rồng Việt bay lên trời! Mình bay lên lấy lại nào!'],g:['bong','dan'],mid:{bg:'assets/q4.webp',lines:['Bóng bay đã bay lên!','Rồng Con còn muốn chơi! Bé dán hình vào đúng chỗ giúp Min nhé!']},dan:3,win:['Rồng Con thôi nghịch ngợm!','Rồng Con đưa Min bay một vòng!','Min học được điều hay! Người Việt là con Rồng cháu Tiên!']},
@@ -1652,18 +1739,21 @@ let HERO={on:false};
 function heroDone(i){return !!(S.hero||{})[i]}
 function renderHero(){$('hero').classList.toggle('art',ILLON());const hm=$('hMin');if(ILLON()){hm.src=hU(HIMG.hero[0]);hm.style.display='';$('hMin0').style.display='none'}else{hm.style.display='none'}
  const open=i=>i===0||heroDone(i-1);
- $('hgrid').innerHTML=MISSIONS.map((m,i)=>`<button class="hcard ${open(i)?'':'lock'} ${heroDone(i)?'done':''}" data-hm2="${i}" ${open(i)?'':'disabled'} aria-label="${m.n}"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.scene[m.sc])}')`:''}"></span><b>${i+1}</b>${heroDone(i)?'<i>⭐</i>':open(i)?'':'<i>🔒</i>'}<small>${m.n}</small></button>`).join('')
+ $('hgrid').innerHTML=MISSIONS.map((m,i)=>`<button class="hcard ${open(i)?'':'lock'} ${heroDone(i)?'done':''}" data-hm2="${i}" ${open(i)?'':'disabled'} aria-label="${m.n}"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.scene[m.sc])}')`:''}"></span><b>${i+1}</b>${heroDone(i)?'<i>⭐</i>':open(i)?((S.hstep||{})[i]>0?'<i class="hgo">▶️</i>':''):'<i>🔒</i>'}<small>${m.n}</small></button>`).join('')
   +`<button class="hcard bonus" data-hm2="team" aria-label="Túi quà Việt Nam"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.scene[0])}')`:''}"></span><b>🎁</b><small>Túi quà Việt Nam</small></button>`
   +`<button class="hcard bonus" data-hm2="dan" aria-label="Dán hình"><span class="hth" style="${ILLON()?`background-image:url('${hU(HIMG.stk[0])}')`:''}"></span><b>🧩</b><small>Dán hình</small></button>`;
  setTimeout(()=>{if($('hero').classList.contains('on')&&!HERO.on)speak('Chào bé! Mình là siêu nhân Min! Bé chọn một nhiệm vụ để cùng Min giúp các bạn nhé!')},400)}
 let hTok=0;
-function hQuiz(q,done){const o=$('hq');o.style.backgroundImage=q.bg&&ILLON()?`linear-gradient(rgba(8,24,48,.55),rgba(8,24,48,.7)),url('${hU(q.bg)}')`:'';$('hqt').textContent=q.say;$('hqr').innerHTML=q.ref||'';let w=0;const tk=++hTok;
+function hQuiz(q,done){const o=$('hq');o.style.backgroundImage=q.bg&&ILLON()?`linear-gradient(rgba(8,24,48,.55),rgba(8,24,48,.7)),url('${hU(q.bg)}')`:'';$('hqt').textContent=q.say;$('hqr').innerHTML=q.ref||'';let w=0,lock=0;const tk=++hTok;
+ o.classList.toggle('man',!!(q.man||q.tall));o.classList.toggle('pic',!!q.pic);
  $('hqo').innerHTML=q.opts.map((x,i)=>`<button data-q="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('');o.classList.add('on');$('hst').classList.remove('on');
  killVoice();sSay(q.say);
- o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=q.opts[+b.dataset.q];if(x[2]){jingle('ok');b.classList.add('good');burst(30);sSay(q.yes||'Giỏi quá!',()=>setTimeout(()=>{o.classList.remove('on');hideHand();done&&done()},400))}
-  else{w++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');jingle('no');
-   if(w===1)sSay(`Đây là ${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);
-   else{sSay('Min chỉ cho bé nhé! Bé chạm vào chỗ có bàn tay!');const g=o.querySelector('button[data-q="'+q.opts.findIndex(y=>y[2])+'"]');setTimeout(()=>pointAt(g),500)}}})}
+ const fin=()=>setTimeout(()=>{if(tk!==hTok)return;o.classList.remove('on');hideHand();done&&done()},400);
+ o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lock)return;const x=q.opts[+b.dataset.q];if(x[2]){lock=1;jingle('ok');o.querySelectorAll('button').forEach(z=>z.classList.remove('hint'));b.classList.add('good');burst(30);sSay((q.man?x[1]+'. ':'')+(q.yes||'Giỏi quá!'),()=>q.en?sEn(q.en,fin):fin())}
+  else{w++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');jingle('no');const g=o.querySelector('button[data-q="'+q.opts.findIndex(y=>y[2])+'"]');
+   if(q.man||q.pic){sSay(`${q.man?'':'Đây là '}${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);if(w>=2||q.man){g.classList.remove('hint');void g.offsetWidth;g.classList.add('hint')}}
+   else if(w===1)sSay(`Đây là ${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);
+   else{sSay('Min chỉ cho bé nhé! Bé chạm vào chỗ có bàn tay!');setTimeout(()=>pointAt(g),500)}}})}
 function hScene(o){killVoice();const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg').parentElement.style.setProperty('--hb',ILLON()?`url('${hU(o.bg)}')`:'none');h.classList.toggle('nobg',!ILLON());
  const hh=$('hstHero');hh.style.display=o.nohero?'none':'';hh.src=ILLON()&&!o.nohero?hU(HIMG.hero[o.pose||1]):'';hh.className='hhero '+(o.anim||'fly');
  const cl=$('hstCl');if(o.cloud!=null&&ILLON()){cl.src=hU(HIMG.cloud[o.cloud]);cl.style.display=''}else cl.style.display='none';
@@ -1680,7 +1770,7 @@ function playIntro(done){let i=0;const pg=()=>{if(i>=INTRO.length){$('hst').clas
   const o=INTRO[i++];hScene({bg:o.bg,nohero:1,lines:o.lines,burst:i===INTRO.length,next:pg});$('hstDots').innerHTML=INTRO.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')};
  $('hst').classList.add('intro');pg()}
 function startMission(i){$('hst').classList.remove('intro');$('hstDots').innerHTML='';if(i==='dan'){HERO={on:true,m:'dan',gi:0,g:['dan']};return heroPlay()}
- const m=MISSIONS[i];if(m.steps){const k=heroDone(i)?0:((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};for(let j=k-1;j>=0;j--)if(m.steps[j].s){HERO.lastBg=m.steps[j].s.bg;break}return runStep()}
+ const m=MISSIONS[i];if(m.steps){if((S.hsv||0)<59){S.hstep={};S.hsv=59;save()}const k=((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};for(let j=k-1;j>=0;j--)if(m.steps[j].s){HERO.lastBg=m.steps[j].s.bg;break}return runStep()}
  HERO={on:true,m:i,gi:0,g:m.g};const pre=(m.pre||[]).slice();
  const go=()=>{const p=pre.shift();if(p)hScene({bg:p.bg,nohero:1,lines:p.lines,next:go});else hScene({bg:m.introBg||HIMG.scene[m.sc],nohero:1,lines:m.intro,next:()=>m.q0?hQuiz({bg:m.introBg||HIMG.scene[m.sc],...m.q0},heroPlay):heroPlay()})};go()}
 function heroLevel(id){if(HERO.lv)return HERO.lv;if(HERO.m==='dan')return Math.min(MAXL,S.lv.dan||1);return HERO.m<2?1:HERO.m<4?2:3}
@@ -1691,7 +1781,8 @@ function heroPlay(){$('hst').classList.remove('on');const id=HERO.g[HERO.gi];cur
 function runStep(){const st=HERO.steps.shift();if(!st)return heroFinish(MISSIONS[HERO.m],HERO.m);HERO.si=(HERO.si||0)+1;
  if(st.s){HERO.lastBg=st.s.bg;hScene({bg:st.s.bg,nohero:1,lines:st.s.lines,next:runStep})}
  else if(st.q)hQuiz({bg:st.q.bg||HERO.lastBg,...st.q},runStep);
- else if(st.g){HERO.g=[st.g];HERO.gi=0;HERO.lv=st.l||1;HERO.th=st.t||null;if(A[st.g]&&st.o!=null)A[st.g].off=st.o;heroPlay()}}
+ else if(st.brk){const m=HERO.m;S.hstep=S.hstep||{};S.hstep[m]=HERO.si;save();HERO.on=false;hScene({bg:st.brk.bg,nohero:1,burst:1,lines:st.brk.lines,next:()=>{$('hst').classList.remove('on');show('hero')}})}
+ else if(st.g){HERO.g=[st.g];HERO.gi=0;HERO.lv=st.l||1;HERO.th=st.t||null;HERO.mx=st.mx||0;if(A[st.g]&&st.o!=null)A[st.g].off=st.o;heroPlay()}}
 function heroWon(){burst(40);jingle('win');const m=HERO.m;HERO.gi++;
  if(m==='dan'){S.lv.dan=Math.min(MAXL,(S.lv.dan||1)+1);save();HERO.on=false;hScene({bg:HIMG.stk[(S.lv.dan+2)%4],pose:2,anim:'cheer',lines:['Bé giỏi quá!'],burst:1,next:()=>{$('hst').classList.remove('on');show('hero')}});return}
  const M=MISSIONS[m];
@@ -1777,11 +1868,11 @@ const HABIT=[['🐟','con cá','fish',0],['🐬','cá heo','dolphin',0],['🐙',
  ['🐮','con bò','cow',2],['🐷','con heo','pig',2],['🐔','con gà','chicken',2],['🐑','con cừu','sheep',2],['🐴','con ngựa','horse',2],['🦆','con vịt','duck',2],
  ['🐦','con chim','bird',3],['🦋','con bướm','butterfly',3],['🐝','con ong','bee',3],['🦉','cú mèo','owl',3],['🦅','đại bàng','eagle',3],['🐞','bọ rùa','ladybug',3]];
 A.nha={title:'Nhà của các con vật',rounds:4,
- start(){this.r=0;this.rounds=[0,4,4,5,5,6][PL];this.h=PL===1?shuffle([0,1,2,3]).slice(0,2):PL===2?shuffle([0,1,2,3]).slice(0,3):[0,1,2,3];this.used=[];this.round()},
- round(){this.lock=false;const pool=HABIT.filter(a=>this.h.includes(a[3])&&!this.used.includes(a)&&(PL>=4||HABIT.indexOf(a)%6<4));this.a=pick(pool.length?pool:HABIT.filter(a=>this.h.includes(a[3])));this.used.push(this.a);
-  $('stage').innerHTML=`<div class="homes"><div class="lost" id="lost">${this.a[0]}</div><div class="hrow n${this.h.length}">${this.h.map(k=>`<button class="hm" data-hm="${k}" style="--c:${HOMES[k][3]}" aria-label="${HOMES[k][1]}"><span>${ILLON()?illImg(ILL.homes[k],'hbadge'):HOMES[k][0]}</span><b>${cap(HOMES[k][1])}</b></button>`).join('')}</div></div>`;
+ start(){this.r=0;this.rounds=[0,4,4,5,5,6][PL];this.h=PL===1?shuffle([0,1,2,3]).slice(0,2):PL===2?shuffle([0,1,2,3]).slice(0,3):[0,1,2,3];this.used=[];const SH=this.SH=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].homes||null;this.H=SH?SH.h.map(x=>[x[0],x[1],0,x[2]]):HOMES;if(SH){this.rounds=SH.a.length;this.h=SH.h.map((_,k)=>k);this.q=shuffle(SH.a.slice())}this.round()},
+ round(){this.lock=false;const HOMES=this.H;if(this.SH)this.a=this.q[this.r];else{const pool=HABIT.filter(a=>this.h.includes(a[3])&&!this.used.includes(a)&&(PL>=4||HABIT.indexOf(a)%6<4));this.a=pick(pool.length?pool:HABIT.filter(a=>this.h.includes(a[3])));this.used.push(this.a)}
+  $('stage').innerHTML=`<div class="homes"><div class="lost" id="lost">${this.a[0]}</div><div class="hrow n${this.h.length}">${this.h.map(k=>`<button class="hm" data-hm="${k}" style="--c:${HOMES[k][3]}" aria-label="${HOMES[k][1]}"><span>${ILLON()&&!this.SH?illImg(ILL.homes[k],'hbadge'):HOMES[k][0]}</span><b>${cap(HOMES[k][1])}</b></button>`).join('')}</div></div>`;
   mood('idle');talk(`${cap(this.a[1])} sống ở đâu nhỉ? Bé đưa ${this.a[1]} về nhà nhé!`,null,`${cap(this.a[1])} sống ở đâu?`)},
- tap(b){if(this.lock)return;const k=+b.dataset.hm;
+ tap(b){if(this.lock)return;const k=+b.dataset.hm,HOMES=this.H;
   if(k===this.a[3]){this.lock=true;const l=$('lost'),r1=l.getBoundingClientRect(),r2=b.getBoundingClientRect();l.style.transform=`translate(${r2.left+r2.width/2-r1.left-r1.width/2}px,${r2.top-r1.top}px) scale(.5)`;
     sparkle(b);mood('happy','hop');jingle('ok');burst(16);bi(`Đúng rồi! ${cap(this.a[1])} sống ${HOMES[k][1]}. Tiếng Anh là:`,this.a[2],()=>{if(++this.r>=this.rounds)win();else this.round()})}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');mood('sad','no-no');jingle('no');speak(`${cap(this.a[1])} không sống ${HOMES[k][1]} đâu. Thử nhà khác nhé!`);$('say').textContent='Thử nhà khác nhé!'}},
@@ -1823,13 +1914,13 @@ const COUNTA=ANIMALS.filter(a=>ANIMAL_EN[a[1]]&&!/ /.test(ANIMAL_EN[a[1]]));
 const gbtn='class="gopt"';
 A.dem={title:'Đếm cùng Min',rounds:4,
  start(){this.r=0;this.round()},
- round(){this.lock=false;this.hp=0;const max=[0,3,5,7,10,10][PL],no=[0,2,3,3,3,4][PL];const n=rnd(1,max);this.n=n;
-  const MA=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].an;const pool=HERO.on&&HERO.th?HERO.th:MA?COUNTA.filter(x=>MA.includes(x[1])):COUNTA;const a=this.a=pick(pool.filter(x=>x!==this.a));let opts=[n];while(opts.length<no){const v=rnd(1,max);if(!opts.includes(v))opts.push(v)}this.opts=shuffle(opts);
+ round(){this.lock=false;this.hp=0;const max=HERO.on&&HERO.mx||[0,3,5,7,10,10][PL],no=[0,2,3,3,3,4][PL];const n=HERO.on&&HERO.mx?(this.r>=this.rounds-1?max:rnd(Math.max(2,this.r*2+1),Math.min(max,this.r*2+5))):rnd(1,max);this.n=n;
+  const MA=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].an;const pool=HERO.on&&HERO.th?HERO.th:MA?COUNTA.filter(x=>MA.includes(x[1])):COUNTA;const a=this.a=pick(pool.length>1?pool.filter(x=>x!==this.a):pool);let opts=[n];while(opts.length<no){const v=rnd(1,max);if(!opts.includes(v))opts.push(v)}this.opts=shuffle(opts);
   const cols=n<=3?n:n<=6?3:n<=8?4:5;
   $('stage').innerHTML=`<div class="cnt"><div class="field" style="--cols:${cols}">${Array.from({length:n},(_,i)=>`<span class="ci" style="--d:${i*.08}s">${a[0]}</span>`).join('')}</div>
    <div class="nums n${no}">${this.opts.map(v=>`<button ${gbtn} data-g="${v}" aria-label="số ${NUMS[v]}"><b>${v}</b><i>${'●'.repeat(v)}</i></button>`).join('')}</div></div>`;
   this.cnt=0;document.querySelectorAll('.ci').forEach(el=>el.onclick=()=>{if(el.classList.contains('on'))return;el.classList.add('on');this.cnt++;el.dataset.n=this.cnt;note(500+this.cnt*45,.12);speak(NUMS[this.cnt])});
-  mood('idle');talk(`Có bao nhiêu ${a[1]}? Bé đếm rồi chạm vào số đúng nhé!`,null,`Có mấy ${a[0]}?`)},
+  mood('idle');talk(`Có bao nhiêu ${a[1]}? Bé đếm rồi chạm vào số đúng nhé!`,null,`Có mấy ${/</.test(a[0])?a[1]:a[0]}?`)},
  help(){if(this.lock||this.hp)return;this.hp=1;const it=[...document.querySelectorAll('.ci')];it.forEach(e=>{e.classList.remove('on');delete e.dataset.n});this.cnt=0;const tk=this.r;it.forEach((e,i)=>setTimeout(()=>{if(cur!=='dem'||this.r!==tk||!e.isConnected)return;e.classList.add('on');e.dataset.n=i+1;this.cnt=i+1;note(500+i*45,.12);speak(NUMS[i+1]);if(i===it.length-1){this.hp=0;setTimeout(()=>{if(!e.isConnected)return;const f=document.querySelector('.cnt .field');if(f){const t=document.createElement('div');t.className='ctot';t.textContent=it.length;f.appendChild(t);setTimeout(()=>t.remove(),2200)}speak('Có tất cả '+NUMS[it.length]+'! Bé chạm vào số '+NUMS[it.length]+' nhé!')},1000)}},i*1100))},
  tap(b){if(this.lock)return;const v=+b.dataset.g;
   if(v===this.n){this.lock=true;sparkle(b);mood('happy','hop');jingle('ok');burst(18);const en=this.a[2]||ANIMAL_EN[this.a[1]];
@@ -1840,7 +1931,7 @@ A.dem={title:'Đếm cùng Min',rounds:4,
 const BATHA=['con heo','con chó','con mèo','con voi','con gấu','con khỉ','con cừu','con vịt','con bò','con ngựa','gấu trúc','con thỏ'].map(n=>ANIMALS.find(a=>a[1]===n)||['🐑',n]);
 A.lau={title:'Tắm cho các bạn',rounds:2,
  start(){this.r=0;this.round()},
- round(){this.lock=false;const k=[0,3,4,5,6,8][PL];this.k=k;this.left=k;const a=this.a=pick(BATHA.filter(x=>x!==this.a));
+ round(){this.lock=false;const k=[0,3,4,5,6,8][PL];this.k=k;this.left=k;const SB=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].bath;const BP=SB?SB.map(n=>ANIMALS.find(a=>a[1]===n)).filter(Boolean):BATHA;const a=this.a=pick(BP.filter(x=>x!==this.a));
   const sp=shuffle(Array.from({length:12},(_,i)=>[22+(i%4)*19+rnd(-4,4),18+(i/4|0)*24+rnd(-4,4)])).slice(0,k);
   $('stage').innerHTML=`<div class="bath"><div class="tubwrap"><span class="ba">${a[0]}</span>${sp.map((q,i)=>`<button class="mud" data-g="${i}" style="left:${q[0]}%;top:${q[1]}%;--r:${rnd(0,90)}deg" aria-label="vết bùn"></button>`).join('')}<div class="tub">${ILLON()?illImg(ILL.tub,'tubi'):'🛁'}</div></div><div class="prog">${'<i></i>'.repeat(k)}</div></div>`;
   document.querySelectorAll('.mud').forEach(m=>m.addEventListener('pointerenter',e=>{if(e.buttons)this.tap(m)}));
@@ -1859,7 +1950,7 @@ const SOUNDS=[['🐱','con mèo','meo meo','cat','meow'],['🐶','con chó','gâ
  ['🐴','con ngựa','hí hí','horse','neigh'],['🐦','con chim','chíp chíp','bird','tweet tweet'],['🐵','con khỉ','khẹc khẹc','monkey','ooh ooh ah ah'],['🦁','sư tử','gầm gừ','lion','roar']];
 A.tieng={title:'Ai kêu thế nhỉ?',rounds:4,
  start(){this.r=0;this.round()},
- round(){this.lock=false;const no=[0,2,3,3,4,4][PL];const pool=SOUNDS.slice(0,PL<=2?6:SOUNDS.length);const ch=shuffle(pool.filter(x=>x!==this.t)).slice(0,no);this.t=ch[0];this.ch=shuffle(ch);
+ round(){this.lock=false;const no=[0,2,3,3,4,4][PL];const SP=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].snd;const pool=SP||SOUNDS.slice(0,PL<=2?6:SOUNDS.length);const ch=shuffle(pool.filter(x=>x!==this.t)).slice(0,no);this.t=ch[0];this.ch=shuffle(ch);
   $('stage').innerHTML=`<div class="snd"><button class="ear" id="earBtn" aria-label="Nghe lại">👂🔊</button><div class="pond n${no}">${this.ch.map((a,i)=>`<button class="fish" data-g="${i}" aria-label="${a[1]}"><span style="font-size:clamp(60px,15vw,110px);line-height:1">${a[0]}</span></button>`).join('')}</div></div>`;
   const t=this.t;this.say=PL===5?()=>{$('say').textContent=`Who says ${t[4]}?`;speak('Min hỏi bằng tiếng Anh nè, bé nghe nhé.',()=>speakEn(`Who says ${t[4]}?`))}:()=>talk(`Con gì kêu ${t[2]}? Bé chạm vào con vật đó nhé!`,null,`Con gì kêu "${t[2]}"?`);
   $('earBtn').onclick=e=>{e.stopPropagation();this.say()};mood('idle');this.say()},
@@ -1911,7 +2002,7 @@ A.mecung={title:'Mê cung',rounds:3,off:0,
  path(a,b){const prev={[a]:-1},q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const d of this.nbrs(c))if(!(d in prev)){prev[d]=c;q.push(d)}}if(!(b in prev))return null;const p=[];for(let c=b;c!==-1;c=prev[c])p.unshift(c);return p},
  round(){this.lock=false;this.drag=false;const n=this.n=[0,4,5,6,7,8][PL];this.w=this.gen(n);this.cur=0;this.goal=n*n-1;const ti=(this.r+this.off)%4,th=this.th=this.TH[ti];
   const LS=innerWidth>innerHeight&&innerHeight<=520,cs=LS?Math.max(30,Math.min(66,Math.floor((innerHeight-100)/n))):Math.max(36,Math.min(66,Math.floor((Math.min(innerWidth,560)-30)/n)));
-  const cells=this.w.map((w,i)=>`<div class="mzc" data-c="${i}" style="border-color:${w.map(v=>v?'var(--wl)':'transparent').join(' ')}">${i===0?'<span class="tok" id="mzTok"><img src="assets/min3.webp" alt="" draggable="false"></span>':''}${i===this.goal?'<span class="mzg">🏡</span>':(i>0&&Math.random()<.18?`<span class="mzd">${th.dec}</span>`:'')}</div>`).join('');
+  const cells=this.w.map((w,i)=>`<div class="mzc" data-c="${i}" style="border-color:${w.map(v=>v?'var(--wl)':'transparent').join(' ')}">${i===0?'<span class="tok" id="mzTok"><img src="assets/min3.webp" alt="" draggable="false"></span>':''}${i===this.goal?'<span class="mzg">'+(HERO.on?'🛖':'🏡')+'</span>':(i>0&&Math.random()<.18?`<span class="mzd">${th.dec}</span>`:'')}</div>`).join('');
   $('stage').innerHTML=`<div class="mzw"><div class="mz" id="mz" style="--n:${n};--cs:${cs}px;--bg:${th.bg};--wl:${th.wl}">${cells}</div></div>`;
   const mz=$('mz');mz.onpointerdown=e=>{this.drag=true;try{mz.setPointerCapture(e.pointerId)}catch(x){}this.at(e)};mz.onpointermove=e=>{if(this.drag)this.at(e)};mz.onpointerup=mz.onpointercancel=()=>{this.drag=false};mz.onclick=e=>{const c=e.target.closest&&e.target.closest('[data-c]');if(c)this.goCell(+c.dataset.c)};
   mood('idle');talk(this.SAY[ti],null,'Kéo Min về nhà!')},
@@ -1925,7 +2016,7 @@ A.ga9={title:'Gà chín cựa',rounds:3,off:0,
  start(){this.r=0;this.round()},
  round(){this.lock=false;this.k=0;this.mode=(this.r+this.off)%3;const N=this.N=[0,3,5,7,9,9][PL];
   if(this.mode===0){const ord=shuffle(Array.from({length:N},(_,i)=>i+1));
-   $('stage').innerHTML=`<div class="g9"><div class="g9c">🐓</div><div class="g9s">${Array.from({length:N},(_,i)=>`<i class="g9slot" id="gs${i+1}">${i+1}</i>`).join('')}</div><div class="g9t">${ord.map(k=>`<button class="g9b" data-g="${k}" aria-label="cựa số ${k}">🦶<b>${k}</b></button>`).join('')}</div></div>`;
+   $('stage').innerHTML=`<div class="g9"><div class="g9c">🐓</div><div class="g9s">${Array.from({length:N},(_,i)=>`<i class="g9slot" id="gs${i+1}">${i+1}</i>`).join('')}</div><div class="g9t">${ord.map(k=>`<button class="g9b" data-g="${k}" aria-label="cựa số ${k}"><img class="oi" src="assets/o-cua.webp" alt=""><b>${k}</b></button>`).join('')}</div></div>`;
    mood('idle');talk(`Gà thần mất cựa rồi! Bé gắn đủ ${NUMS[N]} cựa, theo thứ tự từ một nhé!`,null,`Gắn ${N} cựa!`)}
   else if(this.mode===1){const T=this.T=[0,3,5,6,9,9][PL];const others=shuffle([2,3,4,5,6,7,8,9,10].filter(x=>x!==T)).slice(0,2);const ch=this.ch=shuffle([T,...others]);
    $('stage').innerHTML=`<div class="g9"><div class="g9q">${ch.map((c,i)=>`<button class="g9d" data-g="${i}" aria-label="gà ${c} cựa"><span class="g9e">🐓</span><span class="g9sp">${Array.from({length:c},()=>'<i></i>').join('')}</span></button>`).join('')}</div></div>`;
@@ -1960,6 +2051,54 @@ A.ghep={title:'Ghép hình mẫu',rounds:3,off:0,SUB:[['🐘','voi'],['🐓','g�
  drop(p,s){if(+s.dataset.s===+p.dataset.p){s.classList.add('ok');p.remove();sparkle(s);note(700,.1);if(--this.left<=0){this.lock=true;mood('happy','hop');jingle('ok');burst(40);talk(`Giỏi quá! Min ghép được con ${this.sub[1]} rồi! Tiếng Anh là:`,()=>speakEn(({'voi':'elephant','gà':'rooster','ngựa':'horse'})[this.sub[1]],()=>{if(++this.r>=this.rounds)win();else this.round()}))}}
   else{s.classList.remove('no');void s.offsetWidth;s.classList.add('no');jingle('no');mood('sad','no-no');talk('Mảnh này không nằm ở đây. Bé nhìn hình mẫu rồi thử chỗ khác nhé!',null,'Nhìn hình mẫu nhé!');const m=$('ghs');if(m){m.classList.add('big');setTimeout(()=>m.classList.remove('big'),2200)}}},
  target(){return this.lock?null:document.querySelector('.ghp')}};
+
+// ===== v59 Chapter-1 story games: wrap bánh chưng, red-mane horse, build the dyke =====
+function dragTap(el,onDrop){el.onpointerdown=e=>{if(el.disabled)return;e.preventDefault();const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.removeAttribute('id');g.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:90;pointer-events:none;opacity:.92`;let mv=0;const ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;
+  const m=ev=>{if(!mv&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<10)return;if(!mv){mv=1;document.body.appendChild(g);el.style.opacity=.25}g.style.left=ev.clientX-ox+'px';g.style.top=ev.clientY-oy+'px'};
+  const u=ev=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);g.remove();el.style.opacity='';el._dt=Date.now();onDrop(mv?document.elementFromPoint(ev.clientX,ev.clientY):null,el,mv)};
+  addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)};
+ el.onclick=()=>{if(Date.now()-(el._dt||0)<600)return;onDrop(null,el,0)}}
+A.goi={title:'Gói bánh chưng',rounds:2,
+ ING:[['🍃','lá dong','#3f9b4b'],['🍚','gạo nếp','#fbfbf0'],['🫘','đậu xanh','#f2cf52'],['🥩','thịt','#e89a9a']],
+ start(){this.r=0;this.round()},
+ round(){this.lock=false;const n=this.n=PL<=1?(this.r?4:2):4;this.k=0;this.seq=[0,1,2,3].slice(0,n);
+  $('stage').innerHTML=`<div class="gb"><div class="gbm"><div class="gbs">${this.seq.map((i,j)=>`<i id="gbq${j}" class="${j?'':'now'}"><b>${j+1}</b>${this.ING[i][0]}</i>`).join('')}</div><div class="gbk" id="gbk"><span class="gbh">?</span></div></div><div class="gbt">${shuffle(this.seq.slice()).map(i=>`<button class="gbi" data-i="${i}" aria-label="${this.ING[i][1]}">${this.ING[i][0]}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('.gbi').forEach(b=>dragTap(b,(t,el,mv)=>{if(mv&&!(t&&t.closest&&t.closest('#gbk')))return;this.put(el)}));
+  mood('idle');talk(n===2?'Mình gói bánh chưng nhé! Bé xếp lá dong trước, rồi tới gạo nếp!':'Bé xếp theo thứ tự nhé! Lá dong, gạo nếp, đậu xanh, rồi tới thịt!',null,'Gói bánh chưng!')},
+ put(b){if(this.lock||b.classList.contains('used'))return;const i=+b.dataset.i,need=this.seq[this.k];
+  if(i===need){b.classList.add('used');const k=$('gbk'),l=document.createElement('div');l.className='gbl';l.style.setProperty('--c',this.ING[i][2]);l.style.setProperty('--i',this.k);l.textContent=this.ING[i][0];const h=k.querySelector('.gbh');h&&h.remove();k.appendChild(l);$('gbq'+this.k).className='ok';this.k++;const nx=$('gbq'+this.k);nx&&(nx.className='now');sparkle(k);note(600+this.k*80,.12);WR=0;
+   if(this.k>=this.n){this.lock=true;setTimeout(()=>{if(cur!=='goi')return;k.innerHTML='<img class="gbf" src="assets/o-banhchung.webp" alt="">';mood('happy','hop');jingle('ok');burst(30);bi('Gói xong rồi! Bánh chưng vuông vức thơm quá! Tiếng Anh là:','sticky rice cake',()=>{if(++this.r>=this.rounds)win();else this.round()})},600)}
+   else speak(cap(this.ING[i][1])+'!')}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');mood('sad','no-no');const nd=this.ING[need];$('say').textContent=`Xếp ${nd[1]} trước nhé!`;jingle("no");speak(`Đây là ${this.ING[i][1]}. Mình xếp ${nd[1]} trước nhé!`)}},
+ help(){if(this.lock)return;const q=$('gbq'+this.k);if(q){q.classList.remove('now');void q.offsetWidth;q.classList.add('now')}speak(`Bé nhìn hình mẫu ở trên nhé! Bây giờ tới ${this.ING[this.seq[this.k]][1]}!`)},
+ target(){return !this.lock&&document.querySelector(`.gbi[data-i="${this.seq[this.k]}"]:not(.used)`)}};
+A.ngua={title:'Chọn ngựa bờm đỏ',rounds:3,
+ C:[['đỏ','#e11d2e'],['nâu','#6b3f1d'],['đen','#1f2937'],['trắng','#f8fafc'],['vàng','#f5b301']],
+ horse(m){return `<svg viewBox="0 0 124 104" class="hsv"><g stroke="#5b3a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M26 50 q-18 4 -16 34" fill="none" stroke="${m}" stroke-width="9"/><path d="M26 50 q-18 4 -16 34" fill="none" stroke-width="0"/><rect x="30" y="62" width="9" height="34" rx="4" fill="#c18a4e"/><rect x="45" y="64" width="9" height="34" rx="4" fill="#d9a066"/><rect x="70" y="64" width="9" height="34" rx="4" fill="#c18a4e"/><rect x="84" y="62" width="9" height="34" rx="4" fill="#d9a066"/><ellipse cx="60" cy="56" rx="36" ry="19" fill="#d9a066"/><path d="M76 50 L90 18 L106 24 L98 60 Z" fill="#d9a066"/><path d="M88 18 q16 -12 28 8 l-3 11 q-11 5 -20 -4z" fill="#d9a066"/><path d="M94 8 l3 -8 l5 9z" fill="#d9a066"/><path d="M72 48 L88 14 q7 -8 12 -1 L86 30 L84 54z" fill="${m}"/><circle cx="107" cy="21" r="2.4" fill="#222" stroke="none"/></g></svg>`},
+ start(){this.r=0;this.round()},
+ round(){this.lock=false;const no=Math.min(4,(PL<=1?2:3)+this.r);const ch=this.ch=shuffle([0,...shuffle([1,2,3,4]).slice(0,no-1)]);
+  $('stage').innerHTML=`<div class="ng n${no}">${ch.map((c,i)=>`<button class="ngb" data-g="${i}" style="--d:${(i*.23).toFixed(2)}s" aria-label="ngựa bờm ${this.C[c][0]}">${this.horse(this.C[c][1])}</button>`).join('')}</div>`;
+  mood('idle');talk('Ngựa hồng mao có bờm màu đỏ! Bé chạm vào con ngựa bờm đỏ nhé!',null,'Tìm ngựa bờm đỏ!')},
+ tap(b){if(this.lock)return;const c=this.C[this.ch[+b.dataset.g]];
+  if(c[0]==='đỏ'){this.lock=true;b.classList.add('got');sparkle(b);mood('happy','hop');jingle('ok');burst(18);bi('Hí hí! Đúng rồi! Ngựa bờm màu đỏ! Tiếng Anh là:','red',()=>{if(++this.r>=this.rounds)win();else this.round()})}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');mood('sad','no-no');$('say').textContent='Đỏ như lửa nhé!';jingle("no");speak(`Đây là ngựa bờm màu ${c[0]}. Màu đỏ thì đỏ như lửa nhé!`)}},
+ help(){if(this.lock)return;const s=document.querySelector('.ng');if(!s)return;const f=document.createElement('div');f.className='ngh';f.textContent='🔥';s.appendChild(f);setTimeout(()=>f.remove(),2600);speak('Màu đỏ giống ngọn lửa này nè! Bé tìm con ngựa có bờm màu như vậy nhé!')},
+ target(){return !this.lock&&document.querySelector(`.ngb[data-g="${this.ch.indexOf(0)}"]`)}};
+A.de={title:'Đắp đê',rounds:2,
+ SH:{bao:['bao đất','<svg viewBox="0 0 100 70"><path d="M12 22 q38 -16 76 0 q8 22 0 40 q-38 10 -76 0 q-8 -20 0 -40z" fill="#b98a55" stroke="#6b4a26" stroke-width="4"/><path d="M38 15 q12 -14 24 0" fill="none" stroke="#6b4a26" stroke-width="5" stroke-linecap="round"/><path d="M28 36 q22 8 44 0" fill="none" stroke="#8a6537" stroke-width="3" stroke-linecap="round"/></svg>'],coc:['cọc tre','<svg viewBox="0 0 40 110"><rect x="9" y="4" width="22" height="102" rx="9" fill="#9ccc52" stroke="#4d7a1f" stroke-width="4"/><path d="M9 38h22M9 72h22" stroke="#4d7a1f" stroke-width="4"/></svg>']},
+ start(){this.r=0;this.round()},
+ round(){this.lock=false;const n=this.n=Math.min(8,(PL<=1?3:5)+this.r*2);let sl;do{sl=Array.from({length:n},()=>Math.random()<.6?'bao':'coc')}while(!sl.includes('bao')||!sl.includes('coc'));this.left=n;
+  $('stage').innerHTML=`<div class="dd"><div class="ddw" id="ddw" style="--w:1"><span>🌊 🌊 🌊 🌊 🌊</span></div><div class="ddr">${sl.map((k,i)=>`<div class="dds ${k}" data-s="${i}" data-k="${k}">${this.SH[k][1]}</div>`).join('')}</div><div class="ddt">${shuffle(sl.slice()).map((k,i)=>`<button class="ddp ${k}" data-k="${k}" aria-label="${this.SH[k][0]}">${this.SH[k][1]}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('.ddp').forEach(p=>dragTap(p,(t,el,mv)=>{if(mv){const s=t&&t.closest&&t.closest('.dds');if(s)this.put(el,s)}else this.put(el,document.querySelector(`.dds.${el.dataset.k}:not(.ok)`))}));
+  mood('idle');talk('Nước sắp tràn vào làng rồi! Bé đặt bao đất và cọc tre vào đúng chỗ trống trên đê nhé!',null,'Đắp đê chặn nước!')},
+ put(p,s){if(this.lock||!s||s.classList.contains('ok')||!p.isConnected)return;
+  if(s.dataset.k===p.dataset.k){s.classList.add('ok');p.remove();this.left--;WR=0;$('ddw').style.setProperty('--w',(this.left/this.n).toFixed(2));sparkle(s);note(520+(this.n-this.left)*60,.12);
+   if(this.left<=0){this.lock=true;mood('happy','hop');jingle('ok');burst(30);talk('Đê chắn được nước rồi! Cả làng cùng nhau đắp đê giỏi quá!',()=>{if(++this.r>=this.rounds)win();else this.round()})}
+   else if(this.left===Math.floor(this.n/2))speak('Nước lùi dần rồi! Cố lên!')}
+  else{s.classList.remove('no');void s.offsetWidth;s.classList.add('no');mood('sad','no-no');$('say').textContent=`Chỗ này vừa ${this.SH[s.dataset.k][0]}!`;jingle("no");speak(`Chỗ này vừa với ${this.SH[s.dataset.k][0]} cơ! Bé thử lại nhé!`)}},
+ help(){if(this.lock)return;const s=document.querySelector('.dds:not(.ok)');if(!s)return;s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');speak('Bé nhìn hình chỗ trống nhé! Chỗ cao và gầy thì đặt cọc tre! Chỗ tròn và mập thì đặt bao đất!')},
+ target(){return !this.lock&&document.querySelector('.ddp')}};
+STOPS.push({id:'goi',n:'Gói bánh chưng',ic:'🍃',c:'#15803d'},{id:'ngua',n:'Chọn ngựa bờm đỏ',ic:'🐎',c:'#dc2626'},{id:'de',n:'Đắp đê',ic:'🌊',c:'#0369a1'});
 
 // 17. Tracing: lines, numbers, letters
 STOPS.push({id:'viet',n:'Tập viết',ic:'✏️',c:'#e11d48'});
