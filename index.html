@@ -913,7 +913,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 61</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 62</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1182,6 +1182,13 @@ function playWA(list,after,fallback){
     tm=setTimeout(()=>{if(!done&&curClip===me){done=true;after&&after()}},(t-AC.currentTime)*1000+120)})
   .catch(()=>{clearTimeout(to);if(!done&&curClip===me){done=true;fallback()}})}
 const VEL=new Audio();VEL.preload='auto';let velOk=false;
+// iPhone: the side mute switch silences Web Audio. Ask for the 'playback' audio session and keep a silent <audio> looping so voice and effects are heard anyway.
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const SIL=new Audio();SIL.loop=true;SIL.preload='auto';SIL.setAttribute('playsinline','');let silOk=false;
+function silStart(){if(silOk||!S.sound)return;try{if(!SIL.src){const n=4000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),W=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));W(0,'RIFF');dv.setUint32(4,36+n,true);W(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);W(36,'data');dv.setUint32(40,n,true);b.fill(128,44);SIL.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+  const p=SIL.play();if(p&&p.then)p.then(()=>{silOk=true}).catch(()=>{});else silOk=true}catch(e){}}
+['touchend','click'].forEach(ev=>addEventListener(ev,silStart,true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SIL.pause()}catch(e){}silOk=false}});
 addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}if(velOk)return;velOk=true;try{VEL.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=VEL.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},{capture:true});
 function playSeq(list,after,fallback){
   if(waOK())return playWA(list,after,()=>playEl(list.filter(u=>u!=='|'),after,fallback));
@@ -1203,9 +1210,12 @@ const clipKey=t=>String(t).toLowerCase().replace(/[!.?,]/g,'').trim();
 let STSPEAK=0;const ovOn=()=>{const a=$('hst'),b=$('hq');return (a&&a.classList.contains('on'))||(b&&b.classList.contains('on'))};
 function sSay(t,a){STSPEAK=1;try{speak(t,a)}finally{STSPEAK=0}}
 function sEn(w,a){STSPEAK=1;try{speakEn(w,a)}finally{STSPEAK=0}}
-function killVoice(){try{speechSynthesis.cancel()}catch(e){}if(curClip){try{curClip.pause()}catch(e){}}}
+function killVoice(){PA=null;try{speechSynthesis.cancel()}catch(e){}if(curClip){try{curClip.pause()}catch(e){}}}
+// a line that interrupts another (e.g. the child taps "hear again") inherits the interrupted line's callback, so a game never gets stuck waiting
+let PA=null;
 function speak(txt,after){
   if(ovOn()&&!STSPEAK)return;
+  if(after){const f=after;let ran=0;after=()=>{if(ran)return;ran=1;if(PA===after)PA=null;f()};PA=after}else if(PA)after=PA;
   if(!S.sound){after&&setTimeout(after,500);return}
   duck(Math.max(2200,String(txt).length*95));
   const plan=vgPlan(txt);if(!plan)(window.__miss=window.__miss||[]).push(txt);if(plan)return playSeq(plan,after,()=>ttsVi(txt,after));
@@ -2211,7 +2221,7 @@ if(REMOTE){
   const SPB='https://d8j0ntlcm91z4.cloudfront.net/user_3CyzP6kG4W5GF3IVvyzZbp8nyMD/hf_20261213_085116_';const spU=()=>ART.title;const spSet=()=>{const u=spU(),ti=new Image();ti.onload=()=>{$('splash').style.setProperty('--title',`url("${u}")`);$('splash').classList.add('art','f3')};ti.src=u};spSet();addEventListener('resize',()=>{if($('splash').classList.contains('on'))spSet()});
 }
 /* ---------- screens ---------- */
-function show(id){if(id!=='splash')SFX.whoosh();hideHand();armHint(id==='act'?(PL<=2?3500:9000):5000);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
+function show(id){PA=null;if(id!=='splash')SFX.whoosh();hideHand();armHint(id==='act'?(PL<=2?3500:9000):5000);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
   if(id!=='act')try{speechSynthesis.cancel()}catch(e){}
   if(id==='hero'){$('hst').classList.remove('on');renderHero()}if(id==='home'){renderMap();if(!$('story').classList.contains('on')&&bgmOn)setTimeout(()=>{if($('home').classList.contains('on')&&!$('story').classList.contains('on'))speak(GUIDE.home)},700)}if(id==='dict'){renderDict();setTimeout(()=>speak('Bé chạm vào hình để nghe tên tiếng Việt và tiếng Anh nhé!'),200)}if(id==='book'){renderBook();speak(GUIDE.book)}if(id==='room'){renderRoom();speak('Phòng của Min nè! Bé chọn đồ cho Min mặc nhé!')}}
 function renderMap(){
@@ -2358,7 +2368,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
   const em=['⭐','✨','💛'];for(let i=0;i<4;i++){const d=document.createElement('span');d.className='tapsp';d.textContent=em[i%3];d.style.left=e.clientX-6+'px';d.style.top=e.clientY-6+'px';
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
-const VER=61;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
+const VER=62;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
   if(n>VER&&last<n&&['splash','home','hero'].includes(sec)&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
 verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
