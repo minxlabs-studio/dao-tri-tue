@@ -913,7 +913,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 60</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 61</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1212,10 +1212,15 @@ function speak(txt,after){
   if(REMOTE&&!Object.keys(VG).length&&VO_VI[clipKey(txt)])return playClip(VO_VI[clipKey(txt)],after,()=>ttsVi(txt,after));
   ttsVi(txt,after)
 }
+// iPhone/iPad: the device voice only speaks after it was started once inside a touch, and drops a line spoken right after cancel()
+let TTSU=0,ttsKeep=null;
+function ttsUnlock(){if(TTSU)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';speechSynthesis.speak(u);TTSU=1}catch(e){}}
+['touchend','click'].forEach(ev=>addEventListener(ev,ttsUnlock,true));
+function ttsSay(u){ttsKeep=u;try{const ss=speechSynthesis;if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.resume();ss.speak(u)}catch(e){}},150)}else{try{ss.resume()}catch(e){}ss.speak(u)}}catch(e){}}
 function ttsVi(txt,after){
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='vi-VN';if(viVoice)u.voice=viVoice;u.rate=(S.rate||.92);u.pitch=PITCH();
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang='vi-VN';if(viVoice)u.voice=viVoice;u.rate=(S.rate||.92);u.pitch=PITCH();
     if(after){let done=false;const go=()=>{if(!done){done=true;after()}};u.onend=go;setTimeout(go,Math.max(1800,txt.length*90))}
-    speechSynthesis.speak(u)}catch(e){after&&setTimeout(after,500)}
+    ttsSay(u)}catch(e){after&&setTimeout(after,500)}
 }
 function talk(txt,after,shown){lastSay=txt;$('enChip').classList.remove('on');$('say').textContent=shown||txt;speak(txt,after)}
 let AC=null;
@@ -1452,9 +1457,9 @@ Object.assign(ILL,{bush:"assets/o-bush.webp",tree:"assets/o-tree.webp",tub:"asse
 Object.assign(VEHI,{"car":"assets/o-oto.webp","bus":"assets/o-xe-buyt.webp","fire truck":"assets/o-xe-cuu-hoa.webp","train":"assets/o-tau-hoa.webp","plane":"assets/o-may-bay.webp","ship":"assets/o-tau-thuy.webp","bicycle":"assets/o-xe-dap.webp","bike":"assets/o-xe-dap.webp","helicopter":"assets/o-truc-thang.webp","police car":"assets/o-xe-canh-sat.webp","motorbike":"assets/o-xe-may.webp","ambulance":"assets/o-xe-cuu-thuong.webp"});
 function pic(emo,en){if(ILLON()&&VEHI[en])return `<img class="hfi" src="${illU(VEHI[en])}" alt="" loading="lazy" draggable="false" onerror="this.outerHTML='${emo}'">`;const u=REMOTE&&HF_IMG[clipKey(en||'')];return u?`<img class="hfi" src="${u}" alt="" loading="lazy" draggable="false" onerror="this.outerHTML='${emo}'">`:emo}
 function ttsEn(w,after){
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8*(S.rate||.92)/.92;u.pitch=PITCH();if(enVoice){u.voice=enVoice;u.lang=enVoice.lang}
+  try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8*(S.rate||.92)/.92;u.pitch=PITCH();if(enVoice){u.voice=enVoice;u.lang=enVoice.lang}
     if(after){let d=false;const go=()=>{if(!d){d=true;after()}};u.onend=go;setTimeout(go,1600)}
-    speechSynthesis.speak(u)}catch(e){after&&setTimeout(after,400)}
+    ttsSay(u)}catch(e){after&&setTimeout(after,400)}
 }
 A.anh={title:'Tiếng Anh cùng Min',rounds:4,
  start(){this.r=0;this.round()},
@@ -2353,7 +2358,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
   const em=['⭐','✨','💛'];for(let i=0;i<4;i++){const d=document.createElement('span');d.className='tapsp';d.textContent=em[i%3];d.style.left=e.clientX-6+'px';d.style.top=e.clientY-6+'px';
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
-const VER=60;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
+const VER=61;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
   if(n>VER&&last<n&&['splash','home','hero'].includes(sec)&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
 verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
