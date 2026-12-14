@@ -913,6 +913,7 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 60</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2351,6 +2352,10 @@ if(matchMedia('(display-mode: standalone)').matches)$('installBox').style.displa
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const em=['⭐','✨','💛'];for(let i=0;i<4;i++){const d=document.createElement('span');d.className='tapsp';d.textContent=em[i%3];d.style.left=e.clientX-6+'px';d.style.top=e.clientY-6+'px';
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
+// self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
+const VER=60;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
+  if(n>VER&&last<n&&['splash','home','hero'].includes(sec)&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
+verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 $('splashCat').innerHTML=cat('happy');armHint(2500);
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
