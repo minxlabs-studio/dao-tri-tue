@@ -11,7 +11,7 @@ SKIP={'banh-chung','nga-voi','cua-ga','bia-dan-hinh'}  # already in the game und
 n=0
 for f in sorted(glob.glob(os.path.join(src,'*'))):
     stem,ext=os.path.splitext(os.path.basename(f));stem=stem.lower()
-    if ext.lower() not in('.png','.webp','.jpg','.jpeg') or stem in SKIP or stem.startswith('_'):continue
+    if ext.lower() not in('.png','.webp','.jpg','.jpeg') or stem in SKIP or stem.startswith('_') or 've-lai' in stem:continue
     im=Image.open(f);bg=stem.startswith('bg-');im=im.convert('RGB' if bg else 'RGBA')
     if not bg and im.getbbox():im=im.crop(im.getchannel('A').getbbox() or im.getbbox())
     im.thumbnail((1280,1280) if bg else (512,512));im.save(os.path.join(root,'assets','o-'+stem+'.webp'),quality=86);n+=1

@@ -790,7 +790,7 @@ body.wait #stage button:not(#earBtn),body.wait #stage .ci,body.wait #hqo button{
 #act.st #stage>:not(.gb):not(.mzp){margin-top:auto;margin-bottom:auto}
 .stp{position:fixed;pointer-events:none;z-index:70;margin:-.6em 0 0 -.6em;line-height:1;animation:stp .9s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes stp{0%{transform:scale(.2);opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.15);opacity:0}}
-.ob{height:1.2em;width:auto;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 4px 0 #0002)}.gfi i .ob{height:40px}.mzt .ob{height:64px}.mzg .ob{height:72px}
+.ob{height:1.2em;width:auto;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 4px 0 #0002)}.gfi i .ob{height:40px}.mzt .ob{height:74px}.mzf .ob{height:38px}.gls .ob{height:58px}.gbep{width:min(52vw,220px);display:block;pointer-events:none;filter:drop-shadow(0 8px 0 #0004)}.gbp.on .gbep{animation:gshake .25s linear infinite}.gfb .ob{height:1em}.mzg .ob{height:72px}
 .glf.fly,.gyo.fly{visibility:hidden}
 /* v65 tìm đường: tranh rừng nhìn từ trên, đường đất, dấu chân */
 .mzp{flex:1;position:relative;min-height:220px;margin:4px 0;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#64b35c,#3f8d47 60%,#2f7339);box-shadow:inset 0 0 0 5px #255c2e,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -914,7 +914,7 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
  .g9q{flex-direction:row;max-width:none;flex-wrap:wrap;justify-content:center}.g9d{flex:0 1 46%;min-height:72px}.g9e{font-size:52px}
  .gh{flex-direction:row;justify-content:center;height:100%;box-sizing:border-box;gap:18px;padding:0}
  .ghb{margin-top:0}.ght{max-width:44vw}
- #act.st #stage{margin:13px 16px 15px;height:calc(100dvh - 98px);padding:4px!important}.mzp{margin:0;min-height:0;height:100%}.gld{width:auto;height:calc(100dvh - 120px)}.gyd{flex:1;width:auto;max-width:62vw;height:calc(100dvh - 110px)}.glv{grid-template-columns:repeat(3,auto);gap:4px 10px}.glf{width:84px;height:92px;font-size:74px}.gsu{background:none}.gsw{display:none}.gct{max-width:46vw}.gcn{width:92px;height:80px;font-size:66px}.gtot{font-size:80px}.glt{max-width:170px}.gb.night .gbt{flex-direction:column}.gyo{width:68px;height:68px;font-size:46px}
+ #act.st #stage{margin:13px 16px 15px;height:calc(100dvh - 98px);padding:4px!important}.gbep{width:auto;height:min(44dvh,170px)}.gb.night .gbst{height:26px}.mzp{margin:0;min-height:0;height:100%}.gld{width:auto;height:calc(100dvh - 120px)}.gyd{flex:1;width:auto;max-width:62vw;height:calc(100dvh - 110px)}.glv{grid-template-columns:repeat(3,auto);gap:4px 10px}.glf{width:84px;height:92px;font-size:74px}.gsu{background:none}.gsw{display:none}.gct{max-width:46vw}.gcn{width:92px;height:80px;font-size:66px}.gtot{font-size:80px}.glt{max-width:170px}.gb.night .gbt{flex-direction:column}.gyo{width:68px;height:68px;font-size:46px}
  .memw{height:100%}
  .hq{gap:2vh;flex-direction:row;flex-wrap:wrap;align-content:center;padding:10px max(16px,env(safe-area-inset-left))}
  .hq .hqt{flex:0 0 100%;max-width:none;font-size:clamp(18px,6vh,26px)}
@@ -1023,7 +1023,7 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 67</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 68</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2250,7 +2250,7 @@ function dragTap(el,onDrop){el.onpointerdown=e=>{if(el.disabled)return;e.prevent
   addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)};
  el.onclick=()=>{if(Date.now()-(el._dt||0)<600)return;onDrop(null,el,0)}}
 /* v66: hình 3D thả vào theo tên file assets/o-<tên>.webp (chạy tools/sync-art.py), chưa có thì dùng hình tạm */
-const OBJS=new Set(["bal-blue","bal-green","bal-orange","bal-purple","bal-red","bal-yellow","banhchung","bush","cookie-circle","cookie-heart","cookie-rect","cookie-square","cookie-star","cookie-triangle","cua","fish-black","fish-blue","fish-brown","fish-green","fish-orange","fish-pink","fish-purple","fish-red","fish-white","fish-yellow","home-farm","home-jungle","home-sea","home-sky","may-bay","nga","oto","tau-hoa","tau-thuy","tree","truc-thang","tub","xe-buyt","xe-canh-sat","xe-cuu-hoa","xe-cuu-thuong","xe-dap","xe-may"]);
+const OBJS=new Set(["bal-blue","bal-green","bal-orange","bal-purple","bal-red","bal-yellow","banh-chung-lat","banhchung","bep-lua","bush","cay-do","chum","cong-lang","cookie-circle","cookie-heart","cookie-rect","cookie-square","cookie-star","cookie-triangle","cua","cui","dau-chan","dau-xanh","fish-black","fish-blue","fish-brown","fish-green","fish-orange","fish-pink","fish-purple","fish-red","fish-white","fish-yellow","gio-may","home-farm","home-jungle","home-sea","home-sky","la-chuoi","la-dong","la-sen","lat-tre","may-bay","nga","oto","tau-hoa","tau-thuy","thit","tree","truc-thang","tub","xe-buyt","xe-canh-sat","xe-cuu-hoa","xe-cuu-thuong","xe-dap","xe-may"]);
 const ob=(n,fb)=>OBJS.has(n)?`<img class="ob" src="assets/o-${n}.webp" alt="" draggable="false">`:fb;
 const BG=n=>OBJS.has('bg-'+n)?` style="background:url(assets/o-bg-${n}.webp) center/cover"`:'';
 const EMO={'🐘':'con-voi','🐔':'con-ga','🐓':'con-ga','🐎':'con-ngua','🐴':'con-ngua','🐯':'con-ho','🐅':'con-ho','🐻':'con-gau','🐵':'con-khi','🐒':'con-khi','🦌':'con-nai','🐢':'con-rua','🦀':'con-cua','🐟':'con-ca','🐍':'con-ran','⛰️':'ngon-nui','🪨':'tang-da','🌊':'con-song','🛖':'nha-san','🧺':'gio-may','🪵':'cui','🏺':'chum','🥩':'thit','👣':'dau-chan','🌳':'cay','🌲':'cay-thong','🍄':'cay-nam','🌼':'bong-hoa','🍚':'van-xoi'};
@@ -2314,11 +2314,11 @@ A.goi={title:'Gói bánh chưng',rounds:1,
   else{const nd=this.ING[need];this.no(b,`Đây là ${this.ING[i][1]}. Mình xếp ${nd[1]} trước nhé!`,`Xếp ${nd[1]} trước nhé!`)}},
  // 3b. buộc 4 sợi lạt
  tie(){this.ph=4;this.lock=false;this.k=0;
-  $('stage').innerHTML=`<div class="gb"><div class="gbw" id="gbw"><i class="s h1"></i><i class="s h2"></i><i class="s v1"></i><i class="s v2"></i></div><div class="glt">${[0,1,2,3].map(j=>`<button class="gls" data-g="${j}" style="--d:-${j*.3}s" aria-label="sợi lạt"><i></i></button>`).join('')}</div></div>`;
+  $('stage').innerHTML=`<div class="gb"><div class="gbw" id="gbw"><i class="s h1"></i><i class="s h2"></i><i class="s v1"></i><i class="s v2"></i></div><div class="glt">${[0,1,2,3].map(j=>`<button class="gls" data-g="${j}" style="--d:-${j*.3}s" aria-label="sợi lạt">${ob('lat-tre','<i></i>')}</button>`).join('')}</div></div>`;
   mood('idle');talk('Giờ mình buộc lạt cho chặt! Bé chạm vào bốn sợi lạt nhé!',null,'Buộc 4 sợi lạt!')},
  // 4. thêm củi luộc bánh
  boil(){this.ph=5;this.lock=false;this.k=0;
-  $('stage').innerHTML=`<div class="gb night"${BG('goi-dem')}><div class="gstar"><i>⭐</i><i>✨</i><i>🌙</i><i>⭐</i></div><div class="gbp" id="gbp"><div class="gbst"><i></i><i></i><i></i></div><div class="gbpot"><img src="assets/o-banhchung.webp" alt="" draggable="false"></div><div class="gbfire f0" id="gbfire">🔥</div></div><div class="gbt">${[0,1,2].map(j=>`<button class="gbi gcu" data-w="${j}" aria-label="thanh củi">🪵</button>`).join('')}</div></div>`;
+  $('stage').innerHTML=`<div class="gb night"${BG('goi-dem')}><div class="gstar"><i>⭐</i><i>✨</i><i>🌙</i><i>⭐</i></div><div class="gbp" id="gbp"><div class="gbst"><i></i><i></i><i></i></div>${OBJS.has('bep-lua')?'<img class="gbep" src="assets/o-bep-lua.webp" alt="" draggable="false">':'<div class="gbpot"><img src="assets/o-banhchung.webp" alt="" draggable="false"></div>'}<div class="gbfire f0" id="gbfire">🔥</div></div><div class="gbt">${[0,1,2].map(j=>`<button class="gbi gcu" data-w="${j}" aria-label="thanh củi">🪵</button>`).join('')}</div></div>`;
   document.querySelectorAll('.gcu').forEach(b=>dragTap(b,(t,el,mv)=>{if(mv&&!(t&&t.closest&&t.closest('#gbp')))return;this.wood(el)}));
   mood('idle');talk('Bé cho ba thanh củi vào bếp nhé!',null,'Thêm 3 thanh củi!')},
  wood(b){if(GATE||this.lock||b.classList.contains('used'))return;b.classList.add('used');this.k++;const f=$('gbfire');f.className='gbfire f'+this.k;f.textContent='🔥'.repeat(this.k);note(160,.2,'sawtooth',.08);note(300+this.k*80,.15);sparkle(f);mood('happy','hop');WR=0;
@@ -2625,7 +2625,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=67;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
+const VER=68;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
   if(n>VER&&last<n&&['splash','home','hero'].includes(sec)&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
 verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
