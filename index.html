@@ -785,7 +785,7 @@ body.wait #stage button:not(#earBtn),body.wait #stage .ci,body.wait #hqo button{
 .hq .tray{display:flex;align-items:center;justify-content:center;gap:4px;width:clamp(150px,42vw,230px);height:clamp(150px,42vw,230px);border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9a35a,#8a5a2b);border:6px solid #f3d9a4;box-shadow:0 8px 0 #0004;font-size:clamp(34px,9vw,54px);flex-wrap:wrap;padding:14%}
 
 /* v66 khung trống đồng quanh vùng chơi, nền truyện mờ, hạt sao, hình 3D thả vào */
-#act.st #stage{position:relative;margin:14px 14px 16px;padding:6px!important;border-radius:24px;background:rgba(255,248,232,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 0 0 3px #6b4318,0 0 0 11px #d9aa4f,0 0 0 14px #6b4318,0 9px 0 14px #0002}
+#act.st #stage{position:relative;margin:14px 14px 16px;padding:6px!important;border-radius:24px;background:rgba(255,248,232,.66);box-shadow:0 0 0 3px #6b4318,0 0 0 11px #d9aa4f,0 0 0 14px #6b4318,0 9px 0 14px #0002}
 #act.st #stage::before{content:"";position:absolute;inset:-11px;border-radius:34px;padding:8px;pointer-events:none;z-index:4;background:radial-gradient(circle,#7a4f1c 2.2px,#0000 3px) 0 0/13px 13px,linear-gradient(135deg,#f6dc94,#c9953a 50%,#f2d283);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 #act.st #stage>:not(.gb):not(.mzp){margin-top:auto;margin-bottom:auto}
 .stp{position:fixed;pointer-events:none;z-index:70;margin:-.6em 0 0 -.6em;line-height:1;animation:stp .9s cubic-bezier(.2,.7,.3,1) forwards}
@@ -1015,6 +1015,19 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
  .hq.man button{width:clamp(110px,22vw,190px);aspect-ratio:auto;height:calc(100dvh - 120px)}
  .hq.pic button{width:clamp(160px,34vw,300px)}
 }
+
+/* v70: Min dẫn chuyện + nút quay lại giữ tay */
+#mc{position:fixed;left:max(2px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom));z-index:75;pointer-events:none;translate:-30% 110%;opacity:0;transition:translate .38s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#mc img{display:block;height:min(36dvh,300px);width:auto;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0006)}
+body.mcOn #mc{translate:0 0;opacity:1}
+body.mcOn #mc img{animation:mcTalk .5s ease-in-out infinite}
+@keyframes mcTalk{0%,100%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(1.03,.96) rotate(2deg)}}
+body.mcOn #act .talk #actCat{opacity:0}
+#act .talk #actCat{transition:opacity .2s}
+@media (orientation:landscape) and (max-height:520px){#mc img{height:min(58dvh,230px)}}
+@media (prefers-reduced-motion:reduce){body.mcOn #mc img{animation:none}}
+#backLv.hold{animation:bkHold .9s linear forwards}
+@keyframes bkHold{to{box-shadow:0 0 0 7px #ffd166;scale:1.12}}
 </style>
 </head>
 <body>
@@ -1023,7 +1036,7 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 69</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 70</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1074,6 +1087,7 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
 
 <section id="hero"><div class="abar"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h2>📖 Truyện của Min</h2></div>
  <div class="hbody"><div class="hleft"><img class="hmin" id="hMin" alt="" draggable="false"><div class="hmin0" id="hMin0">🦸</div></div><div class="hgrid" id="hgrid"></div></div></section>
+<div id="mc" aria-hidden="true"><img src="assets/min0.webp" data-p="0" alt="" draggable="false"></div>
 <div class="hq" id="hq"><p class="hqt" id="hqt"></p><div class="hqr" id="hqr"></div><div class="hqo" id="hqo"></div></div>
 <div class="hst" id="hst"><div class="hbgw"><img class="hbg" id="hstBg" alt=""></div><img class="hcl" id="hstCl" alt=""><img class="hhero" id="hstHero" alt=""><p class="hsub" id="hstT"></p><div class="hdots" id="hstDots"></div><button class="hgo" id="hstGo" aria-label="Đi thôi">▶</button></div>
 <section id="levels">
@@ -1282,7 +1296,7 @@ function trimBuf(b){const d=b.getChannelData(0),sr=b.sampleRate;let mx=0;for(let
   let s=0,e=d.length-1;while(s<e&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;
   s=Math.max(0,s-Math.floor(sr*.015));e=Math.min(d.length,e+Math.floor(sr*.07));const n=AC.createBuffer(b.numberOfChannels,Math.max(1,e-s),sr);
   for(let c=0;c<b.numberOfChannels;c++)n.getChannelData(c).set(b.getChannelData(c).subarray(s,e));return n}
-function getBuf(u){if(!BUF[u])BUF[u]=fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(a=>new Promise((res,rej)=>{const q=AC.decodeAudioData(a,res,rej);if(q&&q.catch)q.catch(rej)})).then(trimBuf).catch(e=>{delete BUF[u];throw e});return BUF[u]}
+const BUFQ=[];function getBuf(u){const qi=BUFQ.indexOf(u);if(qi>=0)BUFQ.splice(qi,1);BUFQ.push(u);while(BUFQ.length>18)delete BUF[BUFQ.shift()];if(!BUF[u])BUF[u]=fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(a=>new Promise((res,rej)=>{const q=AC.decodeAudioData(a,res,rej);if(q&&q.catch)q.catch(rej)})).then(trimBuf).catch(e=>{delete BUF[u];throw e});return BUF[u]}
 function prefetchVoice(txt){try{const p=vgPlan(txt);if(p&&waOK())p.forEach(u=>u!=='|'&&getBuf(u).catch(()=>{}))}catch(e){}}
 function playWA(list,after,fallback){
   try{speechSynthesis.cancel()}catch(e){}
@@ -1330,7 +1344,7 @@ function killVoice(){PA=null;gate(0);try{speechSynthesis.cancel()}catch(e){}if(c
 let PA=null;
 // answers are locked (and dimmed) while Min is speaking, so a child cannot answer before hearing the question
 let GATE=0,gateT=0,gateAt=0;const NOGATE={to:1,nhac:1,viet:1};
-function gate(on,ms){clearTimeout(gateT);const was=GATE;GATE=on?1:0;document.body.classList.toggle('wait',!!on);if(on)gateT=setTimeout(()=>gate(0),ms||8000);else if(was)gateAt=Date.now()}
+function gate(on,ms){clearTimeout(gateT);const was=GATE;GATE=on?1:0;if(!on)try{mcHide()}catch(e){}document.body.classList.toggle('wait',!!on);if(on)gateT=setTimeout(()=>gate(0),ms||8000);else if(was)gateAt=Date.now()}
 const gateable=()=>{try{return $('hq').classList.contains('on')||($('act').classList.contains('on')&&!NOGATE[cur])}catch(e){return false}};
 function speak(txt,after){
   if(ovOn()&&!STSPEAK)return;
@@ -1353,7 +1367,10 @@ function ttsVi(txt,after){
     if(after){let done=false;const go=()=>{if(!done){done=true;after()}};u.onend=go;setTimeout(go,Math.max(1800,txt.length*90))}
     ttsSay(u)}catch(e){after&&setTimeout(after,500)}
 }
-function talk(txt,after,shown){lastSay=txt;$('enChip').classList.remove('on');$('say').textContent=shown||txt;speak(txt,after)}
+function talk(txt,after,shown){lastSay=txt;$('enChip').classList.remove('on');$('say').textContent=shown||txt;mcShow(txt);speak(txt,after)}
+/* Min hiện ra dẫn chuyện: to ở góc dưới khi nói lời hướng dẫn, nói xong lùi về chỗ nhỏ */
+let mcT=0,mcN=0;function mcShow(txt){try{if(SOFT)return;const m=$('mc');if(!m)return;const i=m.firstElementChild,p=(mcN++%3===2)?1:0;if(i.dataset.p!==''+p){i.dataset.p=p;i.src='assets/min'+p+'.webp'}document.body.classList.add('mcOn');clearTimeout(mcT);mcT=setTimeout(mcHide,Math.min(15000,2500+String(txt||'').length*140))}catch(e){}}
+function mcHide(){clearTimeout(mcT);document.body.classList.remove('mcOn')}
 let AC=null;
 function note(f,len=.3,type='triangle',vol=.18,delay=0){
   if(!S.sound)return;
@@ -1893,14 +1910,14 @@ let hTok=0;
 function hQuiz(q,done){const o=$('hq');o.style.backgroundImage=q.bg&&ILLON()?`linear-gradient(rgba(8,24,48,.55),rgba(8,24,48,.7)),url('${hU(q.bg)}')`:'';$('hqt').textContent=q.say;$('hqr').innerHTML=q.ref||'';let w=0,lock=0;const tk=++hTok;
  o.classList.toggle('man',!!(q.man||q.tall));o.classList.toggle('pic',!!q.pic);
  $('hqo').innerHTML=q.opts.map((x,i)=>`<button data-q="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('');o.classList.add('on');$('hst').classList.remove('on');
- killVoice();sSay(q.say);
+ killVoice();sSay(q.say);mcShow(q.say);
  HQ_AGAIN=()=>{if(lock||tk!==hTok)return;const h=$('hqo');shuffle([...h.children]).forEach(b=>h.appendChild(b));h.querySelectorAll('button').forEach(z=>z.classList.remove('hint','no'));sSay('Mình nghe lại nhé! '+q.say)};
  const fin=()=>setTimeout(()=>{if(tk!==hTok)return;o.classList.remove('on');hideHand();done&&done()},400);
  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lock||GATE)return;const x=q.opts[+b.dataset.q];if(x[2]){lock=1;jingle('ok');o.querySelectorAll('button').forEach(z=>z.classList.remove('hint'));b.classList.add('good');burst(30);sSay((q.man?x[1]+'. ':'')+(q.yes||'Giỏi quá!'),()=>q.en?sEn(q.en,fin):fin())}
   else{w++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');jingle('no');const g=o.querySelector('button[data-q="'+q.opts.findIndex(y=>y[2])+'"]');
    if(q.man||q.pic){sSay(`${q.man?'':'Đây là '}${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);if(w>=2||q.man){g.classList.remove('hint');void g.offsetWidth;g.classList.add('hint')}}
    else if(w===1)sSay(`Đây là ${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);
-   else{sSay('Min chỉ cho bé nhé! Bé chạm vào chỗ có bàn tay!');setTimeout(()=>pointAt(g),500)}}})}
+   else{sSay(q.hint||'Bé nhìn thật kỹ rồi thử lại nhé! Bé làm được mà!');g.classList.remove('hint');void g.offsetWidth;g.classList.add('hint')}}})}
 function hScene(o){killVoice();const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg').parentElement.style.setProperty('--hb',ILLON()?`url('${hU(o.bg)}')`:'none');h.classList.toggle('nobg',!ILLON());
  const hh=$('hstHero');hh.style.display=o.nohero?'none':'';hh.src=ILLON()&&!o.nohero?hU(HIMG.hero[o.pose||1]):'';hh.className='hhero '+(o.anim||'fly');
  const cl=$('hstCl');if(o.cloud!=null&&ILLON()){cl.src=hU(HIMG.cloud[o.cloud]);cl.style.display=''}else cl.style.display='none';
@@ -1925,7 +1942,7 @@ function heroPlay(){$('hst').classList.remove('on');const id=HERO.g[HERO.gi];cur
  if(id==='dan')DAN_FORCE=HERO.m==='dan'?null:MISSIONS[HERO.m].dan;
  const st=STOPS.find(x=>x.id===id);if(st)document.documentElement.style.setProperty('--sky',`color-mix(in srgb, ${st.c} 35%, white)`);
  play(heroLevel(id))}
-function runStep(){const st=HERO.steps.shift();if(!st)return heroFinish(MISSIONS[HERO.m],HERO.m);HERO.si=(HERO.si||0)+1;
+function runStep(){const st=HERO.steps.shift();if(!st){crumb('exit');return heroFinish(MISSIONS[HERO.m],HERO.m)}HERO.si=(HERO.si||0)+1;crumb('step',HERO.si);if((st.g||st.q)&&HERO.si>1){try{S.hstep=S.hstep||{};if(S.hstep[HERO.m]!==HERO.si-1){S.hstep[HERO.m]=HERO.si-1;save()}}catch(e){}}
  try{[st,HERO.steps[0]].forEach(x=>{if(!x)return;const L=x.s?x.s.lines:x.brk?x.brk.lines:x.q?[x.q.say,x.q.yes]:[];L.forEach(l=>l&&prefetchVoice(String(l).split('|').pop()))})}catch(e){}
  if(st.s){HERO.lastBg=st.s.bg;hScene({bg:st.s.bg,nohero:1,lines:st.s.lines,next:runStep})}
  else if(st.q)hQuiz({bg:st.q.bg||HERO.lastBg,...st.q},runStep);
@@ -2601,7 +2618,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.en!==undefined||t.dataset.ml!==undefined||t.dataset.mr!==undefined)return A.anh.tap(t);
   if(t.dataset.pic||t.dataset.pal!==undefined||t.dataset.tool)return A.to.tap(t);
 });
-$('backLv').onclick=()=>{if(HERO.on||cur==='dan'){HERO.on=false;$('hst').classList.remove('on');return show('hero')}open(cur)};
+{const bk=$('backLv');let bt=0,held=0;const out=()=>{if(HERO.on||cur==='dan'){HERO.on=false;$('hst').classList.remove('on');crumb('exit');return show('hero')}open(cur)};
+ const up=()=>{clearTimeout(bt);bk.classList.remove('hold')};
+ bk.addEventListener('pointerdown',()=>{if(!HERO.on)return;held=0;bk.classList.add('hold');clearTimeout(bt);bt=setTimeout(()=>{held=1;up();out()},900)});
+ ['pointerup','pointercancel','pointerleave'].forEach(e=>bk.addEventListener(e,up));
+ bk.onclick=()=>{if(HERO.on){if(!held&&bk.animate)bk.animate([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'12deg'},{rotate:'0deg'}],{duration:300});held=0;return}out()}}
 function vLabels(){$('cuteBtn').textContent=S.cute?'Kiểu giọng: dễ thương':'Kiểu giọng: tự nhiên';$('slowBtn').textContent=(S.rate||.92)<.85?'Tốc độ: chậm':'Tốc độ: vừa'}
 $('viSel').onchange=e=>{S.viName=e.target.value;save();findVoice();speak('Chào bé, mình là mèo Min!')};
 $('enSel').onchange=e=>{S.enName=e.target.value;save();findVoice();speakEn('Hello! I am a cat.')};
@@ -2625,8 +2646,12 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=69;function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
-  if(n>VER&&last<n&&['splash','home','hero'].includes(sec)&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
+const VER=70;
+/* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
+function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
+addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
+try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}'),tg=document.getElementById('verTag');let x='';if(d.live&&d.step!=null)x+=' · dừng ở bước '+d.step;if(d.err&&d.err.length)x+=' · lỗi: '+d.err[d.err.length-1];if(x&&tg){tg.textContent+=x;tg.style.maxWidth='92vw'}d.live=0;localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}function verCheck(){if(location.protocol!=='https:')return;fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/daotritue-v(\d+)/.exec(t),n=m?+m[1]:0;const sec=(document.querySelector('section.on')||{}).id;let last=0;try{last=+sessionStorage.getItem('rlv')||0}catch(e){}
+  if(n>VER&&last<n&&(sec==='splash'||sec==='home'||(sec==='hero'&&!HERO.on))&&!ovOn()){try{sessionStorage.setItem('rlv',n)}catch(e){}location.reload()}}).catch(()=>{})}
 verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 $('splashCat').innerHTML=cat('happy');armHint(2500);
