@@ -1128,7 +1128,7 @@ body.mcOn #act .talk #actCat{opacity:0}
 #stgm .r0{stroke:#3d2a12;stroke-width:26px;opacity:.55}#stgm .r1{stroke:#d9b878;stroke-width:18px}#stgm .r2{stroke:#f6c453;stroke-width:18px}#stgm .r3{stroke:#fff3d0;stroke-width:3px;stroke-dasharray:6 9;opacity:.85}
 #stgm .smst{position:absolute;transform:translate(-50%,-50%);width:clamp(78px,20vmin,132px);aspect-ratio:1;border:0;background:none;padding:0}
 #stgm .smring{position:absolute;inset:0;border-radius:50%;padding:7%;background:repeating-conic-gradient(#e7c071 0 6deg,#a8742f 6deg 12deg);box-shadow:0 0 0 3px #5a3a14,0 8px 16px #000a,inset 0 0 0 3px #f8dc94}
-#stgm .smimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#f6e7c1 center/cover;box-shadow:inset 0 0 0 3px #5a3a14;font-size:clamp(30px,9vmin,56px)}
+#stgm .smimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#f6e7c1 center/cover;box-shadow:inset 0 0 0 3px #5a3a14;font-size:clamp(34px,11vmin,64px)}
 #stgm .smn{position:absolute;top:-4%;left:-4%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9dc8f,#b07a2c 60%,#6a4216);border:2px solid #fff2c9;color:#3b2208;font:900 clamp(13px,3.6vmin,20px)/1 sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0008}
 #stgm .smb{position:absolute;bottom:-4%;right:-6%;font-style:normal;font-size:clamp(22px,6vmin,34px);filter:drop-shadow(0 2px 2px #0009)}
 #stgm .sml{position:absolute;top:104%;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;font:800 clamp(11px,2.8vmin,14px) sans-serif;color:#fff8e6;background:rgba(60,36,10,.82);padding:3px 10px;border-radius:999px;border:1.5px solid #e7c071}
@@ -1172,7 +1172,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 75</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 76</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1959,7 +1959,7 @@ const HIMG={"hero0": ["050654_fc7bceca-dcea-4a34-8e34-fa4f9cd42b1c", "050655_698
 HIMG.hero=F3.hero;HIMG.scene=[1,2,3,4,5,6].map(i=>`assets/q${i}.webp`);ART.fr0=illU(F3.fr[0]);ART.fr1=illU(F3.fr[1]);ART.fr2=illU(F3.fr[2]);ART.fr3=illU(F3.fr[3]);const hU=k=>k.startsWith('assets/')?k:ILLB+k+'.png';
 const MONS=['Bánh chưng','Quả khế','Đàn thần','Đèn lồng','Cây tre','Trống đồng'],GIFE=['🟩','🌟','🎻','🏮','🎋','🥁'];
 const MISSIONS=[
- {n:'Sơn Tinh Thủy Tinh',sc:2,map:'assets/map-l1.jpg',stg:[['🥁','Vua Hùng kén rể'],['🟩','Gói bánh chưng'],['🐘','Tìm voi chín ngà'],['🐓','Gà chín cựa, ngựa chín hồng mao'],['⛵','Đưa lễ vật về kinh'],['🌫️','Về trước Thủy Tinh'],['🌊','Nước dâng'],['🍃','Bình yên trở lại']],an:['con voi','con gà','con ngựa','con hổ','con gấu','con khỉ','con nai','con rùa','con cua'],steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o,t,mx)=>({g,l,o,t,mx}),IM=(f,c)=>`<img class="${c||'hqi'}" src="assets/${f}.webp" alt="" draggable="false">`,
+ {n:'Sơn Tinh Thủy Tinh',sc:2,map:'assets/map-l1.jpg',mapL:'assets/map-l1-ngang.jpg',stg:[['🍱','Chọn mâm lễ vật'],['🍃','Gói bánh chưng'],['🪵','Xếp hàng qua cầu'],['🐎','Đưa ngựa qua suối'],['⛵','Thổi buồm đưa thuyền'],['🌫️','Thổi tan sương'],['⛰️','Đưa mọi người lên núi'],['🍰','Chia bánh cho các bạn']],an:['con voi','con gà','con ngựa','con hổ','con gấu','con khỉ','con nai','con rùa','con cua'],steps:(()=>{const S_=(bg,lines)=>({s:{bg:'assets/'+bg+'.webp',lines}}),G_=(g,l,o,t,mx)=>({g,l,o,t,mx}),IM=(f,c)=>`<img class="${c||'hqi'}" src="assets/${f}.webp" alt="" draggable="false">`,
  MN=(p,x)=>`<span class="mnr">${IM('min'+p,'mnp')}<i>${x}</i></span>`,BC=IM('o-banhchung','mnb'),
  DRUM=`<svg viewBox="0 0 100 100" class="hqs"><circle cx="50" cy="50" r="46" fill="#8a6a2f" stroke="#5a4218" stroke-width="4"/><circle cx="50" cy="50" r="35" fill="none" stroke="#e2bd62" stroke-width="3" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="24" fill="none" stroke="#e2bd62" stroke-width="2.5"/><polygon fill="#f6d77e" points="${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r=i%2?7:20;return (50+r*Math.sin(a)).toFixed(1)+','+(50-r*Math.cos(a)).toFixed(1)}).join(' ')}"/></svg>`,
  BAR=(h,c,e)=>`<span class="cmpb" style="--h:${h}%;--c:${c}"><i>${e}</i></span>`;return[
@@ -1987,8 +1987,8 @@ S_('n4',['Min|Giờ mình đi kiếm nguyên liệu rồi gói bánh nhé!']),
 G_('goi',2),
 S_('n8',['Min|Bánh chưng xong rồi!','Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!']),
 {brk:{bg:'assets/n8.webp',lines:['Min|Bé gói bánh chưng giỏi quá! Bánh vuông thơm phức!']}},
-S_('mi10',['Rừng đêm tối om.','Các con vật của Sơn Tinh đang trốn sau bụi lá.','Trên bãi bùn còn in dấu chân!','Min|Mình đi thật nhẹ nhàng để các bạn không sợ nhé!']),
-G_('pz',1,null,'dau'),
+S_('mi10',['Rừng đêm tối om.','Muốn ra khỏi rừng phải qua một cây cầu gỗ hẹp.','Các bạn voi, trâu, gà, chuột cùng xếp hàng từ to đến nhỏ!','Min|Mình đi thật nhẹ nhàng để các bạn không sợ nhé!']),
+G_('pz',1,null,'hang'),
 S_('mi10',['Đội quân thú rừng của Sơn Tinh đông dần.','Lá cây rung rinh.','Bỗng nhiên một cái bóng thật to hiện ra!','Min|Bé tìm đúng bạn có cái bóng này nhé!']),
 G_('pz',1,null,'bong'),
 S_('m1e',['Bạn voi dẫn Min đi tìm voi chín ngà.','Rầm! Rầm! Ba chú voi bước ra khỏi rừng.','Sơn Tinh|Ta cần voi nhiều ngà nhất!']),
@@ -2096,8 +2096,8 @@ function stageMap(m){const M=MISSIONS[m],ST=stageStarts(m),N=ST.length,far=heroD
  let cur=0;while(cur<N-1&&far>=ST[cur+1])cur++;
  const thumb=j=>{for(let k=ST[j];k<steps.length;k++)if(steps[k].s)return steps[k].s.bg;return HIMG.scene[M.sc]};
  let o=$('stgm');if(!o){o=document.createElement('div');o.id='stgm';document.body.appendChild(o)}
- const bg=M.map||(ILLON()?hU(HIMG.scene[M.sc]):'');o.classList.toggle('mapart',!!M.map);
- const draw=()=>{const land=innerWidth>innerHeight,cols=land?4:2,rows=Math.ceil(N/cols);
+ let bg=M.map||(ILLON()?hU(HIMG.scene[M.sc]):'');o.classList.toggle('mapart',!!M.map);
+ const draw=()=>{const land=innerWidth>innerHeight,cols=land?4:2,rows=Math.ceil(N/cols);if(M.map)bg=land&&M.mapL?M.mapL:M.map;
   const pos=ST.map((_,j)=>{const r=Math.floor(j/cols),c0=j%cols,c=r%2?cols-1-c0:c0;const jx=land?0:(r%2?-4:4);return[(c+.5)/cols*100+jx,(r+.5)/rows*100]});
   // smooth road through the stops (Catmull-Rom to Bezier)
   let d=`M${pos[0][0]} ${pos[0][1]}`;for(let k=0;k<pos.length-1;k++){const p0=pos[k-1]||pos[k],p1=pos[k],p2=pos[k+1],p3=pos[k+2]||p2;
@@ -2107,7 +2107,7 @@ function stageMap(m){const M=MISSIONS[m],ST=stageStarts(m),N=ST.length,far=heroD
   <div class="smbar"><button class="smx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="smtt"><b>${M.n}</b><small>${heroDone(m)?N:cur} / ${N} chặng</small></div></div>
   <div class="smap"><svg class="smroad" viewBox="0 0 100 100" preserveAspectRatio="none">
    <path d="${d}" class="r0"/><path d="${d}" class="r1"/><path d="${d}" class="r2" pathLength="1" style="stroke-dasharray:${doneP} 1"/><path d="${d}" class="r3"/></svg>
-  ${ST.map((_,j)=>{const done=heroDone(m)||j<cur,lock=!heroDone(m)&&j>cur,isCur=!done&&!lock,[e,n]=(M.stg||[])[j]||['⭐','Chặng '+(j+1)];const t=ILLON()?hU(thumb(j)):'';
+  ${ST.map((_,j)=>{const done=heroDone(m)||j<cur,lock=!heroDone(m)&&j>cur,isCur=!done&&!lock,[e,n]=(M.stg||[])[j]||['⭐','Chặng '+(j+1)];const t='';
    return `<button class="smst ${done?'done':''} ${lock?'lock':''} ${isCur?'cur':''}" data-sj="${j}" aria-label="Chặng ${j+1}: ${n}" style="left:${pos[j][0]}%;top:${pos[j][1]}%">
     <span class="smring"><span class="smimg" style="${t?`background-image:url('${t}')`:''}">${t?'':e}</span></span>
     <b class="smn">${j+1}</b>${done?'<i class="smb">⭐</i>':lock?'<i class="smb lk">🔒</i>':''}
@@ -2627,13 +2627,15 @@ const FPS={voi:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="16" ry="14
  ga:'<svg viewBox="0 0 40 40"><g stroke="#4a3320" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M20 36V6"/><path d="M20 28L6 10"/><path d="M20 28L34 10"/></g></svg>',
  ngua:'<svg viewBox="0 0 40 40"><path d="M10 36V18a10 10 0 0 1 20 0v18" stroke="#4a3320" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
  ho:'<svg viewBox="0 0 40 40"><g fill="#4a3320"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><circle cx="8" cy="15" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="25" cy="9" r="3.6"/><circle cx="32" cy="15" r="3.6"/></g></svg>'};
-PZ.dau={title:'Dấu chân của ai?',make(){
- const D={voi:['🐘','voi','dấu chân to tròn',1.5],ga:['🐓','gà','dấu chân có ba ngón nhỏ',.8],ngua:['🐎','ngựa','dấu móng hình chữ U',1],ho:['🐯','hổ','dấu chân có bốn ngón và một đệm tròn',1.1]};
- const mk=(t,others)=>{const d=D[t];const pr=`<span class="fp" style="--fs:${d[3]}">${FPS[t]}</span>`;return{cls:'dau',say:'Có ai vừa đi qua bãi bùn rồi trốn vào bụi lá! Bé nhìn dấu chân xem là bạn nào nhé!',shown:'Dấu chân của ai?',
-  scene:`<div class="ftr clue">${pr}${pr}${pr}</div><span class="leaf">🌿🌿</span>`,
-  o:[O_(d[0],d[1]),...others.map(k=>O_(D[k][0],D[k][1],`Bạn ${D[k][1]} để lại ${D[k][2]}, không giống dấu này.`,'🤔',`${cap(D[k][1])} có dấu chân khác.`))],a:0,
-  h1:'Bé nhìn kỹ dấu chân nhé: to hay nhỏ, có mấy ngón?',h2:'Dấu chân sáng lên rồi. Bé so hình dấu chân với từng bạn nhé!',yes:`Đúng rồi! ${cap(d[2])} là của bạn ${d[1]}!`,en:null,we:d[0]}};
- return[mk('voi',['ga','ngua']),mk('ga',['voi','ngua','ho']),mk('ngua',['ho','ga','voi'])]}};
+PZ.hang={title:'Xếp hàng qua cầu',make(){
+ const Z={'🐘':[1.6,'voi'],'🦏':[1.4,'tê giác'],'🐃':[1.2,'trâu'],'🐓':[.9,'gà'],'🐭':[.65,'chuột'],'🐇':[.75,'thỏ'],'🐜':[.4,'kiến']};
+ const mk=(row,gap,wrong)=>{const need=row[gap],nm=Z[need][1];
+  const q=row.map((k,i)=>i===gap?`<span class="pzi hole">?</span>`:`<span class="pzi clue" style="font-size:calc(${Z[k][0]}*11vmin);--d:${(i*.14).toFixed(2)}s">${k}</span>`).join('');
+  return{cls:'ga',say:'Qua cầu gỗ hẹp, các bạn phải xếp hàng từ to đến nhỏ. Còn thiếu một bạn! Bé chọn bạn đứng vào chỗ trống nhé!',shown:'Ai đứng vào chỗ trống?',
+   scene:`<div style="display:flex;flex-direction:column;align-items:center;gap:1vmin;width:100%"><div class="gar" style="align-items:flex-end;flex-wrap:nowrap;gap:1vmin">${q}</div><div style="font-size:6vmin;letter-spacing:.05em;white-space:nowrap">🪵🪵🪵🪵🪵🪵🪵</div></div>`,
+   o:[need,...wrong].map((k,i)=>i?O_(k,Z[k][1],Z[k][0]>Z[need][0]?`Bạn ${Z[k][1]} to quá, đứng đây sẽ chắn đường các bạn phía sau.`:`Bạn ${Z[k][1]} nhỏ quá, đứng đây thì hàng bị lệch.`,'🤔',`${cap(Z[k][1])} không vừa chỗ này.`):O_(k,nm)),a:0,
+   h1:'Bé nhìn cả hàng nhé: bạn đứng trước thì to hơn, bạn đứng sau thì nhỏ hơn.',h2:'Hai bạn cạnh chỗ trống sáng lên rồi. Bạn đứng vào phải nhỏ hơn bạn trước và to hơn bạn sau nhé!',yes:`Đúng rồi! Bạn ${nm} xếp đúng chỗ, cả hàng qua cầu từ to đến nhỏ!`,en:null,we:'🪵'}};
+ return[mk(['🐘','🐃','🐓','🐭'],1,['🐜','🐇']),mk(['🐘','🐃','🐓','🐭'],2,['🐜','🦏']),mk(['🐘','🐃','🐓','🐭'],0,['🐜','🐇'])]}};
 PZ.bong={title:'Cái bóng là của ai?',make(){
  const D={elephant:['🐘','voi','cái mũi'],rhino:['🦏','tê giác','cái sừng trên mũi'],buffalo:['🐃','trâu','cặp sừng'],boar:['🐗','lợn rừng','cái nanh']};
  const mk=(t,others,flip,part)=>{const d=D[t];return{cls:'shadow',say:'Một cái bóng thật to hiện ra! Bé tìm bạn có cái bóng này nhé!',shown:'Bóng của ai đây?',
