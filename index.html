@@ -1038,6 +1038,8 @@ body.mcOn #act .talk #actCat{opacity:0}
 .pzo.n4{grid-template-columns:repeat(2,1fr)}.pzo.n2{grid-template-columns:repeat(2,1fr)}
 @media (orientation:landscape){.pzo.n4{grid-template-columns:repeat(4,1fr)}}
 .pzb{background:#fff;border:4px solid #ffd166;border-radius:22px;min-height:clamp(96px,17dvh,150px);display:grid;place-items:center;align-content:center;gap:2px;padding:6px 4px;box-shadow:0 5px 0 #f4b400;font-size:clamp(38px,10vw,68px);line-height:1;position:relative;overflow:hidden}
+.pz .pzs .hqi{width:1.5em;height:1.5em;object-fit:contain}.pzb .hqi{width:clamp(44px,14vmin,84px);height:clamp(44px,14vmin,84px);object-fit:contain}
+.pzo .pzb{align-self:stretch}
 .pzb small{font-size:clamp(11px,2.8vw,15px);color:#6b431f;font-weight:800;line-height:1.1;text-align:center}
 .pzb.no{animation:nono .4s}.pzb.fade{opacity:.22;filter:grayscale(1);pointer-events:none}
 .pzb.pzok{animation:pzpop .6s ease-out}
@@ -2632,19 +2634,22 @@ const FPS={voi:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="16" ry="14
  ngua:'<svg viewBox="0 0 40 40"><path d="M10 36V18a10 10 0 0 1 20 0v18" stroke="#4a3320" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
  ho:'<svg viewBox="0 0 40 40"><g fill="#4a3320"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><circle cx="8" cy="15" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="25" cy="9" r="3.6"/><circle cx="32" cy="15" r="3.6"/></g></svg>'};
 PZ.can={title:'Ai cần gì?',make(){
- const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<span class="pzi clue" style="font-size:3.4em">${sc}</span>`,
-  o:[O_(good[0],good[1]),...bad.map(b=>O_(b[0],b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nghĩ xem bánh chưng cần gì trong lúc này nhé!',yes,we:good[0]});
+ const I=f=>`<img class="hqi" src="assets/o-${f}.webp" alt="" draggable="false">`;
+ const bt=(x,n)=>`<span class="pzi">${x}</span><small>${n}</small>`;
+ const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<div class="pzi clue" style="display:flex;align-items:center;gap:2vmin;font-size:min(9vmin,52px)">${sc}</div>`,
+  o:[O_(bt(good[0],good[1]),good[1]),...bad.map(b=>O_(bt(b[0],b[1]),b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nhìn tranh: gạo nếp đang cần gì để thành bánh chưng nhé!',yes,we:good[0]});
  return[
- mk('Dân làng muốn gói bánh chưng! Bé chọn thứ để gói bánh nhé!','🍚',['🍃','lá dong'],[['🪨','hòn đá','Hòn đá cứng, không gói được bánh.','Đá không gói được.'],['🪵','khúc củi','Khúc củi to, không bọc được cơm nếp.','Củi không gói được.']],'Lá dong xanh bọc gạo nếp thành bánh vuông!','Bánh cần được bọc lại thật kín nhé!'),
- mk('Bánh chưng gói xong rồi, cần luộc cả đêm! Dưới nồi cần gì để nấu?','🍲',['🪵','củi để nhóm lửa'],[['🍃','lá dong','Lá dong cháy phụt rồi, nồi vẫn nguội.','Lá cháy nhanh quá.'],['🪨','hòn đá','Hòn đá không cháy, nồi vẫn nguội.','Đá không cháy được.']],'Củi cháy lâu nên nồi bánh sôi suốt đêm!','Muốn nồi nóng thì cần thứ cháy được nhé!'),
- mk('Dân làng muốn buộc bánh cho chặt! Bé chọn thứ để buộc nhé!','🟩',['🎋','lạt tre'],[['🪨','hòn đá','Hòn đá không buộc được, bánh bung ra.','Đá không buộc được.'],['🪵','khúc củi','Khúc củi cứng, không quấn quanh bánh được.','Củi không quấn được.']],'Lạt tre dẻo nên quấn quanh bánh thật chặt!','Bé tìm thứ dẻo, quấn quanh được nhé!')]}};
+ mk('Gạo nếp muốn thành bánh chưng! Bé chọn thứ để bọc bánh nhé!',`${I('gao-nep')}<span>➡️</span><b>❓</b><span>➡️</span>${I('banhchung')}`,[I('la-dong'),'lá dong'],[[I('cui'),'củi','Củi cứng, không bọc được gạo nếp.','Củi không bọc được.'],[I('bep-lua'),'bếp lửa','Bếp lửa nóng, không bọc được gạo nếp.','Bếp lửa không bọc được.']],'Lá dong xanh bọc gạo nếp thành bánh vuông!','Bánh chưng được bọc bằng lá xanh nhé!'),
+ mk('Bánh chưng đã gói xong! Muốn bánh chín thì cần gì dưới nồi?',`${I('banhchung')}<span>➡️</span><b>❓</b><span>➡️</span>🍲`,[I('cui'),'củi'],[[I('la-dong'),'lá dong','Lá dong cháy phụt, nồi vẫn nguội.','Lá cháy nhanh quá.'],[I('gao-nep'),'gạo nếp','Gạo nếp không cháy được, nồi vẫn nguội.','Gạo không nhóm lửa được.']],'Củi cháy lâu nên nồi bánh sôi suốt đêm!','Muốn nồi nóng thì cần thứ để đốt lửa nhé!'),
+ mk('Bánh chưng cần buộc cho chặt! Bé chọn thứ để buộc nhé!',`${I('la-dong')}<span>🔁</span><b>❓</b><span>➡️</span>${I('banhchung')}`,[I('lat-tre'),'lạt tre'],[[I('cui'),'củi','Củi cứng, không quấn quanh bánh được.','Củi không quấn được.'],[I('gao-nep'),'gạo nếp','Gạo nếp rời rạc, không buộc được bánh.','Gạo không buộc được.']],'Lạt tre dẻo nên quấn quanh bánh thật chặt!','Bé tìm thứ dẻo, quấn quanh được nhé!')]}};
 PZ.nuoc={title:'Cái gì xảy ra tiếp theo?',make(){
- const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<span class="pzi clue" style="font-size:3em">${sc}</span>`,
-  o:[O_(good[0],good[1]),...bad.map(b=>O_(b[0],b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nhớ lại chuyện vừa kể rồi chọn nhé!',yes,we:good[0]});
+ const bt=(x,n)=>`<span class="pzi" style="white-space:nowrap;${[...x].length>2?'font-size:.62em;':''}">${x}</span><small>${n}</small>`;
+ const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<div class="pzi clue" style="display:flex;align-items:center;gap:2vmin;font-size:min(10vmin,60px)">${sc}</div>`,
+  o:[O_(bt(good[0],good[1]),good[1]),...bad.map(b=>O_(bt(b[0],b[1]),b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nhớ lại chuyện vừa kể rồi chọn nhé!',yes,we:good[0]});
  return[
- mk('Mưa to ào ào suốt đêm! Nước sông sẽ thế nào nhỉ?','🌧️🌧️🌧️',['🌊','nước dâng lên'],[['🏜️','nước cạn đi','Mưa nhiều thì nước đâu có cạn đi!','Mưa nhiều nước không cạn.'],['🪨','đứng yên','Mưa vẫn rơi, nước sông cứ đầy dần lên!','Nước vẫn đầy lên.']],'Mưa nhiều nên nước sông dâng lên!','Bé nghĩ xem mưa rơi xuống sông thì nước nhiều hay ít?'),
- mk('Nước sông dâng cao. Ruộng lúa ở chỗ thấp sẽ thế nào?','🌾',['🌾💦','ruộng bị ngập'],[['🌾☀️','ruộng vẫn khô','Nước đã dâng tới nơi rồi, ruộng đâu còn khô!','Ruộng thấp bị ngập.'],['🌾🌸','ruộng nở hoa','Nước tràn vào ruộng rồi, hoa đâu nở được!','Nước làm ruộng ngập.']],'Ruộng thấp bị nước tràn vào nên ngập!','Chỗ thấp thì nước chảy tới trước đó!'),
- mk('Mưa tạnh rồi, mặt trời lên. Nước sông sẽ thế nào?','☀️',['🌊⬇️','nước hạ dần'],[['🌊🌊','dâng cao hơn','Mưa tạnh rồi nên nước đâu dâng thêm.','Tạnh mưa nước không dâng thêm.'],['🪨','đứng yên mãi','Nước chảy ra biển nên hạ từ từ chứ không đứng yên.','Nước chảy đi nên hạ dần.']],'Hết mưa, nước chảy ra biển nên hạ dần!','Không còn mưa thêm nước thì sao nhỉ?')]}};
+ mk('Mưa to ào ào suốt đêm! Nước sông sẽ thế nào nhỉ?','🌧️🌧️<span>➡️</span>🏞️<b>❓</b>',['🌊⬆️','nước dâng lên'],[['🏜️⬇️','nước cạn đi','Mưa nhiều thì nước đâu có cạn đi!','Mưa nhiều nước không cạn.'],['🏞️','nước như cũ','Mưa vẫn rơi, nước sông cứ đầy dần lên!','Nước vẫn đầy lên.']],'Mưa nhiều nên nước sông dâng lên!','Mưa rơi xuống sông thì nước nhiều hay ít nhỉ?'),
+ mk('Nước sông dâng cao! Ruộng lúa ở chỗ thấp sẽ thế nào?','🌊⬆️<span>➡️</span>🌾<b>❓</b>',['🌾💦','ruộng bị ngập'],[['🌾☀️','ruộng vẫn khô','Nước đã dâng tới nơi rồi, ruộng đâu còn khô!','Ruộng thấp bị ngập.'],['🌾🌸','ruộng nở hoa','Nước tràn vào ruộng rồi, hoa đâu nở được!','Nước làm ruộng ngập.']],'Ruộng thấp bị nước tràn vào nên ngập!','Chỗ thấp thì nước chảy tới trước đó!'),
+ mk('Mưa tạnh rồi, mặt trời lên! Nước sông sẽ thế nào?','☀️<span>➡️</span>🌊<b>❓</b>',['🌊⬇️','nước hạ dần'],[['🌊⬆️','nước dâng thêm','Mưa tạnh rồi nên nước đâu dâng thêm.','Tạnh mưa nước không dâng thêm.'],['🌧️','lại mưa to','Trời đã nắng rồi, đâu có mưa nữa!','Trời đã nắng.']],'Hết mưa, nước chảy ra biển nên hạ dần!','Không còn mưa thêm nước thì sao nhỉ?')]}};
 PZ.hang={title:'Xếp hàng qua cầu',make(){
  const Z={'🐘':[1.6,'voi'],'🦏':[1.4,'tê giác'],'🐃':[1.2,'trâu'],'🐓':[.9,'gà'],'🐭':[.65,'chuột'],'🐇':[.75,'thỏ'],'🐜':[.4,'kiến']};
  const mk=(row,gap,wrong)=>{const need=row[gap],nm=Z[need][1];
