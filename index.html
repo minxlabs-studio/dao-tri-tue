@@ -1172,7 +1172,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 76</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 77</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1983,6 +1983,8 @@ S_('mi8',['Min|Sơn Tinh ơi, cho Min đi cùng giúp chàng nhé!','Sơn Tinh|C
 S_('mi9',['Đêm ấy, Sơn Tinh và Min lên đường!']),
 S_('n4',['Sơn Tinh|Trước tiên cần cơm nếp và bánh chưng!','Dân làng|Để dân làng giúp chàng gói bánh!','Min|Bánh chưng hình vuông. Hình vuông, tiếng Anh là','EN|square','Min|Muốn có bánh chưng dâng vua thì mình chuẩn bị khuôn và củi trước nhé!']),
 G_('pz',1,null,'goi0'),
+S_('n4',['Min|Bánh chưng cần nhiều thứ lắm! Mình cùng nghĩ xem mỗi việc cần gì nhé!']),
+G_('pz',1,null,'can'),
 S_('n4',['Min|Giờ mình đi kiếm nguyên liệu rồi gói bánh nhé!']),
 G_('goi',2),
 S_('n8',['Min|Bánh chưng xong rồi!','Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!']),
@@ -2018,6 +2020,8 @@ S_('n5',['Trời vừa sáng, Sơn Tinh đã mang sính lễ đến trước.','
 S_('n8',['Vua Hùng|Sơn Tinh mang đủ sính lễ! Ta gả Mị Nương cho chàng!']),
 {brk:{bg:'assets/n8.webp',lines:['Min|Sơn Tinh đến trước rồi! Bé giúp Sơn Tinh giỏi quá!']}},
 S_('m1h',['Thủy Tinh đến sau, không lấy được Mị Nương.','Thủy Tinh nổi giận, đem quân đuổi theo.','Thủy Tinh|Ta đến trễ ư? Mị Nương phải là của ta!']),
+S_('m1h',['Trời đổ mưa to, gió thổi ào ào!','Min|Thủy Tinh làm mưa rồi! Mình đoán xem chuyện gì sắp xảy ra nhé!']),
+G_('pz',1,null,'nuoc'),
 S_('n6',['Thủy Tinh|Nước ơi, dâng lên!','Nước sông dâng lên ào ào!','Bạn thỏ cần chạy lên chỗ an toàn!','Min|Nước, tiếng Anh là','EN|water','Min|Mình giúp mọi người đến chỗ an toàn nhé!']),
 G_('pz',1,null,'duong'),
 S_('n6',['Min|Giờ nước dâng từng chút một. Bé giúp mọi người lên núi theo thứ tự nhé!']),
@@ -2083,7 +2087,7 @@ function playIntro(done){let i=0;const pg=()=>{if(i>=INTRO.length){$('hst').clas
   const o=INTRO[i++];hScene({bg:o.bg,nohero:1,lines:o.lines,burst:i===INTRO.length,next:pg});$('hstDots').innerHTML=INTRO.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')};
  $('hst').classList.add('intro');pg()}
 function startMission(i,from){$('hst').classList.remove('intro');$('hstDots').innerHTML='';if(i==='dan'){HERO={on:true,m:'dan',gi:0,g:['dan']};return heroPlay()}
- const m=MISSIONS[i];if(m.steps){if((S.hsv||0)<59){S.hstep={};S.hsv=59;save()}if(S.hsv<71){S.hstep={};S.hsv=71;save()}if(S.hsv<73){S.hstep={};S.hsv=73;save()}if(S.hsv<65){if(S.hstep&&S.hstep[0]>16)S.hstep[0]-=2;S.hsv=65;save()}const k=from!=null?from:((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};for(let j=k-1;j>=0;j--)if(m.steps[j].s){HERO.lastBg=m.steps[j].s.bg;break}return runStep()}
+ const m=MISSIONS[i];if(m.steps){if((S.hsv||0)<59){S.hstep={};S.hsv=59;save()}if(S.hsv<71){S.hstep={};S.hsv=71;save()}if(S.hsv<77){S.hstep={};S.hsv=77;save()}if(S.hsv<65){if(S.hstep&&S.hstep[0]>16)S.hstep[0]-=2;S.hsv=65;save()}const k=from!=null?from:((S.hstep||{})[i]||0);HERO={on:true,m:i,gi:0,g:m.g,steps:m.steps.slice(k),si:k};for(let j=k-1;j>=0;j--)if(m.steps[j].s){HERO.lastBg=m.steps[j].s.bg;break}return runStep()}
  HERO={on:true,m:i,gi:0,g:m.g};const pre=(m.pre||[]).slice();
  const go=()=>{const p=pre.shift();if(p)hScene({bg:p.bg,nohero:1,lines:p.lines,next:go});else hScene({bg:m.introBg||HIMG.scene[m.sc],nohero:1,lines:m.intro,next:()=>m.q0?hQuiz({bg:m.introBg||HIMG.scene[m.sc],...m.q0},heroPlay):heroPlay()})};go()}
 function heroLevel(id){if(HERO.lv)return HERO.lv;if(HERO.m==='dan')return Math.min(MAXL,S.lv.dan||1);return HERO.m<2?1:HERO.m<4?2:3}
@@ -2627,6 +2631,20 @@ const FPS={voi:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="16" ry="14
  ga:'<svg viewBox="0 0 40 40"><g stroke="#4a3320" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M20 36V6"/><path d="M20 28L6 10"/><path d="M20 28L34 10"/></g></svg>',
  ngua:'<svg viewBox="0 0 40 40"><path d="M10 36V18a10 10 0 0 1 20 0v18" stroke="#4a3320" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
  ho:'<svg viewBox="0 0 40 40"><g fill="#4a3320"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><circle cx="8" cy="15" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="25" cy="9" r="3.6"/><circle cx="32" cy="15" r="3.6"/></g></svg>'};
+PZ.can={title:'Ai cần gì?',make(){
+ const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<span class="pzi clue" style="font-size:3.4em">${sc}</span>`,
+  o:[O_(good[0],good[1]),...bad.map(b=>O_(b[0],b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nghĩ xem bánh chưng cần gì trong lúc này nhé!',yes,we:good[0]});
+ return[
+ mk('Dân làng muốn gói bánh chưng! Bé chọn thứ để gói bánh nhé!','🍚',['🍃','lá dong'],[['🪨','hòn đá','Hòn đá cứng, không gói được bánh.','Đá không gói được.'],['🪵','khúc củi','Khúc củi to, không bọc được cơm nếp.','Củi không gói được.']],'Lá dong xanh bọc gạo nếp thành bánh vuông!','Bánh cần được bọc lại thật kín nhé!'),
+ mk('Bánh chưng gói xong rồi, cần luộc cả đêm! Dưới nồi cần gì để nấu?','🍲',['🪵','củi để nhóm lửa'],[['🍃','lá dong','Lá dong cháy phụt rồi, nồi vẫn nguội.','Lá cháy nhanh quá.'],['🪨','hòn đá','Hòn đá không cháy, nồi vẫn nguội.','Đá không cháy được.']],'Củi cháy lâu nên nồi bánh sôi suốt đêm!','Muốn nồi nóng thì cần thứ cháy được nhé!'),
+ mk('Dân làng muốn buộc bánh cho chặt! Bé chọn thứ để buộc nhé!','🟩',['🎋','lạt tre'],[['🪨','hòn đá','Hòn đá không buộc được, bánh bung ra.','Đá không buộc được.'],['🪵','khúc củi','Khúc củi cứng, không quấn quanh bánh được.','Củi không quấn được.']],'Lạt tre dẻo nên quấn quanh bánh thật chặt!','Bé tìm thứ dẻo, quấn quanh được nhé!')]}};
+PZ.nuoc={title:'Cái gì xảy ra tiếp theo?',make(){
+ const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<span class="pzi clue" style="font-size:3em">${sc}</span>`,
+  o:[O_(good[0],good[1]),...bad.map(b=>O_(b[0],b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nhớ lại chuyện vừa kể rồi chọn nhé!',yes,we:good[0]});
+ return[
+ mk('Mưa to ào ào suốt đêm! Nước sông sẽ thế nào nhỉ?','🌧️🌧️🌧️',['🌊','nước dâng lên'],[['🏜️','nước cạn đi','Mưa nhiều thì nước đâu có cạn đi!','Mưa nhiều nước không cạn.'],['🪨','đứng yên','Mưa vẫn rơi, nước sông cứ đầy dần lên!','Nước vẫn đầy lên.']],'Mưa nhiều nên nước sông dâng lên!','Bé nghĩ xem mưa rơi xuống sông thì nước nhiều hay ít?'),
+ mk('Nước sông dâng cao. Ruộng lúa ở chỗ thấp sẽ thế nào?','🌾',['🌾💦','ruộng bị ngập'],[['🌾☀️','ruộng vẫn khô','Nước đã dâng tới nơi rồi, ruộng đâu còn khô!','Ruộng thấp bị ngập.'],['🌾🌸','ruộng nở hoa','Nước tràn vào ruộng rồi, hoa đâu nở được!','Nước làm ruộng ngập.']],'Ruộng thấp bị nước tràn vào nên ngập!','Chỗ thấp thì nước chảy tới trước đó!'),
+ mk('Mưa tạnh rồi, mặt trời lên. Nước sông sẽ thế nào?','☀️',['🌊⬇️','nước hạ dần'],[['🌊🌊','dâng cao hơn','Mưa tạnh rồi nên nước đâu dâng thêm.','Tạnh mưa nước không dâng thêm.'],['🪨','đứng yên mãi','Nước chảy ra biển nên hạ từ từ chứ không đứng yên.','Nước chảy đi nên hạ dần.']],'Hết mưa, nước chảy ra biển nên hạ dần!','Không còn mưa thêm nước thì sao nhỉ?')]}};
 PZ.hang={title:'Xếp hàng qua cầu',make(){
  const Z={'🐘':[1.6,'voi'],'🦏':[1.4,'tê giác'],'🐃':[1.2,'trâu'],'🐓':[.9,'gà'],'🐭':[.65,'chuột'],'🐇':[.75,'thỏ'],'🐜':[.4,'kiến']};
  const mk=(row,gap,wrong)=>{const need=row[gap],nm=Z[need][1];
