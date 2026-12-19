@@ -1175,7 +1175,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 78</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 79</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2638,10 +2638,10 @@ PZ.can={title:'Ai cần gì?',make(){
  const I=f=>`<img class="hqi" src="assets/o-${f}.webp" alt="" draggable="false">`;
  const G=f=>`<img class="gimg" src="assets/g-${f}.jpg" alt="" draggable="false">`;
  const bt=(x,n)=>`<span class="pzi">${x}</span>`;
- const mk=(say,sc,good,bad,yes,h1)=>({cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<div class="pzi clue gscene">${sc}</div>`,
+ const mk=(say,sc,good,bad,yes,h1,post)=>({post,cls:'ga',say,shown:say.split('!')[0]+'!',scene:`<div class="pzi clue gscene">${sc}</div>`,
   o:[O_(bt(good[0]),good[1]),...bad.map(b=>O_(bt(b[0]),b[1],b[2],'🤔',b[3]))],a:0,h1,h2:'Bé nhìn tranh rồi nghĩ xem mình đang muốn làm gì nhé!',yes,we:good[0]});
  return[
- mk('Bánh chưng đã gói xong, nhưng nồi còn nguội! Muốn nấu bánh chưng cho chín thì cần gì?',G('cold-pot'),[I('cui'),'củi để đun'],[[I('la-dong'),'lá dong','Lá dong cháy phụt rồi tắt, nồi vẫn nguội.','Lá cháy nhanh quá.'],[I('gao-nep'),'gạo nếp','Gạo nếp không cháy được, nồi vẫn nguội.','Gạo không nhóm lửa được.']],'Củi cháy lâu nên nồi bánh sôi sùng sục, bánh chín thơm!','Muốn nồi nóng lên thì phải đun lửa nhé!'),
+ mk('Nồi nước này chưa sôi! Muốn nước sôi để nấu bánh chưng thì phải có lửa. Dưới nồi còn thiếu gì nhỉ?',G('pot-unlit'),[I('cui'),'củi để đun'],[[I('la-dong'),'lá dong','Lá dong cháy phụt rồi tắt, dưới nồi vẫn chưa có lửa.','Lá cháy nhanh quá.'],[I('gao-nep'),'gạo nếp','Gạo nếp không cháy được, nồi vẫn nguội.','Gạo không nhóm lửa được.']],'Có củi thì lửa bùng lên! Nước sôi sùng sục, bánh chín thơm!','Muốn nấu bánh thì phải có lửa. Bé tìm thứ đốt cháy được nhé!',adv=>{const m=document.querySelector('#pzs .gimg');if(m)m.src='assets/g-pot-lit.jpg';setTimeout(adv,2200)}),
  mk('Dân làng có gạo nếp. Muốn gói thành bánh chưng thì cần gì để bọc ngoài?',`${I('gao-nep')}<b>❓</b>`,[I('la-dong'),'lá dong để bọc'],[[I('dau-xanh'),'đậu xanh','Đậu xanh là nhân nằm bên trong, không bọc ngoài được.','Đậu xanh để làm nhân.'],[I('cui'),'củi','Củi cứng, không bọc được gạo nếp.','Củi không bọc được.']],'Lá dong xanh bọc gạo nếp thành bánh vuông!','Bánh chưng được bọc ngoài bằng lá xanh nhé!'),
  mk('Lá dong đã bọc bánh, nhưng còn lỏng lẻo! Muốn buộc bánh cho chặt thì cần gì?',`${I('banhchung')}<b>❓</b>`,[I('lat-tre'),'lạt tre để buộc'],[[I('thit'),'thịt','Thịt không quấn quanh bánh được, bánh vẫn lỏng.','Thịt không buộc được.'],[I('gao-nep'),'gạo nếp','Gạo nếp rời rạc, không buộc được bánh.','Gạo không buộc được.']],'Lạt tre dẻo nên quấn quanh bánh thật chặt!','Bé tìm thứ dẻo, quấn quanh được nhé!')]}};
 PZ.nuoc={title:'Cái gì xảy ra tiếp theo?',make(){
