@@ -1115,17 +1115,29 @@ body.mcOn #act .talk #actCat{opacity:0}
 .rs.lit .clue,.rs.lit .rsw{animation:pzlit .9s ease-in-out 3}
 
 .ftr{display:flex;gap:4vmin;align-items:flex-end;justify-content:center;padding:3vmin 5vmin;background:#8a6a45;border-radius:40% 40% 30% 30%/30%}.ftr .fp{display:inline-block;width:calc(12vmin*var(--fs));height:calc(12vmin*var(--fs));max-width:90px;max-height:90px}.ftr .fp:nth-child(2){transform:translateY(-3vmin) rotate(8deg)}.ftr .fp:nth-child(3){transform:translateY(-6vmin) rotate(-6deg)}.ftr svg{width:100%;height:100%}
-#stgm{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:#0f2a3d}#stgm.on{display:flex}
-#stgm .smbg{position:absolute;inset:0;background:center/cover;opacity:.55}
-#stgm .smbar{position:relative;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));color:#fff;font:800 clamp(18px,4.5vmin,28px) sans-serif;text-shadow:0 2px 4px #0008}
-#stgm .smx{font-size:22px;color:#fff;background:#0006;border:0;width:48px;height:48px;border-radius:50%}
-#stgm .smap{position:relative;flex:1;margin:4vmin 10vmin max(6vmin,env(safe-area-inset-bottom))}
-#stgm .smap svg{position:absolute;inset:0;width:100%;height:100%}
-#stgm .smst{position:absolute;transform:translate(-50%,-50%);width:clamp(70px,19vmin,120px);height:clamp(70px,19vmin,120px);border-radius:50%;border:4px solid #fff;background:#fde68a;box-shadow:0 6px 14px #0006;display:flex;align-items:center;justify-content:center;padding:0}
-#stgm .smst .sme{font-size:clamp(30px,9vmin,56px)}#stgm .smst b{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:#b45309;color:#fff;font:800 16px/30px sans-serif}
-#stgm .smst i{position:absolute;bottom:-10px;right:-8px;font-style:normal;font-size:24px}
-#stgm .smst.done{background:#bbf7d0}#stgm .smst.lock{background:#d1d5db;filter:grayscale(.8);opacity:.75}
-#stgm .smst.cur{animation:smpulse 1.4s ease-in-out infinite}@keyframes smpulse{50%{transform:translate(-50%,-50%) scale(1.1)}}
+#stgm{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:#1b140c;overflow:hidden}#stgm.on{display:flex}
+#stgm .smbg{position:absolute;inset:-20px;background:center/cover;filter:blur(3px) saturate(.9)}
+#stgm .smshade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,28,12,.15),rgba(28,18,6,.72));pointer-events:none}
+#stgm .smbar{position:relative;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
+#stgm .smx{width:50px;height:50px;border-radius:50%;border:3px solid #f3d28b;background:linear-gradient(#a8742f,#6e4518);box-shadow:0 3px 8px #0008;padding:11px;flex:none}
+#stgm .smtt{display:flex;flex-direction:column;padding:6px 22px 7px;border-radius:999px;background:linear-gradient(#c9944a,#7a4d1c);border:3px solid #f3d28b;box-shadow:0 4px 10px #0007,inset 0 2px 0 #ffe7b0;color:#fff8e6;text-shadow:0 2px 2px #4a2a0a}
+#stgm .smtt b{font:900 clamp(17px,4.4vmin,26px)/1.1 sans-serif}#stgm .smtt small{font:700 13px sans-serif;opacity:.9}
+#stgm .smap{position:relative;flex:1;margin:3vmin 9vmin max(7vmin,env(safe-area-inset-bottom))}
+#stgm .smroad{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#stgm .smroad path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#stgm .r0{stroke:#3d2a12;stroke-width:26px;opacity:.55}#stgm .r1{stroke:#d9b878;stroke-width:18px}#stgm .r2{stroke:#f6c453;stroke-width:18px}#stgm .r3{stroke:#fff3d0;stroke-width:3px;stroke-dasharray:6 9;opacity:.85}
+#stgm .smst{position:absolute;transform:translate(-50%,-50%);width:clamp(78px,20vmin,132px);aspect-ratio:1;border:0;background:none;padding:0}
+#stgm .smring{position:absolute;inset:0;border-radius:50%;padding:7%;background:repeating-conic-gradient(#e7c071 0 6deg,#a8742f 6deg 12deg);box-shadow:0 0 0 3px #5a3a14,0 8px 16px #000a,inset 0 0 0 3px #f8dc94}
+#stgm .smimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#f6e7c1 center/cover;box-shadow:inset 0 0 0 3px #5a3a14;font-size:clamp(30px,9vmin,56px)}
+#stgm .smn{position:absolute;top:-4%;left:-4%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9dc8f,#b07a2c 60%,#6a4216);border:2px solid #fff2c9;color:#3b2208;font:900 clamp(13px,3.6vmin,20px)/1 sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0008}
+#stgm .smb{position:absolute;bottom:-4%;right:-6%;font-style:normal;font-size:clamp(22px,6vmin,34px);filter:drop-shadow(0 2px 2px #0009)}
+#stgm .sml{position:absolute;top:104%;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;font:800 clamp(11px,2.8vmin,14px) sans-serif;color:#fff8e6;background:rgba(60,36,10,.82);padding:3px 10px;border-radius:999px;border:1.5px solid #e7c071}
+#stgm .smst.lock .smimg{filter:grayscale(1) brightness(.55)}#stgm .smst.lock .smring{filter:grayscale(.85) brightness(.75)}#stgm .smst.lock .sml{opacity:.7}
+#stgm .smst.done .smring{box-shadow:0 0 0 3px #5a3a14,0 0 0 7px #f6c453,0 8px 16px #000a,inset 0 0 0 3px #f8dc94}
+#stgm .smst.cur{z-index:2}#stgm .smst.cur .smring{animation:smglow 1.6s ease-in-out infinite}
+@keyframes smglow{0%,100%{box-shadow:0 0 0 3px #5a3a14,0 0 0 6px #fff3c4,0 0 18px 8px rgba(255,214,102,.75)}50%{box-shadow:0 0 0 3px #5a3a14,0 0 0 9px #fff3c4,0 0 34px 16px rgba(255,214,102,.95)}}
+#stgm .smmin{position:absolute;left:50%;bottom:78%;width:72%;transform:translateX(-50%);filter:drop-shadow(0 4px 4px #0008);animation:smbob 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes smbob{50%{translate:0 -8%}}
 /* v72: trò thổi */
 #blowGate{position:fixed;inset:0;z-index:120;background:#10233dcc;display:grid;place-items:center;padding:16px}
 .bgc{background:#fff;border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;display:grid;gap:12px;box-shadow:0 10px 30px #0006}
@@ -2080,23 +2092,32 @@ function heroPlay(){$('hst').classList.remove('on');const id=HERO.g[HERO.gi];cur
  const st=STOPS.find(x=>x.id===id);if(st)document.documentElement.style.setProperty('--sky',`color-mix(in srgb, ${st.c} 35%, white)`);
  play(heroLevel(id))}
 function stageStarts(m){const st=MISSIONS[m].steps,a=[0];st.forEach((x,i)=>{if(x.brk&&i+1<st.length)a.push(i+1)});return a}
-function stageMap(m){const M=MISSIONS[m],ST=stageStarts(m),N=ST.length,far=heroDone(m)?1e9:((S.hstep||{})[m]||0);
+function stageMap(m){const M=MISSIONS[m],ST=stageStarts(m),N=ST.length,far=heroDone(m)?1e9:((S.hstep||{})[m]||0),steps=M.steps;
  let cur=0;while(cur<N-1&&far>=ST[cur+1])cur++;
+ const thumb=j=>{for(let k=ST[j];k<steps.length;k++)if(steps[k].s)return steps[k].s.bg;return HIMG.scene[M.sc]};
  let o=$('stgm');if(!o){o=document.createElement('div');o.id='stgm';document.body.appendChild(o)}
  const bg=ILLON()?hU(HIMG.scene[M.sc]):'';
  const draw=()=>{const land=innerWidth>innerHeight,cols=land?4:2,rows=Math.ceil(N/cols);
-  const pos=ST.map((_,j)=>{const r=Math.floor(j/cols),c0=j%cols,c=r%2?cols-1-c0:c0;return[(c+.5)/cols*100,(r+.5)/rows*100]});
-  const pts=pos.map(p=>p.join(',')).join(' ');
-  o.innerHTML=`<div class="smbg" style="${bg?`background-image:url('${bg}')`:''}"></div><div class="smbar"><button class="round smx" aria-label="Về bản đồ">✕</button><b>${M.n}</b></div>
-  <div class="smap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>
-  ${ST.map((_,j)=>{const done=heroDone(m)||j<cur,lock=!heroDone(m)&&j>cur,[e,n]=(M.stg||[])[j]||['⭐','Chặng '+(j+1)];
-   return `<button class="smst ${done?'done':''} ${lock?'lock':''} ${!done&&!lock?'cur':''}" data-sj="${j}" aria-label="Chặng ${j+1}: ${n}" style="left:${pos[j][0]}%;top:${pos[j][1]}%"><span class="sme">${e}</span><b>${j+1}</b>${done?'<i>⭐</i>':lock?'<i>🔒</i>':'<i>▶️</i>'}</button>`}).join('')}</div>`;
-  o.querySelector('.smx').addEventListener('click',()=>{killVoice();o.classList.remove('on')});
+  const pos=ST.map((_,j)=>{const r=Math.floor(j/cols),c0=j%cols,c=r%2?cols-1-c0:c0;const jx=land?0:(r%2?-4:4);return[(c+.5)/cols*100+jx,(r+.5)/rows*100]});
+  // smooth road through the stops (Catmull-Rom to Bezier)
+  let d=`M${pos[0][0]} ${pos[0][1]}`;for(let k=0;k<pos.length-1;k++){const p0=pos[k-1]||pos[k],p1=pos[k],p2=pos[k+1],p3=pos[k+2]||p2;
+   d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}
+  const doneP=heroDone(m)?1:cur/(N-1);
+  o.innerHTML=`<div class="smbg" style="${bg?`background-image:url('${bg}')`:''}"></div><div class="smshade"></div>
+  <div class="smbar"><button class="smx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="smtt"><b>${M.n}</b><small>${heroDone(m)?N:cur} / ${N} chặng</small></div></div>
+  <div class="smap"><svg class="smroad" viewBox="0 0 100 100" preserveAspectRatio="none">
+   <path d="${d}" class="r0"/><path d="${d}" class="r1"/><path d="${d}" class="r2" pathLength="1" style="stroke-dasharray:${doneP} 1"/><path d="${d}" class="r3"/></svg>
+  ${ST.map((_,j)=>{const done=heroDone(m)||j<cur,lock=!heroDone(m)&&j>cur,isCur=!done&&!lock,[e,n]=(M.stg||[])[j]||['⭐','Chặng '+(j+1)];const t=ILLON()?hU(thumb(j)):'';
+   return `<button class="smst ${done?'done':''} ${lock?'lock':''} ${isCur?'cur':''}" data-sj="${j}" aria-label="Chặng ${j+1}: ${n}" style="left:${pos[j][0]}%;top:${pos[j][1]}%">
+    <span class="smring"><span class="smimg" style="${t?`background-image:url('${t}')`:''}">${t?'':e}</span></span>
+    <b class="smn">${j+1}</b>${done?'<i class="smb">⭐</i>':lock?'<i class="smb lk">🔒</i>':''}
+    ${isCur?`<img class="smmin" src="assets/min1.webp" alt="">`:''}<small class="sml">${n}</small></button>`}).join('')}</div>`;
+  o.querySelector('.smx').addEventListener('click',()=>{killVoice();o.classList.remove('on');removeEventListener('resize',draw)});
   o.querySelectorAll('.smst').forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.sj;killVoice();
-   if(b.classList.contains('lock')){sSay('Bé chơi xong chặng trước rồi mới mở chặng này nhé!');return}
+   if(b.classList.contains('lock')){b.animate&&b.animate([{translate:'0 0'},{translate:'6px 0'},{translate:'-6px 0'},{translate:'0 0'}],{duration:300});sSay('Bé chơi xong chặng trước rồi mới mở chặng này nhé!');return}
    SFX.tap();crumb('stagemap',j);o.classList.remove('on');removeEventListener('resize',draw);startMission(m,ST[j])}))};
  draw();addEventListener('resize',draw);o.classList.add('on');
- setTimeout(()=>{if(o.classList.contains('on'))sSay(cur?'Bé chơi tiếp chặng đang sáng nhé! Bé cũng có thể chơi lại chặng đã có sao.':'Bé chạm vào chặng đầu tiên để bắt đầu nhé!')},350)}
+ setTimeout(()=>{if(o.classList.contains('on'))sSay(cur?'Bé chơi tiếp chặng có Min đang chờ nhé! Bé cũng có thể chơi lại chặng đã có sao.':'Bé chạm vào chặng đầu tiên để bắt đầu nhé!')},350)}
 function stageChoice(){const o=document.createElement('div');o.id='stgc';o.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:8vmin;background:rgba(0,0,0,.35)';let ok=false;
  const b=(t,lab,f)=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-label',lab);x.style.cssText='font-size:13vmin;width:30vmin;height:30vmin;border-radius:50%;border:0;background:#fff;box-shadow:0 1vmin 3vmin rgba(0,0,0,.3)';x.addEventListener('click',()=>{if(!ok){killVoice();sSay('Mình nghe lại nhé!',ask);return}crumb('stage',lab);o.remove();f()});return x};
  const ask=()=>{ok=false;sSay('Bé muốn chơi tiếp, hay nghỉ một chút?',()=>{ok=true})};
