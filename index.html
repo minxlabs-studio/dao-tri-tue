@@ -1113,6 +1113,33 @@ body.mcOn #act .talk #actCat{opacity:0}
 .rsg.no{animation:nono .4s}.rsg.fade{opacity:.25;pointer-events:none}.rsg.splash{outline:0}
 .rsd{position:absolute;top:6%;font-size:clamp(28px,8vw,44px)}
 .rs.lit .clue,.rs.lit .rsw{animation:pzlit .9s ease-in-out 3}
+
+/* v72: trò thổi */
+#blowGate{position:fixed;inset:0;z-index:120;background:#10233dcc;display:grid;place-items:center;padding:16px}
+.bgc{background:#fff;border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;display:grid;gap:12px;box-shadow:0 10px 30px #0006}
+.bgc h3{margin:0;font:800 clamp(22px,6vw,30px) "Baloo 2"}.bgc p{margin:0;font-size:15px;color:#555}
+.bgl{background:#2bb673;color:#fff;border:0;border-radius:22px;padding:18px;font:800 clamp(20px,5.5vw,26px) "Baloo 2";box-shadow:0 6px 0 #1b8a55}
+.bgh{position:relative;overflow:hidden;background:#eee;border:3px solid #ccc;border-radius:16px;padding:10px;font-size:13px;color:#444}
+.bgh i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffd16688;transition:width .85s linear}.bgh.go i{width:100%}.bgh.ok{background:#c8f0d8}.bgh span{position:relative}
+.leafb{position:relative;margin:14px auto 0;flex:none;z-index:6;width:clamp(86px,24vw,120px);height:clamp(86px,24vw,120px);border-radius:50%;background:#e8f8d8;border:5px solid #2bb673;box-shadow:0 6px 0 #1b8a55;font-size:clamp(40px,12vw,60px);display:grid;place-items:center;line-height:1;touch-action:none}
+.leafb small{font-size:11px;color:#256b3f;font-weight:800;line-height:1.05;text-align:center}.leafb.on{scale:.92;background:#c8f0a0}
+.gb{position:relative}.gbfire.puff{animation:puffy .35s ease-in-out infinite}@keyframes puffy{50%{scale:1.18}}
+.bo{display:inline-flex;align-items:center;gap:0}.bo b{font-size:.55em}.bo.v{flex-direction:column}
+.pzb i.clue{position:absolute;right:4px;top:2px;font-style:normal;font-size:.4em;opacity:0}.pz.lit .pzb i.clue{opacity:1}
+.bt2{position:relative;width:min(96%,540px);height:clamp(190px,34dvh,290px);margin:0 auto;border-radius:22px;background:linear-gradient(#bfe6ff,#5bb5e8);overflow:hidden;border:4px solid #fff8}
+.boat{position:absolute;bottom:34%;left:calc(14% + var(--p)*58%);font-size:clamp(54px,16vw,90px);transition:left 1s ease;line-height:1;filter:drop-shadow(0 4px 4px #0004)}
+.boat.fl{left:calc(70% - var(--p)*58%);scale:-1 1}
+.bben{position:absolute;bottom:32%;font-size:clamp(50px,14vw,84px);line-height:1}.bben.r{right:3%}.bben.l{left:3%}
+.bmin{position:absolute;bottom:34%;left:3%;font-size:clamp(34px,10vw,52px);transition:scale .2s}.bmin.fl{left:auto;right:3%;scale:-1 1}.bmin.on{scale:1.2}.bmin.fl.on{scale:-1.2 1.2}
+.wvs{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#4aa3e8,#2b82c9);font-size:30px;overflow:hidden;white-space:nowrap}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:560px;margin:0 auto;position:relative}
+.ml{position:relative;aspect-ratio:.62;border-radius:20px;border:4px solid #ffd166;background:linear-gradient(#cfe9b8,#8fbf6a);overflow:hidden;display:grid;place-items:center;padding:0;box-shadow:0 5px 0 #f4b400}
+.mlc{font-size:clamp(46px,13vw,80px);position:relative;line-height:1}.mlc em{position:absolute;left:-30%;top:55%;font-style:normal;font-size:.6em}
+.fog{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,22vw,130px);background:radial-gradient(circle,#fffffff2,#e6eef5ee);transition:opacity 1.3s;font-style:normal}
+.fog.gone{opacity:0;pointer-events:none}.fog.blink{animation:pzlit .7s ease-in-out 3}
+.ms.lit .mlc{animation:pzlit .9s ease-in-out 3}.ml.fade{opacity:.25;pointer-events:none}.ml.no{animation:nono .4s}
+@media (orientation:landscape) and (max-height:520px){.bt2{height:30dvh;min-height:110px}.ml{aspect-ratio:auto;height:32dvh}.leafb{width:64px;height:64px;margin-top:6px;font-size:34px;border-width:4px}.leafb small{display:none}.bgc{padding:12px;gap:8px}.bgc p{font-size:13px}}
+.leafb.in{position:absolute;margin:0;left:auto;right:8px;bottom:8px}
 </style>
 </head>
 <body>
@@ -1121,7 +1148,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 71</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 72</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1485,7 +1512,7 @@ const SFX={
    [1568,1976,2349,2637].forEach((f,i)=>tone(f,.4,'sine',.05,1+i*.06));noise(.6,.04,1,7000)},
  tap:()=>tone(1150,.06,'sine',.045,0,1500),
  whoosh:()=>noise(.28,.06,0,900)};
-let ERR=0,WR=0,noRun=0,HQ_AGAIN=null;const MASHR={tieng:1,bo:1,ngua:1,dem:1,ke:1,pz:1,dyke:1,seq:1,rescue:1};
+let ERR=0,WR=0,noRun=0,HQ_AGAIN=null;const MASHR={tieng:1,bo:1,ngua:1,dem:1,ke:1,pz:1,dyke:1,seq:1,rescue:1,mist:1};
 // tapping at random: a wrong tap right after the answers light up, twice in a row -> short pause, "Mình nghe lại nhé!", ask again with the answers moved
 function mash(){const inQ=$('hq').classList.contains('on');if(!inQ&&!($('act').classList.contains('on')&&A[cur]&&!A[cur].lock))return;WR=0;killVoice();hideHand();gate(1,7000);const c=cur;
   setTimeout(()=>{if(inQ){if($('hq').classList.contains('on')&&HQ_AGAIN)HQ_AGAIN();else gate(0);return}
@@ -1949,7 +1976,11 @@ G_('pz',1,null,'cau'),
 // ===== Lần chơi 2: về làng và trận nước dâng =====
 S_('mi8',['Sơn Tinh|Đủ voi, gà, ngựa rồi!','Bà cụ trong làng vẽ ba lễ vật lên tấm vải.','Bỗng một cơn gió thổi tấm tranh bay thành nhiều mảnh!','Min|Bé ghép lại cho giống hình mẫu nhé!']),
 G_('ghep',1,0),
-S_('mi9',['Sơn Tinh|Trời sắp sáng rồi! Ta phải đến trước Thủy Tinh!','Bỗng nhiên cây đổ chắn ngang đường!','Min|Bé nhìn các lối rồi chọn lối vừa ngắn vừa an toàn nhé!']),
+S_('mi9',['Sơn Tinh chở lễ vật về kinh thành bằng thuyền độc mộc có buồm.','Nhưng trời lặng gió, thuyền đứng yên giữa sông!','Min|Bé giúp Min thổi buồm đưa thuyền tới bến nhé!']),
+G_('pz',1,null,'thuyen'),
+S_('mi9',['Lễ vật tới kinh thành, dân kinh thành reo vui!','Min lên đường về làng.','Sơn Tinh|Trời sắp sáng rồi! Ta phải đến trước Thủy Tinh!','Sương mù buổi sáng phủ kín rừng, không thấy lối đi!']),
+G_('mist',1),
+S_('mi9',['Bỗng nhiên cây đổ chắn ngang đường!','Min|Bé dẫn Min đi theo lối vừa ngắn vừa an toàn nhé!']),
 G_('mecung',1,0),
 S_('n5',['Về đến làng thì trời đã tối.','Voi, gà, ngựa ngáp buồn ngủ giữa sân.','Min|Mỗi bạn cần một chỗ ngủ vừa vặn nhé!']),
 G_('pz',1,null,'chuong'),
@@ -2431,9 +2462,8 @@ A.goi={title:'Gói bánh chưng',rounds:1,
   document.querySelectorAll('.gcu').forEach(b=>dragTap(b,(t,el,mv)=>{if(mv&&!(t&&t.closest&&t.closest('#gbp')))return;this.wood(el)}));
   mood('idle');talk('Bé cho ba thanh củi vào bếp nhé!',null,'Thêm 3 thanh củi!')},
  wood(b){if(GATE||this.lock||b.classList.contains('used'))return;b.classList.add('used');this.k++;const f=$('gbfire');f.className='gbfire f'+this.k;f.textContent='🔥'.repeat(this.k);note(160,.2,'sawtooth',.08);note(300+this.k*80,.15);sparkle(f);mood('happy','hop');WR=0;
-  if(this.k>=3){this.lock=true;$('gbp').classList.add('on');speak('Ba! Lửa to rồi! Nước sôi sùng sục!',()=>setTimeout(()=>{if(cur!=='goi')return;
-    $('stage').innerHTML='<div class="gb morn"><div class="gsun">🌤️</div><div class="gbfin"><div class="gbst on"><i></i><i></i><i></i></div><img class="gbf" src="assets/o-banhchung.webp" alt=""></div></div>';SFX.whoosh&&SFX.whoosh();mood('happy','hop');jingle('ok');burst(36);
-    talk('Sáng hôm sau! Bánh chín rồi!',()=>cur==='goi'&&bi('Bánh chưng vuông vức thơm quá! Tiếng Anh là:','sticky rice cake',()=>{this.r=1;win()}))},1600))}
+  if(this.k>=3){this.lock=true;$('gbp').classList.add('on');speak('Ba thanh củi rồi! Giờ bé thổi nhẹ để quạt lửa nhé! Thổi cách xa điện thoại một gang tay thôi!',()=>{if(cur!=='goi')return;const stg=document.querySelector('.gb.night');BLOW.run({need:2,host:stg,inside:1,tick:(l,on)=>{const f=$('gbfire');f&&f.classList.toggle('puff',!!on)},blow:n=>{const f=$('gbfire');if(f){f.className='gbfire f3';f.textContent='🔥'.repeat(3+n)}note(200+n*90,.25,'sawtooth',.07);sparkle($('gbfire'))},done:()=>{$('gbp').classList.add('on');speak('Củi khô và có gió nên lửa cháy to! Nước sôi sùng sục!',()=>setTimeout(()=>{if(cur!=='goi')return;$('stage').innerHTML='<div class="gb morn"><div class="gsun">🌤️</div><div class="gbfin"><div class="gbst on"><i></i><i></i><i></i></div><img class="gbf" src="assets/o-banhchung.webp" alt=""></div></div>';SFX.whoosh&&SFX.whoosh();mood('happy','hop');jingle('ok');burst(36);
+    talk('Sáng hôm sau! Bánh chín rồi!',()=>cur==='goi'&&bi('Bánh chưng vuông vức thơm quá! Tiếng Anh là:','sticky rice cake',()=>{this.r=1;win()}))},900))}})})}
   else speak(cap(NUMS[this.k])+'!')},
  tap(b){if(this.lock)return;const j=+b.dataset.g;
   if(this.ph===0){const o=this.lv[j];if(!o||b.classList.contains('fly'))return;
@@ -2496,7 +2526,7 @@ A.pz={title:'Bé suy nghĩ cùng Min',rounds:3,own:1,
   if(R.snd){gate(1,9000);$('say').textContent=R.shown||R.say;playAnimal(R.snd,ask,ask)}else ask()},
  tap(b){if(this.lock)return;const R=this.cur,k=this.ix[+b.dataset.g],o=R.o[k],s=$('pzs');
   if(k===R.a){this.lock=true;b.classList.add('pzok');s.classList.add('won');R.we&&fxo(s,R.we,2200);actorDo(s,'ok');R.onwin&&R.onwin(this,b);mood('happy','hop');jingle('ok');burst(16);
-   const adv=()=>{if(++this.r>=this.rounds)win();else this.round()};R.en?bi(R.yes,R.en,adv):talk(R.yes,adv)}
+   const adv=()=>{if(++this.r>=this.rounds)win();else this.round()};const nx=R.post?()=>R.post(adv):adv;R.en?bi(R.yes,R.en,nx):talk(R.yes,nx)}
   else{const w=++this.w;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');o.e&&fxo(s,o.e);actorDo(s,'no');mood('sad','no-no');jingle('no');
    let h='';
    if(w===1)h=R.h1||'';
@@ -2616,7 +2646,74 @@ A.rescue={title:'Đưa mọi người lên núi',rounds:1,own:1,
   else{const w=++this.w;jingle('no');mood('sad','no-no');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');const lb=document.querySelector(`.rsg[data-g="${li}"]`);if(lb){fxo(lb,'💦',1500);lb.classList.add('splash');setTimeout(()=>lb.classList.remove('splash'),1500)}
    let h='';if(w===1)h='Bé nhìn xem ai đứng gần nước nhất nhé!';else if(w===2){s.classList.add('lit');h='Nước và người đứng thấp nhất đang sáng lên rồi!'}else{const o=[...document.querySelectorAll('.rsg:not(.fade)')].filter(x=>+x.dataset.g!==li&&x!==b)[0];if(o&&document.querySelectorAll('.rsg:not(.fade)').length>2){o.classList.add('fade');h='Bạn này đứng cao rồi, chưa cần đi trước.'}}
    $('say').textContent=`Nước đang tới gần ${lg.n} đó!`;speak(`Nước đang liếm gần chân ${lg.n} đó, nhưng chưa ướt đâu. ${h}`)}}};
-STOPS.push({id:'pz',n:'Bé suy nghĩ',ic:'🧠',c:'#7c3aed'},{id:'dyke',n:'Đắp đê chỗ thấp',ic:'🌊',c:'#0369a1'},{id:'seq',n:'Kể lại chuyện',ic:'📖',c:'#b45309'},{id:'rescue',n:'Cứu dân làng',ic:'🏔️',c:'#0369a1'});
+
+/* ===== v72: trò thổi vào điện thoại: chỉ đo độ lớn âm thanh trên máy, không ghi âm, không lưu, không gửi đi ===== */
+const BLOW={n:0,hand:0,stream:null,iv:0,granted:0,deny:0,
+ can(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext!==false)},
+ run(o){this.stop();this.o=o;this.n=0;this.mode='hand';
+  if(!this.can()||this.deny){return this.begin()}
+  if(this.granted)return this.getMic().then(()=>this.begin()).catch(()=>this.gate());
+  this.gate()},
+ getMic(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{this.stream=st;this.granted=1;this.mode='mic';
+   AC=AC||new (window.AudioContext||window.webkitAudioContext)();try{if(AC.state==='suspended')AC.resume()}catch(e){}
+   this.src=AC.createMediaStreamSource(st);this.an=AC.createAnalyser();this.an.fftSize=1024;this.src.connect(this.an)})},
+ gate(){const g=document.createElement('div');g.id='blowGate';
+  g.innerHTML='<div class="bgc"><h3>🎤 Min muốn nghe bé thổi</h3><p>Máy chỉ đo to nhỏ ngay trên điện thoại. Không ghi âm, không lưu, không gửi đi đâu cả.</p><button class="bgl" id="bgLeaf">🍃 Bé chơi bằng ngón tay</button><button class="bgh" id="bgHold"><i></i><span>Ba mẹ giữ nút này một giây để cho phép micro</span></button></div>';
+  document.body.appendChild(g);let tm=0,okh=0;const h=$('bgHold');
+  const close=()=>g.remove();
+  $('bgLeaf').onclick=()=>{close();this.mode='hand';this.begin()};
+  h.onpointerdown=e=>{e.preventDefault();okh=0;h.classList.add('go');tm=setTimeout(()=>{okh=1;h.classList.add('ok')},850)};
+  const up=()=>{clearTimeout(tm);h.classList.remove('go');if(okh){okh=0;h.classList.remove('ok');close();this.getMic().then(()=>this.begin()).catch(()=>{this.deny=1;this.mode='hand';this.begin()})}};
+  ['pointerup','pointercancel','pointerleave'].forEach(e=>h.addEventListener(e,up))},
+ leaf(host){if(!host)return;const b=document.createElement('button');b.className='leafb';b.id='leafB';b.setAttribute('aria-label','giữ để thổi');b.innerHTML='🍃<small>giữ ngón tay vào lá</small>';if(this.o&&this.o.inside){b.classList.add('in');host.appendChild(b)}else $('stage').appendChild(b);
+  const dn=e=>{e.preventDefault();this.hand=1;b.classList.add('on')},upf=()=>{this.hand=0;b.classList.remove('on')};b.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,upf))},
+ begin(){const o=this.o;if(!o)return;if(this.mode==='hand'&&o.host)this.leaf(o.host);
+  this.t0=Date.now();this.noise=null;let cal=[],hold=0,low=0,fired=false;const buf=this.an?new Uint8Array(this.an.fftSize):null;
+  this.iv=setInterval(()=>{if(!$('act').classList.contains('on')||ovOn()){this.stop();return}
+   let rms=0;if(this.mode==='mic'){this.an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;s+=d*d}rms=Math.sqrt(s/buf.length);
+    if(Date.now()-this.t0<1000){cal.push(rms);o.tick&&o.tick(0,false);return}
+    if(this.noise==null)this.noise=cal.length?cal.reduce((a,b)=>a+b,0)/cal.length:.01}
+   else rms=this.hand?1:0;
+   const th=this.mode==='mic'?Math.max(this.noise*2.6,this.noise+.02):.5,on=rms>th;
+   if(on){hold+=50;low=0}else{low+=50;if(low>=250){hold=0;fired=false}}
+   if(hold>=300&&!fired){fired=true;this.n++;o.blow&&o.blow(this.n)}
+   o.tick&&o.tick(this.mode==='mic'?Math.min(1.5,rms/th):(on?1.2:0),on);
+   if(this.n>=o.need){const d=o.done;this.stop();d&&d()}},50)},
+ stop(){clearInterval(this.iv);this.iv=0;this.hand=0;try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}this.stream=null;try{this.src&&this.src.disconnect()}catch(e){}this.src=null;this.an=null;const g=$('blowGate');g&&g.remove();const l=$('leafB');l&&l.remove()}};
+window.__BLOW=BLOW;
+PZ.thuyen={title:'Thổi buồm đưa thuyền',make(){
+ const mk=(d)=>{const ar=d>0?['➡️','⬅️','⬇️']:['⬅️','➡️','⬇️'];
+  const opt=(k,a)=>({h:k==='L'?`<span class="bo"><b>🐱</b><b>🛶</b></span><i class="clue">💨${a}</i>`:k==='R'?`<span class="bo"><b>🛶</b><b>🐱</b></span><i class="clue">💨${a}</i>`:`<span class="bo v"><b>🐱</b><b>🛶</b></span><i class="clue">💨${a}</i>`});
+  const left=d>0; // bến bên phải: đứng bên trái là đúng
+  const oL=opt('L',left?'➡️':'➡️'),oR=opt('R','⬅️'),oT=opt('T','⬇️');
+  const o=[{...oL,n:'đứng bên trái thuyền'},{...oR,n:'đứng bên phải thuyền'},{...oT,n:'đứng bên hông thuyền'}];
+  const back=(l,e)=>({line:l,e,why:'Chỗ đứng này làm thuyền đi sai hướng.'});
+  const good=left?0:1,bad1=left?1:0;
+  Object.assign(o[bad1],back('Ơ, thuyền đi ngược rồi! Mình đứng chỗ khác thử nhé.','↩️🛶'));Object.assign(o[2],back('Thuyền xoay ngang rồi! Mình đứng chỗ khác thử nhé.','🔄🛶'));
+  return{cls:'thuyen',d,say:'Trời lặng gió, thuyền chở lễ vật đứng yên giữa sông! Bến ở phía '+(left?'bên phải':'bên trái')+'. Bé chọn chỗ cho Min đứng thổi buồm nhé!',shown:'Min đứng ở đâu để thổi?',
+   scene:`<div class="strm"><span class="pzi">${left?'⛵':'🏯'}</span><span class="wv">🌊🌊</span><span class="pzi">${left?'🏯':'⛵'}</span></div>`.replace('⛵','<span class="actor">⛵</span>'),
+   o,a:good,h1:'Gió thổi từ Min bay ra phía trước đó!',h2:'Mũi tên gió hiện ra từ mỗi chỗ đứng rồi. Bé xem gió bay về đâu nhé!',yes:'Đứng phía sau thổi thì thuyền đi về phía trước! Giờ bé thổi nhẹ nhé, cách xa điện thoại một gang tay!',we:'⛵',
+   post(adv){const L=d>0;$('stage').innerHTML=`<div class="bt2"><span class="bben ${L?'r':'l'}">🏯</span><span class="boat ${L?'':'fl'}" id="boat" style="--p:0">⛵</span><span class="bmin ${L?'':'fl'}">🐱💨</span><div class="wvs">🌊🌊🌊🌊🌊</div></div>`;
+    BLOW.run({need:3,host:document.querySelector('.bt2'),tick:(l,on)=>{const m=document.querySelector('.bmin');m&&m.classList.toggle('on',!!on)},
+     blow:n=>{const b=$('boat');b&&b.style.setProperty('--p',n/3);note(400+n*120,.2);sparkle($('boat'))},
+     done:()=>{talk('Buồm căng phồng, thuyền tới bến rồi! Dân kinh thành reo vui!',adv);jingle('ok');burst(30);mood('happy','hop')}});
+    mood('idle');talk('Bé thổi nhẹ vào điện thoại nhé, ba hơi thôi!',null,'Thổi nhẹ ba hơi!')}}};
+ return[mk(1),mk(-1)]}};
+PZ.thuyen.make0=PZ.thuyen.make;
+A.mist={title:'Thổi tan sương',rounds:1,own:1,
+ start(){this.w=0;this.lock=false;this.k=0;const L=shuffle([['tree','🌳','cây đổ chắn lối','Cây đổ chắn mất lối này rồi!'],['long','〰️','lối vòng rất xa','Lối này vòng xa quá, Min mệt rồi!'],['ok','⬆️','lối thẳng và sạch',null]]);this.L=L;this.fog=[0,1,2];
+  $('stage').innerHTML=`<div class="ms">${L.map((x,i)=>`<button class="ml" data-g="${i}" aria-label="${x[2]}"><span class="mlc clue">${x[1]}${x[0]==='tree'?'<em>🪵</em>':''}</span><i class="fog" id="fg${i}">🌫️</i></button>`).join('')}</div>`;
+  mood('idle');talk('Trên đường về làng, sương mù phủ kín rừng! Bé thổi nhẹ cho sương tan, nhớ cách xa điện thoại một gang tay nhé!',()=>{
+   BLOW.run({need:3,host:document.querySelector('.ms'),blow:n=>{const i=this.fog.shift();const f=$('fg'+i);f&&f.classList.add('gone');note(500+n*100,.2);this.k=n},tick:()=>{},done:()=>{this.fog=[];this.ask()}})},'Thổi tan sương!')},
+ ask(){this.fog=[];talk('Thấy hết các lối rồi! Bé chọn lối vừa ngắn vừa an toàn nhé!',null,'Chọn lối vừa ngắn vừa an toàn')},
+ tap(b){if(this.lock)return;const i=+b.dataset.g,x=this.L[i];
+  if(this.fog.length){BLOW.stop&&0;jingle('no');mood('sad','no-no');b.classList.add('no');fxo(b,'🚶',1400);const f=$('fg'+this.fog[0]);f&&f.classList.add('blink');setTimeout(()=>f&&f.classList.remove('blink'),2500);$('say').textContent='Còn sương, mình thổi tan hết rồi chọn nhé!';speak('Min đi vài bước thì sương tan ra, thấy lối này chưa chắc. Mình thổi tan hết sương rồi hãy chọn nhé!');return}
+  if(x[0]==='ok'){this.lock=true;b.classList.add('pzok');mood('happy','hop');jingle('ok');burst(30);talk('Lối thẳng không có gì chắn mà lại gần nhất! Nắng lên rồi, chim hót vang!',win);return}
+  const w=++this.w;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');fxo(b,x[0]==='tree'?'🌳💥':'😮‍💨',1500);jingle('no');mood('sad','no-no');
+  let h=w===1?'Bé nhìn xem lối nào không có gì chắn và gần nhất?':w===2?'Chỗ chắn đường đang sáng lên rồi!':'';if(w===2)document.querySelector('.ms').classList.add('lit');
+  if(w>=3){const c=[...document.querySelectorAll('.ml:not(.fade)')].find(z=>this.L[+z.dataset.g][0]!=='ok'&&z!==b);if(c){c.classList.add('fade');h='Lối kia không tốt nên mờ đi rồi.'}}
+  $('say').textContent=x[3];speak(`${x[3]} ${h}`)}};
+STOPS.push({id:'pz',n:'Bé suy nghĩ',ic:'🧠',c:'#7c3aed'},{id:'dyke',n:'Đắp đê chỗ thấp',ic:'🌊',c:'#0369a1'},{id:'seq',n:'Kể lại chuyện',ic:'📖',c:'#b45309'},{id:'rescue',n:'Cứu dân làng',ic:'🏔️',c:'#0369a1'},{id:'mist',n:'Thổi tan sương',ic:'🌫️',c:'#64748b'});
 A.dyke={title:'Đắp đê chỗ thấp',rounds:3,own:1,
  RD:[{hs:[3,2,3],L:3,n:3},{hs:[3,2,1,3],L:3,n:4},{hs:[2,1,2],L:3,n:5}],
  start(){this.r=0;this.round()},
@@ -2905,7 +3002,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=71;
+const VER=72;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
