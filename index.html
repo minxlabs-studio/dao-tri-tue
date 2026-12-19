@@ -1114,6 +1114,7 @@ body.mcOn #act .talk #actCat{opacity:0}
 .rsd{position:absolute;top:6%;font-size:clamp(28px,8vw,44px)}
 .rs.lit .clue,.rs.lit .rsw{animation:pzlit .9s ease-in-out 3}
 
+.ftr{display:flex;gap:4vmin;align-items:flex-end;justify-content:center;padding:3vmin 5vmin;background:#8a6a45;border-radius:40% 40% 30% 30%/30%}.ftr .fp{display:inline-block;width:calc(12vmin*var(--fs));height:calc(12vmin*var(--fs));max-width:90px;max-height:90px}.ftr .fp:nth-child(2){transform:translateY(-3vmin) rotate(8deg)}.ftr .fp:nth-child(3){transform:translateY(-6vmin) rotate(-6deg)}.ftr svg{width:100%;height:100%}
 /* v72: trò thổi */
 #blowGate{position:fixed;inset:0;z-index:120;background:#10233dcc;display:grid;place-items:center;padding:16px}
 .bgc{background:#fff;border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;display:grid;gap:12px;box-shadow:0 10px 30px #0006}
@@ -1148,7 +1149,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 73</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 74</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -1963,8 +1964,8 @@ S_('n4',['Min|Giờ mình đi kiếm nguyên liệu rồi gói bánh nhé!']),
 G_('goi',2),
 S_('n8',['Min|Bánh chưng xong rồi!','Sơn Tinh|Giờ ta vào rừng sâu tìm voi chín ngà!']),
 {brk:{bg:'assets/n8.webp',lines:['Min|Bé gói bánh chưng giỏi quá! Bánh vuông thơm phức!']}},
-S_('mi10',['Rừng đêm tối om.','Bỗng nhiên có tiếng kêu vang lên!','Các con vật của Sơn Tinh đang trốn sau bụi lá.','Min|Mình đi thật nhẹ nhàng để các bạn không sợ nhé!']),
-G_('pz',1,null,'hide'),
+S_('mi10',['Rừng đêm tối om.','Các con vật của Sơn Tinh đang trốn sau bụi lá.','Trên bãi bùn còn in dấu chân!','Min|Mình đi thật nhẹ nhàng để các bạn không sợ nhé!']),
+G_('pz',1,null,'dau'),
 S_('mi10',['Đội quân thú rừng của Sơn Tinh đông dần.','Lá cây rung rinh.','Bỗng nhiên một cái bóng thật to hiện ra!','Min|Bé tìm đúng bạn có cái bóng này nhé!']),
 G_('pz',1,null,'bong'),
 S_('m1e',['Bạn voi dẫn Min đi tìm voi chín ngà.','Rầm! Rầm! Ba chú voi bước ra khỏi rừng.','Sơn Tinh|Ta cần voi nhiều ngà nhất!']),
@@ -2572,6 +2573,17 @@ PZ.hide={title:'Ai trốn sau bụi lá?',make(){
    scene:`<div class="pk clue" style="--x:${x}%;--ww:${ww}%"><b>${a[0]}</b></div><span class="leaf">🌿🌿🌿</span>`,o,a:0,h1:'Bé nghe lại tiếng kêu nhé!',h2:'Chỗ lộ ra sau bụi lá to hơn rồi. Bé nhìn kỹ nhé!',
    yes:`Đúng rồi! Tiếng kêu và dáng lộ ra là của ${a[1]}!`,we:a[0]}};
  return[mk('rooster',['tiger','monkey'],34,30),mk('monkey',['tiger','elephant','bird'],30,26),mk('tiger',['monkey','elephant','rooster'],36,22)]}};
+const FPS={voi:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="16" ry="14" fill="#4a3320"/><circle cx="9" cy="9" r="3.2" fill="#4a3320"/><circle cx="20" cy="6" r="3.2" fill="#4a3320"/><circle cx="31" cy="9" r="3.2" fill="#4a3320"/></svg>',
+ ga:'<svg viewBox="0 0 40 40"><g stroke="#4a3320" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M20 36V6"/><path d="M20 28L6 10"/><path d="M20 28L34 10"/></g></svg>',
+ ngua:'<svg viewBox="0 0 40 40"><path d="M10 36V18a10 10 0 0 1 20 0v18" stroke="#4a3320" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
+ ho:'<svg viewBox="0 0 40 40"><g fill="#4a3320"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><circle cx="8" cy="15" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="25" cy="9" r="3.6"/><circle cx="32" cy="15" r="3.6"/></g></svg>'};
+PZ.dau={title:'Dấu chân của ai?',make(){
+ const D={voi:['🐘','voi','dấu chân to tròn',1.5],ga:['🐓','gà','dấu chân có ba ngón nhỏ',.8],ngua:['🐎','ngựa','dấu móng hình chữ U',1],ho:['🐯','hổ','dấu chân có bốn ngón và một đệm tròn',1.1]};
+ const mk=(t,others)=>{const d=D[t];const pr=`<span class="fp" style="--fs:${d[3]}">${FPS[t]}</span>`;return{cls:'dau',say:'Có ai vừa đi qua bãi bùn rồi trốn vào bụi lá! Bé nhìn dấu chân xem là bạn nào nhé!',shown:'Dấu chân của ai?',
+  scene:`<div class="ftr clue">${pr}${pr}${pr}</div><span class="leaf">🌿🌿</span>`,
+  o:[O_(d[0],d[1]),...others.map(k=>O_(D[k][0],D[k][1],`Bạn ${D[k][1]} để lại ${D[k][2]}, không giống dấu này.`,'🤔',`${cap(D[k][1])} có dấu chân khác.`))],a:0,
+  h1:'Bé nhìn kỹ dấu chân nhé: to hay nhỏ, có mấy ngón?',h2:'Dấu chân sáng lên rồi. Bé so hình dấu chân với từng bạn nhé!',yes:`Đúng rồi! ${cap(d[2])} là của bạn ${d[1]}!`,en:null,we:d[0]}};
+ return[mk('voi',['ga','ngua']),mk('ga',['voi','ngua','ho']),mk('ngua',['ho','ga','voi'])]}};
 PZ.bong={title:'Cái bóng là của ai?',make(){
  const D={elephant:['🐘','voi','cái mũi'],rhino:['🦏','tê giác','cái sừng trên mũi'],buffalo:['🐃','trâu','cặp sừng'],boar:['🐗','lợn rừng','cái nanh']};
  const mk=(t,others,flip,part)=>{const d=D[t];return{cls:'shadow',say:'Một cái bóng thật to hiện ra! Bé tìm bạn có cái bóng này nhé!',shown:'Bóng của ai đây?',
