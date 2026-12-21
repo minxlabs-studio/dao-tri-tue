@@ -634,9 +634,10 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 .hst.on{display:block}
 .hbgw{position:absolute;inset:0;overflow:hidden}
 .hbgw::before{content:'';position:absolute;inset:-6%;background:var(--hb) center/cover;filter:blur(22px) brightness(.85)}
-@media(max-aspect-ratio:1/1){.hbg{object-fit:contain!important}}
 .hbg{position:relative;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kenb 14s ease-in-out infinite alternate}
 @keyframes kenb{to{transform:scale(1.14) translate(-2%,-1%)}}
+@media(max-aspect-ratio:1/1){.hbg{object-fit:contain!important;-webkit-mask-image:linear-gradient(transparent calc(50% - 28.1vw),#000 calc(50% - 23vw),#000 calc(50% + 23vw),transparent calc(50% + 28.1vw));mask-image:linear-gradient(transparent calc(50% - 28.1vw),#000 calc(50% - 23vw),#000 calc(50% + 23vw),transparent calc(50% + 28.1vw));transform:scale(1.32);animation:kenbP 14s ease-in-out infinite alternate}}
+@keyframes kenbP{to{transform:scale(1.4) translate(-1.5%,0)}}
 .hhero{position:absolute;right:4%;bottom:10%;width:min(38vmin,300px);filter:drop-shadow(0 10px 12px #0004)}
 .hhero.fly{animation:hfly 1.4s cubic-bezier(.2,.9,.3,1.2) both, bob 2.4s 1.4s ease-in-out infinite}
 .hhero.cheer{animation:hcheer 1s ease-out both, bob 1.6s 1s ease-in-out infinite}
@@ -808,7 +809,7 @@ body.wait #stage button:not(#earBtn),body.wait #stage .ci,body.wait #hqo button{
 .dmf{position:absolute;left:30%;top:64%;width:40%;height:44%;border-radius:50%;background:radial-gradient(#5fb3ea,#2f86cf 70%,#2f86cf00 72%);z-index:2;animation:dmfw 2s ease-in-out infinite}@keyframes dmfw{50%{transform:scaleX(1.06)}}
 .duong .pzb small,.chu .pzb small{display:block}.cuu .pzs .e3,.chu .pzs .e3{height:2.4em;max-width:4em}.hang .pzs .e3{height:1.6em}
 .chz{display:flex;align-items:flex-end;gap:2px}.chz img{width:auto;filter:drop-shadow(0 3px 0 #0002)}.chz .chv{height:.8em}.duong .pzs{display:none}.duong .pzo{width:min(94vw,720px);max-width:760px}
-@media (orientation:portrait){.duong .pzo{grid-template-columns:1fr;max-width:min(74vw,300px)}.duong .pzb{min-height:0;padding:4px}.thuyen .pzo{grid-template-columns:1fr;max-width:min(62vw,30vh,270px)!important;margin:0 auto}}
+@media (orientation:portrait){.duong .pzo{grid-template-columns:1fr;max-width:min(74vw,300px)}.duong .pzb{min-height:0;padding:4px}.thuyen .pzo{grid-template-columns:1fr;max-width:min(78vw,30.5vh,320px)!important;margin:0 auto;gap:14px}}
 .thuyen .pzs{display:none}.thuyen .pzo{width:min(94vw,860px);max-width:860px}.thuyen .pzb .tb{width:100%}.thuyen .pzb{padding:5px}
 .tb{position:relative;display:block;width:100%;aspect-ratio:1.45;border-radius:12px;overflow:hidden;background:linear-gradient(#d7efff 0 40%,#7cc35a 40% 46%,#4aa3df 46%)}
 .tbd{position:absolute;bottom:47%;width:19%;line-height:0}.tb.r .tbd{right:0}.tb.l .tbd{left:0}.tbd .svi{width:100%;height:auto}
@@ -1086,7 +1087,7 @@ body.mcOn #act .talk #actCat{opacity:0}
 .hgi{line-height:0;display:block;animation:garN 1.4s ease-in-out infinite;animation-delay:var(--d,0s)}.hgi .e3{height:1em!important;max-width:none!important;display:block}
 .hgh{width:calc(.9*var(--hu));height:calc(.9*var(--hu));border:3px dashed #c58b4a;border-radius:14px;display:grid;place-items:center;font:900 calc(.5*var(--hu)) system-ui;color:#c58b4a;background:#fff8}
 .hang .pzb .e3{height:2em!important;max-width:92%!important;object-fit:contain}.hang .pzb{display:flex;align-items:flex-end;justify-content:center;padding-bottom:4%}.hgr{--hu:15vmin}
-@media (orientation:portrait){.hgr{--hu:min(15vw,10vh)}.hang .pzb .e3{height:2.8em!important}}
+@media (orientation:portrait){.hgr{--hu:min(15.5vw,11vh)}.hang .pzo{grid-template-columns:1fr;max-width:min(80vw,340px);margin:0 auto;gap:10px}.hang .pzb{min-height:0;height:12.5vh;font-size:5vh;padding:4px}.hang .pzb .e3{height:2em!important}}
 .mamL,.mamP,.gar{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 10px;border-radius:18px}
 .mam .pzs{flex-direction:column}.mamL{background:#fff8dcdd;border:3px dashed #c98a2b}.mamP{background:#c98a2bcc;border:3px solid #7a4c14;border-radius:50px}
 .pzi.hole{border:3px dashed #fff;border-radius:50%;width:1.3em;height:1.3em;color:#fff}
@@ -1215,7 +1216,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 81</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 82</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2782,7 +2783,7 @@ A.rescue={title:'Đưa mọi người lên núi',rounds:1,own:1,
   this.g=(n===3?this.ALL.slice(0,3):shuffle(this.ALL.slice(0,n))).map((x,i)=>({e:x[0],n:x[1],y:lv[i],sd:sd[i],done:false}));
   /* mỗi bậc chỉ một người; hai bên bờ dùng chung độ cao bậc để bé so */
   this.draw();mood('idle');talk('Nước đang dâng! Mỗi lần, bé chọn người đứng gần nước nhất để đưa lên núi trước nhé!',null,'Ai đứng gần nước nhất?')},
- draw(){const land=innerWidth>innerHeight,st=$('stage'),W=Math.min((st.clientWidth||innerWidth)*(land?.8:.94),680),Hav=land?innerHeight*.68:innerHeight*.6,N=this.n,U=Math.max(34,Math.min(Hav/(N+1.8),80));this.U=U;
+ draw(){const land=innerWidth>innerHeight,st=$('stage'),W=Math.min((st.clientWidth||innerWidth)*(land?.8:.99),680),Hav=land?innerHeight*.68:innerHeight*.7,N=this.n,U=Math.max(34,Math.min(Hav/(N+1.8),80));this.U=U;
   const H=U*(N+1.8),cw=W*.14,sw=(W-cw)/(2*N+1.2),c=W/2,wl=(this.t+.68)*U,Y=h=>H-h;
   const seg=[];seg.push([c-cw/2,c+cw/2,0]);for(let k=1;k<=N;k++){seg.push([c-cw/2-k*sw,c-cw/2-(k-1)*sw,k*U]);seg.push([c+cw/2+(k-1)*sw,c+cw/2+k*sw,k*U])}
   seg.push([0,c-cw/2-N*sw,N*U+U*.3]);seg.push([c+cw/2+N*sw,W,N*U+U*.3]);
@@ -3160,7 +3161,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=81;
+const VER=82;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
