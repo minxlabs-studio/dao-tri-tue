@@ -1063,7 +1063,11 @@ body.mcOn #act .talk #actCat{opacity:0}
 .pz.lit .shd{filter:brightness(.4) saturate(.2)}
 .shadow .pzs{background:radial-gradient(circle,#fff8 0 55%,transparent 56%)}
 /* voi ngà */
-.nga .pzb{grid-template-rows:auto auto;padding-bottom:18px}.nga .eb{line-height:1}.nga .tk{display:flex;gap:1px;height:1.2em}.nga .tk .oi{height:1em;width:auto}
+.nga .pzb{grid-template-rows:auto auto;padding-bottom:18px}
+.voi{position:relative;display:inline-block;width:calc(var(--s,1)*min(27vw,36vh,190px));max-width:94%;line-height:0;pointer-events:none}.voi .voib{width:100%;height:auto;filter:drop-shadow(0 4px 0 #0002)}
+.voi .voit{position:absolute;width:19%;z-index:var(--z);transform-origin:4% 8%;transform:rotate(var(--r)) scaleX(-1);transform-box:border-box}.voi .voit img{width:100%;height:auto;display:block;filter:drop-shadow(0 1px 1px #0004)}
+@media (orientation:portrait){.nga .pzo{grid-template-columns:1fr;max-width:min(78vw,340px);margin:0 auto}.nga .pzb{min-height:0;padding:4px}.nga .voi{width:calc(var(--s,1)*min(56vw,18vh,240px))}}
+.pzb.pzok .voi{animation:voiStomp .9s ease-in-out 2}@keyframes voiStomp{0%,100%{transform:none}25%{transform:translateY(-6%) rotate(-3deg)}50%{transform:translateX(6%)}75%{transform:translateY(-4%) rotate(2deg)}}.nga .eb{line-height:1}.nga .tk{display:flex;gap:1px;height:1.2em}.nga .tk .oi{height:1em;width:auto}
 .cnt{display:none;position:absolute;right:8px;bottom:4px;font-style:normal;font-weight:900;font-size:.4em;color:#d9480f}.pz.lit .cnt{display:block}
 .nga .tk{font-size:.42em}
 /* gà */
@@ -2576,6 +2580,8 @@ STOPS.push({id:'goi',n:'Gói bánh chưng',ic:'🍃',c:'#15803d'},{id:'ngua',n:'
 /* ===== v71: mini game theo luật tư duy (19/12): chọn có suy luận, hoạt cảnh hậu quả, gợi ý 3 bậc, không bàn tay ===== */
 const BCI='<img class="hqi" src="assets/o-banhchung.webp" alt="" draggable="false">';
 const NGAI=n=>Array.from({length:n},()=>'<img class="oi" src="assets/o-nga.webp" alt="" draggable="false">').join('');
+/* voi 3D (Flow) + ngà gắn bằng code để số ngà luôn đúng */
+const VOI=(n,sz)=>{const T=Array.from({length:n},(_,i)=>{const k=i-(n-1)/2;return{l:69+k*5.5,t:50+k*5.5,r:4}});return`<span class="voi" style="--s:${sz||1}"><img class="voib" src="assets/o-voi.webp" alt="" draggable="false">${T.map((o,i)=>`<i class="voit" style="left:${o.l.toFixed(1)}%;top:${o.t.toFixed(1)}%;--r:${o.r.toFixed(1)}deg;--z:${i+1}"><img src="assets/o-nga.webp" alt="" draggable="false"></i>`).join('')}</span>`};
 const O_=(h,n,line,e,why)=>({h,n,line,e,why});
 const BOATI='<svg class="svi" viewBox="0 0 64 52" aria-hidden="true"><path d="M30 4v34" stroke="#6b431f" stroke-width="2.6"/><path d="M31 6c10 6 16 15 17 26H31z" fill="#f3e2b8" stroke="#8a5a2b" stroke-width="1.6"/><path d="M33 14h9M33 21h12M33 28h14" stroke="#c0392b" stroke-width="1.8"/><path d="M4 36h56c-3 9-11 13-24 13H22C11 49 6 44 4 36z" fill="#8a5a2b" stroke="#5c3a1a" stroke-width="2"/><path d="M10 40h44" stroke="#c99a5b" stroke-width="1.6" stroke-dasharray="3 3"/></svg>';
 const BENI='<svg class="svi" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 26L32 8l26 18c-4 2-8 3-13 3H19c-5 0-9-1-13-3z" fill="#c99a5b" stroke="#6b431f" stroke-width="2"/><path d="M14 28h36v12H14z" fill="#a0703c" stroke="#6b431f" stroke-width="2"/><path d="M16 40v14M28 40v14M40 40v14M50 40v14" stroke="#6b431f" stroke-width="3"/><path d="M2 46h22" stroke="#8a5a2b" stroke-width="3"/></svg>';
@@ -2649,8 +2655,8 @@ PZ.bong={title:'Cái bóng là của ai?',make(){
   h1:`Bé nhìn ${d[2]} của cái bóng xem nào!`,h2:'Cái bóng sáng lên rồi. Bé nhìn kỹ hình dáng nhé!',yes:`Bóng có ${d[2]} nên là bạn ${d[1]}!`,en:null,we:d[0]}};
  return[mk('elephant',['rhino','buffalo'],0,0),mk('boar',['buffalo','rhino'],1,0),mk('elephant',['rhino','buffalo','boar'],1,1)]}};
 PZ.nga={title:'Voi nào nhiều ngà nhất?',make(){
- const mk=(cs,sz)=>{const mx=Math.max(...cs);return{cls:'nga',say:'Rầm! Rầm! Ba chú voi bước ra! Sơn Tinh cần voi nhiều ngà nhất. Bé chạm vào chú voi đó nhé!',shown:'Voi nào nhiều ngà nhất?',scene:'<span class="pzi">⛰️🧔</span>',
-  o:cs.map((n,i)=>O_(`<span class="eb" style="font-size:${sz[i]}em">🐘</span><span class="tk clue">${NGAI(n)}</span><i class="cnt">${n}</i>`,`voi ${n} ngà`,`Bạn này chỉ có ${n} ngà thôi.`,'🤔','Bạn này ít ngà.')),a:cs.indexOf(mx),
+ const mk=(cs,sz)=>{const mx=Math.max(...cs);return{cls:'nga',say:'Rầm! Rầm! Ba chú voi bước ra! Sơn Tinh cần voi nhiều ngà nhất. Bé chạm vào chú voi đó nhé!',shown:'Voi nào nhiều ngà nhất?',scene:'<span class="pzi">⛰️</span>',
+  o:cs.map((n,i)=>O_(`${VOI(n,sz[i])}<i class="cnt">${n}</i>`,`voi ${n} ngà`,`Bạn này chỉ có ${n} ngà thôi.`,'🤔','Bạn này ít ngà.')),a:cs.indexOf(mx),
   h1:'Mình đếm ngà từng bạn nhé!',h2:'Số ngà của từng bạn hiện lên rồi. Bé so nhé!',yes:`Bạn này có ${mx} ngà, nhiều nhất!`,we:'🐘'}};
  return[mk([1,2,5],[1,1,1]),mk([3,4,5],[1,1,1]),mk([3,5,4],[1.15,.7,1])]}};
 PZ.ga={title:'Đàn gà đi theo hàng',make(){
