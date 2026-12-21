@@ -924,6 +924,7 @@ div.gbw{animation:breathe 2.2s ease-in-out infinite}
 }
 /* v59: story games + manners/picture quiz */
 .oi{height:1em;width:auto;vertical-align:middle;display:inline-block}
+.svi{height:1.15em;width:auto;vertical-align:middle;display:inline-block;pointer-events:none;filter:drop-shadow(0 3px 0 #0002)}.bo .svi{height:1em}
 .g9b .oi{height:36px}
 .hq .hqi{width:82%;height:82%;object-fit:contain}.hq .hqs{width:80%;height:80%}
 .hq .hqr1{font-size:clamp(46px,12vw,72px)}
@@ -1172,7 +1173,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 76</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 77</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2576,6 +2577,10 @@ STOPS.push({id:'goi',n:'Gói bánh chưng',ic:'🍃',c:'#15803d'},{id:'ngua',n:'
 const BCI='<img class="hqi" src="assets/o-banhchung.webp" alt="" draggable="false">';
 const NGAI=n=>Array.from({length:n},()=>'<img class="oi" src="assets/o-nga.webp" alt="" draggable="false">').join('');
 const O_=(h,n,line,e,why)=>({h,n,line,e,why});
+const BOATI='<svg class="svi" viewBox="0 0 64 52" aria-hidden="true"><path d="M30 4v34" stroke="#6b431f" stroke-width="2.6"/><path d="M31 6c10 6 16 15 17 26H31z" fill="#f3e2b8" stroke="#8a5a2b" stroke-width="1.6"/><path d="M33 14h9M33 21h12M33 28h14" stroke="#c0392b" stroke-width="1.8"/><path d="M4 36h56c-3 9-11 13-24 13H22C11 49 6 44 4 36z" fill="#8a5a2b" stroke="#5c3a1a" stroke-width="2"/><path d="M10 40h44" stroke="#c99a5b" stroke-width="1.6" stroke-dasharray="3 3"/></svg>';
+const BENI='<svg class="svi" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 26L32 8l26 18c-4 2-8 3-13 3H19c-5 0-9-1-13-3z" fill="#c99a5b" stroke="#6b431f" stroke-width="2"/><path d="M14 28h36v12H14z" fill="#a0703c" stroke="#6b431f" stroke-width="2"/><path d="M16 40v14M28 40v14M40 40v14M50 40v14" stroke="#6b431f" stroke-width="3"/><path d="M2 46h22" stroke="#8a5a2b" stroke-width="3"/></svg>';
+const KHUON=k=>`<svg class="svi" viewBox="0 0 60 60" aria-hidden="true"><g fill="#d9f0c4" stroke="#2f6b2a" stroke-width="5" stroke-linejoin="round">${k==='sq'?'<rect x="9" y="9" width="42" height="42" rx="3"/>':k==='tri'?'<path d="M30 7L54 51H6z"/>':'<circle cx="30" cy="30" r="22"/>'}</g></svg>`;
+
 function fxo(s,e,ms){if(!s)return;const d=document.createElement('div');d.className='pzfx';d.innerHTML=e;s.appendChild(d);setTimeout(()=>d.remove(),ms||1700)}
 function actorDo(s,kind){const a=s&&s.querySelector('.actor');if(!a||!a.animate)return;
  if(kind==='no')a.animate([{translate:'0 0'},{translate:'14px 0'},{translate:'-22px 0'},{translate:'0 0'}],{duration:1000});
@@ -2604,14 +2609,14 @@ PZ.mam={title:'Mâm lễ vật còn thiếu gì?',make(){
   const opts=[miss,...shuffle(pres).slice(0,nopt-1-(ex?1:0))];if(ex)opts.push(ex);
   return{cls:'mam',say:'Đây là danh sách lễ vật. Mâm còn thiếu món nào nhỉ? Bé chạm vào món còn thiếu nhé!',shown:'Mâm còn thiếu món nào?',
    scene:`<div class="mamL">${L.map(x=>`<span class="pzi" data-n="${x[1]}">${x[0]}</span>`).join('')}</div><div class="mamP">${plate.map(x=>`<span class="pzi" data-n="${x[1]}">${x[0]}</span>`).join('')}<span class="pzi hole clue">?</span></div>`,
-   o:opts.map((x,i)=>i===0?O_(x[0],x[1]):O_(x[0],x[1],ex&&x===ex?'Món này không có trong danh sách nha!':'Ơ, món này có trên mâm rồi!','🔁',ex&&x===ex?'Món này không có trong danh sách.':'Món này mâm có rồi.')),a:0,
+   o:opts.map((x,i)=>i===0?O_(`<span class="pzi">${x[0]}</span>`,x[1]):O_(`<span class="pzi">${x[0]}</span>`,x[1],ex&&x===ex?'Món này không có trong danh sách nha!':'Ơ, món này có trên mâm rồi!','🔁',ex&&x===ex?'Món này không có trong danh sách.':'Món này mâm có rồi.')),a:0,
    h1:'Bé so từng món trong danh sách với mâm nhé!',h2:'Món nào khớp thì được đánh dấu. Bé nhìn ô còn trống nhé!',
    lit(){document.querySelectorAll('.mamL .pzi').forEach(l=>{if([...document.querySelectorAll('.mamP .pzi')].some(p=>p.dataset.n===l.dataset.n)){l.classList.add('tk');[...document.querySelectorAll('.mamP .pzi')].find(p=>p.dataset.n===l.dataset.n).classList.add('tk')}else l.classList.add('clue')})},
    yes:`Đủ rồi! Danh sách có ${miss[1]} mà mâm chưa có.`,we:'✨'}};
  return[mk(3,0,3),mk(4,0,4),mk(5,1,4)]}};
 PZ.goi0={title:'Chuẩn bị gói bánh',make(){return[
  {say:'Bánh chưng hình vuông như mặt đất! Bé chọn khuôn để làm ra bánh vuông nhé!',shown:'Chọn khuôn làm bánh vuông',scene:`<span class="pzi clue">${BCI}</span>`,
-  o:[O_('<span class="pzi">⬛</span><small>khuôn vuông</small>','khuôn vuông'),O_('<span class="pzi">⭕</span><small>khuôn tròn</small>','khuôn tròn','Khuôn tròn làm ra bánh tròn rồi! Bánh chưng phải vuông như mặt đất cơ!','🟢','Khuôn tròn làm bánh tròn.'),O_('<span class="pzi">🔺</span><small>khuôn tam giác</small>','khuôn tam giác','Khuôn tam giác làm ra bánh nhọn có ba góc!','🔺','Khuôn tam giác làm bánh có ba góc.')],a:0,
+  o:[O_(`<span class="pzi">${KHUON('sq')}</span><small>khuôn vuông</small>`,'khuôn vuông'),O_(`<span class="pzi">${KHUON('ci')}</span><small>khuôn tròn</small>`,'khuôn tròn','Khuôn tròn làm ra bánh tròn rồi! Bánh chưng phải vuông như mặt đất cơ!','🟢','Khuôn tròn làm bánh tròn.'),O_(`<span class="pzi">${KHUON('tri')}</span><small>khuôn tam giác</small>`,'khuôn tam giác','Khuôn tam giác làm ra bánh nhọn có ba góc!','🔺','Khuôn tam giác làm bánh có ba góc.')],a:0,
   h1:'Bé nhìn bánh mẫu xem bánh có mấy góc nhé!',h2:'Bánh mẫu đang sáng lên. Bé đếm góc của bánh nhé!',yes:'Khuôn vuông làm ra bánh vuông! Bánh vuông tượng trưng cho đất.',we:'🟩'},
  {say:'Muốn bếp cháy to thì bé chọn củi nào nhỉ?',shown:'Chọn củi cháy to',scene:`<span class="pzi">${typeof ob==='function'?ob('bep-lua','🔥'):'🔥'}</span>`,
   o:[O_(`<span class="pzi">${typeof ob==='function'?ob('cui','🪵'):'🪵'}</span><small>củi khô</small>`,'củi khô'),O_(`<span class="pzi">🪵<i class="clue">💧</i></span><small>củi ướt</small>`,'củi ướt','Củi ướt bốc khói rồi tắt mất!','💨','Củi ướt khó cháy.'),O_('<span class="pzi">🍃</span><small>lá tươi</small>','lá tươi','Lá tươi cháy yếu lắm, bếp không to được.','💨','Lá tươi cháy không to.')],a:0,
@@ -2631,7 +2636,7 @@ PZ.hang={title:'Xếp hàng qua cầu',make(){
  const Z={'🐘':[1.6,'voi'],'🦏':[1.4,'tê giác'],'🐃':[1.2,'trâu'],'🐓':[.9,'gà'],'🐭':[.65,'chuột'],'🐇':[.75,'thỏ'],'🐜':[.4,'kiến']};
  const mk=(row,gap,wrong)=>{const need=row[gap],nm=Z[need][1];
   const q=row.map((k,i)=>i===gap?`<span class="pzi hole">?</span>`:`<span class="pzi clue" style="font-size:calc(${Z[k][0]}*11vmin);--d:${(i*.14).toFixed(2)}s">${k}</span>`).join('');
-  return{cls:'ga',say:'Qua cầu gỗ hẹp, các bạn phải xếp hàng từ to đến nhỏ. Còn thiếu một bạn! Bé chọn bạn đứng vào chỗ trống nhé!',shown:'Ai đứng vào chỗ trống?',
+  return{cls:'ga',say:'Qua cầu gỗ hẹp, các bạn xếp hàng từ to đến nhỏ. Ai đứng vừa chỗ trống này? Bé chọn nhé!',shown:'Xếp từ to đến nhỏ: ai đứng vừa chỗ trống?',
    scene:`<div style="display:flex;flex-direction:column;align-items:center;gap:1vmin;width:100%"><div class="gar" style="align-items:flex-end;flex-wrap:nowrap;gap:1vmin">${q}</div><div style="font-size:6vmin;letter-spacing:.05em;white-space:nowrap">🪵🪵🪵🪵🪵🪵🪵</div></div>`,
    o:[need,...wrong].map((k,i)=>i?O_(k,Z[k][1],Z[k][0]>Z[need][0]?`Bạn ${Z[k][1]} to quá, đứng đây sẽ chắn đường các bạn phía sau.`:`Bạn ${Z[k][1]} nhỏ quá, đứng đây thì hàng bị lệch.`,'🤔',`${cap(Z[k][1])} không vừa chỗ này.`):O_(k,nm)),a:0,
    h1:'Bé nhìn cả hàng nhé: bạn đứng trước thì to hơn, bạn đứng sau thì nhỏ hơn.',h2:'Hai bạn cạnh chỗ trống sáng lên rồi. Bạn đứng vào phải nhỏ hơn bạn trước và to hơn bạn sau nhé!',yes:`Đúng rồi! Bạn ${nm} xếp đúng chỗ, cả hàng qua cầu từ to đến nhỏ!`,en:null,we:'🪵'}};
@@ -2652,15 +2657,15 @@ PZ.ga={title:'Đàn gà đi theo hàng',make(){
  const T=['🐓','gà trống'],M=['🐔','gà mái'],C=['🐤','gà con'];
  const mk=(unit,reps,ans)=>{const row=[];for(let i=0;i<unit.length*reps+ (unit.length>2?2:1);i++)row.push(unit[i%unit.length]);const need=unit[row.length%unit.length];const names=row.map(x=>x[1]).join(', ');
   const pool=[T,M,C];return{cls:'ga',say:'Đàn gà của làng đi theo hàng lên đồi! Con tiếp theo là ai nhỉ? Bé chọn đúng con để hàng đi đều nhé!',shown:'Con tiếp theo là ai?',
-   scene:`<div class="gar">${row.map((x,i)=>`<span class="pzi clue" style="--d:${(i*.14).toFixed(2)}s">${x[0]}</span>`).join('')}<span class="pzi hole">?</span></div>`,
+   scene:`<div class="gar" style="flex-wrap:nowrap;font-size:${row.length>6?.62:row.length>4?.75:1}em">${row.map((x,i)=>`<span class="pzi clue" style="--d:${(i*.14).toFixed(2)}s">${x[0]}</span>`).join('')}<span class="pzi hole">?</span></div>`,
    o:pool.map(x=>x===need?O_(x[0],x[1]):O_(x[0],x[1],'Ôi, cả hàng bị lệch nhịp rồi!','😵‍💫',`${cap(x[1])} làm lệch nhịp của hàng.`)),a:pool.indexOf(need),
    h1:`Bé nghe nhịp của hàng nhé: ${names}.`,h2:'Các bạn trong hàng nhún theo nhịp rồi. Bé nhìn nhé!',yes:`Đúng nhịp rồi! ${names}, ${need[1]}, cứ lặp lại mãi!`,we:'🎶'}};
  return[mk([T,M],2,0),mk([T,T,M],2,0),mk([T,M,C],2,0)]}};
 PZ.cau={title:'Đưa ngựa qua suối',make(){
  const br=(h,n,cap2)=>`<span class="br">${h}</span><small>${n}</small>`;
- const mk=(actor,say,o,a,yes,h1)=>({cls:'cau',say,shown:say.split('!')[0]+'!',scene:`<div class="strm"><span class="actor pzi">${actor}</span><span class="wv">🌊🌊🌊</span><span class="pzi">🌳</span></div>`,o,a,h1,h2:'Chỗ yếu của các cầu sáng lên rồi. Bé nhìn nhé!',yes,we:actor});
+ const mk=(actor,say,o,a,yes,h1)=>({cls:'cau',say:say+' Bé chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia nhé!',shown:'Chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia',scene:`<div class="strm"><span class="actor pzi">${actor}</span><span class="wv">🌊🌊🌊</span><span class="pzi">🌳</span></div>`,o,a,h1,h2:'Chỗ yếu của các cầu sáng lên rồi. Bé nhìn nhé!',yes,we:actor});
  return[
- mk('🐎','Ngựa chín hồng mao phi tới bờ suối nhưng không qua được! Bé chọn cách đưa ngựa qua suối nhé!',[
+ mk('🐎','Ngựa chín hồng mao phi tới bờ suối nhưng không qua được!',[
   O_(br('🎋<i class="clue">⬜</i>🎋','cầu tre'),'cầu tre','Cầu tre gãy mất một đoạn rồi!','🌉💥','Cầu tre bị gãy.'),O_(br('🪵🪵🪵','khúc gỗ to'),'khúc gỗ to'),O_(br('🪨<i class="clue">　　</i>🪨','đá nhỏ'),'đá','Đá cách xa nhau quá, ngựa không bước tới được.','🪨💦','Đá cách xa nhau quá.')],1,'Khúc gỗ to liền một mảnh nên ngựa qua được!','Bé nhìn chân cầu xem nào!'),
  mk('🐎','Ngựa nặng lắm! Cầu nào chịu được ngựa nhỉ?',[
   O_(br('🎋<i class="clue">〰️</i>','cầu tre mảnh'),'cầu tre mảnh','Cầu tre mảnh võng xuống, kêu cọt kẹt! Ngựa lùi lại.','🌉😬','Cầu tre mảnh sẽ võng xuống.'),O_(br('🪵🪵🪵','khúc gỗ to'),'khúc gỗ to'),O_(br('<i class="clue">🌿</i>','dây leo'),'dây leo','Dây leo đứt mất, ngựa lùi lại!','🌿💥','Dây leo không đủ chắc.')],1,'Khúc gỗ to vừa chắc vừa liền một mảnh nên ngựa qua được!','Ngựa nặng lắm, bé nhìn xem cầu nào chắc?'),
@@ -2759,7 +2764,7 @@ const BLOW={n:0,hand:0,stream:null,iv:0,granted:0,deny:0,
 window.__BLOW=BLOW;
 PZ.thuyen={title:'Thổi buồm đưa thuyền',make(){
  const mk=(d)=>{const ar=d>0?['➡️','⬅️','⬇️']:['⬅️','➡️','⬇️'];
-  const opt=(k,a)=>({h:k==='L'?`<span class="bo"><b>🐱</b><b>🛶</b></span><i class="clue">💨${a}</i>`:k==='R'?`<span class="bo"><b>🛶</b><b>🐱</b></span><i class="clue">💨${a}</i>`:`<span class="bo v"><b>🐱</b><b>🛶</b></span><i class="clue">💨${a}</i>`});
+  const opt=(k,a)=>({h:k==='L'?`<span class="bo"><b>🐱</b><b>${BOATI}</b></span><i class="clue">💨${a}</i>`:k==='R'?`<span class="bo"><b>${BOATI}</b><b>🐱</b></span><i class="clue">💨${a}</i>`:`<span class="bo v"><b>🐱</b><b>${BOATI}</b></span><i class="clue">💨${a}</i>`});
   const left=d>0; // bến bên phải: đứng bên trái là đúng
   const oL=opt('L',left?'➡️':'➡️'),oR=opt('R','⬅️'),oT=opt('T','⬇️');
   const o=[{...oL,n:'đứng bên trái thuyền'},{...oR,n:'đứng bên phải thuyền'},{...oT,n:'đứng bên hông thuyền'}];
@@ -2767,9 +2772,9 @@ PZ.thuyen={title:'Thổi buồm đưa thuyền',make(){
   const good=left?0:1,bad1=left?1:0;
   Object.assign(o[bad1],back('Ơ, thuyền đi ngược rồi! Mình đứng chỗ khác thử nhé.','↩️🛶'));Object.assign(o[2],back('Thuyền xoay ngang rồi! Mình đứng chỗ khác thử nhé.','🔄🛶'));
   return{cls:'thuyen',d,say:'Trời lặng gió, thuyền chở lễ vật đứng yên giữa sông! Bến ở phía '+(left?'bên phải':'bên trái')+'. Bé chọn chỗ cho Min đứng thổi buồm nhé!',shown:'Min đứng ở đâu để thổi?',
-   scene:`<div class="strm"><span class="pzi">${left?'⛵':'🏯'}</span><span class="wv">🌊🌊</span><span class="pzi">${left?'🏯':'⛵'}</span></div>`.replace('⛵','<span class="actor">⛵</span>'),
+   scene:`<div class="strm"><span class="pzi${left?' actor':''}">${left?BOATI:BENI}</span><span class="wv">🌊🌊</span><span class="pzi${left?'':' actor'}">${left?BENI:BOATI}</span></div>`,
    o,a:good,h1:'Gió thổi từ Min bay ra phía trước đó!',h2:'Mũi tên gió hiện ra từ mỗi chỗ đứng rồi. Bé xem gió bay về đâu nhé!',yes:'Đứng phía sau thổi thì thuyền đi về phía trước! Giờ bé thổi nhẹ nhé, cách xa điện thoại một gang tay!',we:'⛵',
-   post(adv){const L=d>0;$('stage').innerHTML=`<div class="bt2"><span class="bben ${L?'r':'l'}">🏯</span><span class="boat ${L?'':'fl'}" id="boat" style="--p:0">⛵</span><span class="bmin ${L?'':'fl'}">🐱💨</span><div class="wvs">🌊🌊🌊🌊🌊</div></div>`;
+   post(adv){const L=d>0;$('stage').innerHTML=`<div class="bt2"><span class="bben ${L?'r':'l'}">${BENI}</span><span class="boat ${L?'':'fl'}" id="boat" style="--p:0">${BOATI}</span><span class="bmin ${L?'':'fl'}">🐱💨</span><div class="wvs">🌊🌊🌊🌊🌊</div></div>`;
     BLOW.run({need:3,host:document.querySelector('.bt2'),tick:(l,on)=>{const m=document.querySelector('.bmin');m&&m.classList.toggle('on',!!on)},
      blow:n=>{const b=$('boat');b&&b.style.setProperty('--p',n/3);note(400+n*120,.2);sparkle($('boat'))},
      done:()=>{talk('Buồm căng phồng, thuyền tới bến rồi! Dân kinh thành reo vui!',adv);jingle('ok');burst(30);mood('happy','hop')}});
@@ -3078,7 +3083,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=72;
+const VER=77;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
