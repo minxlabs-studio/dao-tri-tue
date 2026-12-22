@@ -1212,6 +1212,17 @@ body.mcOn #act .talk #actCat{opacity:0}
 .ms.lit .mlc{animation:pzlit .9s ease-in-out 3}.ml.fade{opacity:.25;pointer-events:none}.ml.no{animation:nono .4s}
 @media (orientation:landscape) and (max-height:520px){.bt2{height:30dvh;min-height:110px}.ml{aspect-ratio:auto;height:32dvh}.leafb{width:64px;height:64px;margin-top:6px;font-size:34px;border-width:4px}.leafb small{display:none}.bgc{padding:12px;gap:8px}.bgc p{font-size:13px}}
 .leafb.in{position:absolute;margin:0;left:auto;right:8px;bottom:8px}
+
+/* v89 đồng bộ style điện ảnh 3D: nền cảnh truyện rõ + tối viền, khung đồng tối, thẻ giấy dó viền đồng */
+#act.st{background:#1d130a!important;isolation:isolate}
+#act.st::before{content:"";position:absolute;inset:-4%;z-index:-1;background:var(--stbg) center/cover no-repeat;filter:blur(4px) brightness(.92) saturate(1.1)}
+#act.st::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 40%,#1a0f0580 100%)}
+#act.st #stage{background:linear-gradient(#2a1a0c4d,#2a1a0c80)!important}
+#act.st .pzb,#act.st #hqo button{background:radial-gradient(circle at 50% 30%,#fffaf0 0,#f7e8c6 70%,#ecd3a0 100%)!important;border:3px solid #a8742a!important;box-shadow:inset 0 0 0 2px #fff6dc,0 0 0 2px #5a3812,0 6px 0 #5a3812,0 10px 14px #0006!important}
+#act.st .pzb small{color:#5a3812}
+#act.st .pzs{background:radial-gradient(ellipse at 50% 55%,#fff4dcd9 0,#fff4dc80 42%,#fff4dc00 70%)}
+#act.st .bcm{font-size:2.4em}#act.st .bcm img,#act.st .bcm .e3{height:min(30vw,17vh)!important;width:auto!important}
+#act.st .pzb small{font-size:clamp(12px,3.1vw,16px);font-weight:900}
 </style>
 </head>
 <body>
@@ -1220,7 +1231,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 88</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 89</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2677,7 +2688,7 @@ PZ.mam={title:'Mâm lễ vật còn thiếu gì?',make(){
    yes:`Đủ rồi! Danh sách có ${miss[1]} mà mâm chưa có.`,we:'✨'}};
  return[mk(3,0,3),mk(4,0,4),mk(5,1,4)]}};
 PZ.goi0={title:'Chuẩn bị gói bánh',make(){return[
- {say:'Bánh chưng hình vuông như mặt đất! Bé chọn khuôn để làm ra bánh vuông nhé!',shown:'Chọn khuôn làm bánh vuông',scene:`<span class="pzi clue">${BCI}</span>`,
+ {say:'Bánh chưng hình vuông như mặt đất! Bé chọn khuôn để làm ra bánh vuông nhé!',shown:'Chọn khuôn làm bánh vuông',scene:`<span class="pzi clue bcm">${BCI}</span>`,
   o:[O_(`<span class="pzi">${KHUON('sq')}</span><small>khuôn vuông</small>`,'khuôn vuông'),O_(`<span class="pzi">${KHUON('ci')}</span><small>khuôn tròn</small>`,'khuôn tròn','Khuôn tròn làm ra bánh tròn rồi! Bánh chưng phải vuông như mặt đất cơ!','🟢','Khuôn tròn làm bánh tròn.'),O_(`<span class="pzi">${KHUON('tri')}</span><small>khuôn tam giác</small>`,'khuôn tam giác','Khuôn tam giác làm ra bánh nhọn có ba góc!','🔺','Khuôn tam giác làm bánh có ba góc.')],a:0,
   h1:'Bé nhìn bánh mẫu xem bánh có mấy góc nhé!',h2:'Bánh mẫu đang sáng lên. Bé đếm góc của bánh nhé!',yes:'Khuôn vuông làm ra bánh vuông! Bánh vuông tượng trưng cho đất.',we:'🟩'},
  {say:'Muốn bếp cháy to thì bé chọn củi nào nhỉ?',shown:'Chọn củi cháy to',scene:`<span class="pzi">${typeof ob==='function'?ob('bep-lua','🔥'):'🔥'}</span>`,
@@ -2725,7 +2736,7 @@ PZ.ga={title:'Đàn gà đi theo hàng',make(){
  return[mk([T,M],2,0),mk([T,T,M],2,0),mk([T,M,C],2,0)]}};
 function cauTry(b,ok){const s=$('pzs'),w=s&&s.querySelector('.wv'),a=s&&s.querySelector('.actor'),x=b.querySelector('.xs');if(!w||!a||!x)return;
  w.replaceChildren(x.cloneNode(true));w.classList.add('wvx');const t=s.querySelector('.strm>.pzi:last-child'),ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect(),tr=t?t.getBoundingClientRect():wr;
- const v=Math.abs(tr.left-ar.left)>Math.abs(tr.top-ar.top),dir=v?'X':'Y',edge=(v?wr.left+wr.width*.3-ar.left-ar.width/2:wr.top+wr.height*.3-ar.top-ar.height/2),far=(v?tr.left-ar.left:tr.top-ar.top);
+ const v=Math.abs(tr.left-ar.left)>Math.abs(tr.top-ar.top),dir=v?'X':'Y',edge=(v?wr.left+wr.width*.2-ar.right:wr.top+wr.height*.2-ar.bottom),far=(v?tr.left-ar.left:tr.top-ar.top);
  if(!a.animate)return;const T=d=>({transform:`translate${dir}(${d}px)`});
  if(ok)a.animate([T(0),T(edge),T(far)],{duration:1600,easing:'ease-in-out',fill:'forwards'});
  else a.animate([T(0),{...T(edge),offset:.25},{...T(edge),offset:.6},{transform:`translate${dir}(${edge*.9}px) rotate(-8deg)`,offset:.72},T(0)],{duration:2600,easing:'ease-in-out'})}
@@ -3082,7 +3093,7 @@ function open(id){cur=id;music(Math.max(0,islOf(id)));const st=STOPS.find(s=>s.i
   $('lpath').innerHTML=Array.from({length:MAXL},(_,k)=>{const L=k+1,open=L<=u,done=L<u;return `<div class="lnode"><button class="lbtn ${done?'done':''} ${L===u?'now':''}" data-lvl="${L}" ${open?'':'disabled'} aria-label="Cấp ${L}">${open?(done?'★':L):'🔒'}</button><span>Cấp ${L}<br><small>${LVINFO[id][k]}</small></span></div>`}).join('');
   $('trophy').textContent=u>MAXL?'👑 Bé đã qua hết 5 cấp ở đây!':'';
   $('lvSay').textContent=u>MAXL?'Bé chọn cấp nào cũng được!':`Bé chơi cấp ${u} nhé!`;show('levels');speak(u>MAXL?'Bé giỏi quá, chọn cấp nào cũng được!':`Bé chạm vào số ${u} để chơi nhé!`)}
-function play(L){PL=L;ERR=0;const st=HERO.on&&HERO.steps&&HERO.lastBg&&(/^assets\//.test(HERO.lastBg)||ILLON());$('act').classList.toggle('st',!!st);if(st)$('act').style.setProperty('--stbg',`url('${hU(HERO.lastBg)}')`);$('actTitle').textContent=HERO.on?A[cur].title:`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
+function play(L){PL=L;ERR=0;const st=HERO.on&&HERO.steps&&HERO.lastBg&&(/^assets\//.test(HERO.lastBg)||ILLON());$('act').classList.toggle('st',!!st);if(st)$('act').style.setProperty('--stbg',`url('${hU(vU(HERO.lastBg))}')`);$('actTitle').textContent=HERO.on?A[cur].title:`${A[cur].title} · Cấp ${L}`;show('act');A[cur].start()}
 function win(){
   if(HERO.on)return heroWon();
   const islBefore=ISLANDS.filter((_,k)=>islDone(k)).length;const before=rankOf(cleared());S.done[cur]=(S.done[cur]||0)+1;let up=false;
@@ -3174,7 +3185,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=88;
+const VER=89;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
