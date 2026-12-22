@@ -1225,6 +1225,22 @@ body.mcOn #act .talk #actCat{opacity:0}
 #act.st .pzb small{font-size:clamp(12px,3.1vw,16px);font-weight:900}
 .mzf b{display:block;width:26%;height:26%;border-radius:50%;background:#fffaf0;box-shadow:0 0 0 3px #b07a2a}
 .mzf{opacity:1!important;font-size:0}.mzf.on b{background:#ff8a1f;box-shadow:0 0 0 3px #fff,0 0 10px #ffb64d}
+
+.sbs{position:relative;width:min(100%,620px);aspect-ratio:1100/582;margin:0 auto;background:url(assets/sb-suoi.webp) center/contain no-repeat;transition:background-image .2s}
+.sbs .actor{position:absolute;left:21%;bottom:41%;width:17%;height:auto;z-index:2;filter:drop-shadow(0 4px 3px #0005)}.sbs .actor.voi{width:22%;left:17%}
+.xs.sbk{background:center/cover no-repeat;aspect-ratio:2.2!important;border-radius:12px;width:auto!important;height:calc((100dvh - 170px)/3.6);max-height:120px;margin:0 auto}
+.cau .pzs{flex:0 0 56%!important;max-width:56%!important;min-height:0!important}.cau .pzo{grid-template-columns:1fr!important;flex:0 0 auto!important;width:auto!important;gap:6px!important}.cau .pzb{padding:4px 6px!important;min-height:0!important}.cau .pzb small{font-size:12px;line-height:1.1}
+@media (orientation:portrait){.cau .pzs{max-width:none!important;flex:0 0 auto!important}.cau .pzo{width:auto!important;max-width:none!important;gap:10px!important}.cau .xs.sbk{height:min(13dvh,118px)}}
+
+.dm.sbd{background:center/cover no-repeat;aspect-ratio:1.4!important;height:calc((100dvh - 380px)/3);width:auto!important;max-width:100%;margin:0 auto;border-radius:12px;position:relative;display:block}
+.dm.sbd>*:not(.clue):not(.dmw){display:none}.dmw{position:absolute;left:33%;top:56%;width:28%;height:16%;border-radius:50%;background:radial-gradient(#5198bc99,#5198bc00 70%);animation:dmwv 2.4s ease-in-out infinite}@keyframes dmwv{50%{transform:scale(1.12)}}
+.duong .pzs{display:none!important}.duong .pzo{grid-template-columns:1fr!important;width:auto!important;max-width:none!important}
+@media (orientation:landscape){.duong .pzo{grid-template-columns:repeat(3,auto)!important}.dm.sbd{height:calc(100dvh - 190px)}}
+
+/* v91 Sa bàn: khay gỗ mỏng thay khung vàng dày */
+#act.st #stage{box-shadow:0 0 0 2px #f4e7c955,0 0 0 5px #5a3812,0 10px 24px #0007!important;border-radius:22px!important;background:linear-gradient(#f4e7c91f,#2a1a0c66)!important}
+#act.st #stage::before{display:none!important}
+#act.st .pzb,#act.st #hqo button{border:2px solid #8a5a3c!important;box-shadow:0 0 0 1px #fff6dc inset,0 5px 0 #5a3812,0 8px 12px #0005!important;border-radius:16px!important}
 </style>
 </head>
 <body>
@@ -1233,7 +1249,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 90</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 91</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2738,29 +2754,21 @@ PZ.ga={title:'Đàn gà đi theo hàng',make(){
    o:pool.map(x=>x===need?O_(x[0],x[1]):O_(x[0],x[1],'Ôi, cả hàng bị lệch nhịp rồi!','😵‍💫',`${cap(x[1])} làm lệch nhịp của hàng.`)),a:pool.indexOf(need),
    h1:`Bé nghe nhịp của hàng nhé: ${names}.`,h2:'Các bạn trong hàng nhún theo nhịp rồi. Bé nhìn nhé!',yes:`Đúng nhịp rồi! ${names}, ${need[1]}, cứ lặp lại mãi!`,we:'🎶'}};
  return[mk([T,M],2,0),mk([T,T,M],2,0),mk([T,M,C],2,0)]}};
-function cauTry(b,ok){const s=$('pzs'),w=s&&s.querySelector('.wv'),a=s&&s.querySelector('.actor'),x=b.querySelector('.xs');if(!w||!a||!x)return;
- w.replaceChildren(x.cloneNode(true));w.classList.add('wvx');const t=s.querySelector('.strm>.pzi:last-child'),ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect(),tr=t?t.getBoundingClientRect():wr;
- const v=Math.abs(tr.left-ar.left)>Math.abs(tr.top-ar.top),dir=v?'X':'Y',edge=(v?wr.left+wr.width*.2-ar.right:wr.top+wr.height*.2-ar.bottom),far=(v?tr.left-ar.left:tr.top-ar.top);
- if(!a.animate)return;const T=d=>({transform:`translate${dir}(${d}px)`});
- if(ok)a.animate([T(0),T(edge),T(far)],{duration:1600,easing:'ease-in-out',fill:'forwards'});
- else a.animate([T(0),{...T(edge),offset:.25},{...T(edge),offset:.6},{transform:`translate${dir}(${edge*.9}px) rotate(-8deg)`,offset:.72},T(0)],{duration:2600,easing:'ease-in-out'})}
+function cauTry(b,ok){const s=$('pzs'),st=s&&s.querySelector('.sbs'),a=st&&st.querySelector('.actor'),k=b.querySelector('.sbk');if(!st||!a||!k)return;
+ st.style.backgroundImage=`url(assets/sb-suoi-${k.dataset.k}.webp)`;const W=st.getBoundingClientRect().width,edge=W*.13,far=W*.5;
+ if(!a.animate)return;const T=d=>({transform:`translateX(${d}px)`});
+ if(ok)a.animate([T(0),T(edge),T(far)],{duration:1800,easing:'ease-in-out',fill:'forwards'});
+ else a.animate([T(0),{...T(edge),offset:.25},{...T(edge),offset:.6},{transform:`translateX(${edge*.85}px) rotate(-8deg)`,offset:.72},T(0)],{duration:2600,easing:'ease-in-out'})}
 PZ.cau={title:'Đưa ngựa qua suối',make(){
- const IM=(n,st)=>`<img class="xi" src="assets/e3-${n}.webp" alt="" draggable="false" style="${st}">`;
- const XS=(h,n)=>`<span class="xs"><i class="xw"></i>${h}</span><small>${n}</small>`;
- const LOG=IM('go','left:10%;width:80%;top:12%'),
-  BROKEN=IM('cau','left:8%;width:84%;top:14%;clip-path:inset(0 58% 0 0)')+IM('cau','left:8%;width:84%;top:14%;clip-path:inset(0 0 0 62%)')+'<i class="clue xgap"></i>',
-  STONES=IM('da','left:21%;width:19%;top:34%')+IM('da','left:61%;width:19%;top:34%')+'<i class="clue xgap"></i>',
-  THIN='<i class="xbar sag"></i>',VINE='<i class="xbar vine"></i>',
-  SHORT=IM('go','left:4%;width:34%;top:36%')+'<i class="clue xgap" style="left:40%;width:40%"></i>',
-  ROCKS=[14,30,46,62].map(l=>IM('da',`left:${l-2}%;width:26%;top:24%`)).join('');
- const mk=(actor,say,o,a,yes,h1)=>({cls:'cau',say:say+' Bé chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia nhé!',shown:'Chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia',scene:`<div class="strm"><span class="actor pzi">${actor}</span><span class="wv">🌊🌊🌊</span><span class="pzi">🌳</span></div>`,o,a,h1,h2:'Chỗ hở và chỗ yếu đang sáng lên rồi. Bé nhìn nhé!',yes,we:actor,onno:(g,o,b)=>cauTry(b,0),onwin:(g,b)=>cauTry(b,1)});
+ const XS=(k,n)=>`<span class="xs sbk" data-k="${k}" style="background-image:url(assets/sb-suoi-${k}-k.webp)"></span><small>${n}</small>`;
+ const mk=(actor,say,o,a,yes,h1)=>({cls:'cau',say:say+' Bé chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia nhé!',shown:'Chọn thứ bắc qua suối để '+(actor==='🐘'?'voi':'ngựa')+' sang bờ bên kia',scene:`<div class="sbs"><img class="actor ${actor==='🐘'?'voi':''}" src="assets/${actor==='🐘'?'o-voi':'e3-ngua'}.webp" alt="" draggable="false"></div>`,o,a,h1,h2:'Chỗ hở và chỗ yếu đang sáng lên rồi. Bé nhìn nhé!',yes,we:actor,onno:(g,o,b)=>cauTry(b,0),onwin:(g,b)=>cauTry(b,1)});
  return[
  mk('🐎','Ngựa chín hồng mao phi tới bờ suối nhưng không qua được!',[
-  O_(XS(BROKEN,'cầu tre gãy'),'cầu tre','Cầu tre gãy mất một đoạn giữa suối rồi!','🌉💥','Cầu tre bị gãy ở giữa.'),O_(XS(LOG,'khúc gỗ dài'),'khúc gỗ dài'),O_(XS(STONES,'hai hòn đá'),'đá','Hai hòn đá cách xa nhau quá, ngựa không bước tới được.','🪨💦','Đá cách xa nhau quá.')],1,'Khúc gỗ dài chạm tới cả hai bờ nên ngựa qua được!','Bé nhìn xem thứ nào chạm tới cả hai bờ suối nào!'),
+  O_(XS('gay','cầu tre gãy'),'cầu tre','Cầu tre gãy mất một đoạn giữa suối rồi!','🌉💥','Cầu tre bị gãy ở giữa.'),O_(XS('dai','khúc gỗ dài'),'khúc gỗ dài'),O_(XS('da','hai hòn đá'),'đá','Hai hòn đá cách xa nhau quá, ngựa không bước tới được.','🪨💦','Đá cách xa nhau quá.')],1,'Khúc gỗ dài chạm tới cả hai bờ nên ngựa qua được!','Bé nhìn xem thứ nào chạm tới cả hai bờ suối nào!'),
  mk('🐎','Ngựa nặng lắm! Cầu nào chịu được ngựa nhỉ?',[
-  O_(XS(THIN,'cây tre mảnh'),'cây tre mảnh','Cây tre mảnh võng xuống, kêu cọt kẹt! Ngựa lùi lại.','🌉😬','Cây tre mảnh sẽ võng xuống.'),O_(XS(LOG,'khúc gỗ to'),'khúc gỗ to'),O_(XS(VINE,'sợi dây leo'),'dây leo','Dây leo mỏng quá, đứt mất! Ngựa lùi lại!','🌿💥','Dây leo không đủ chắc.')],1,'Khúc gỗ to vừa chắc vừa dài nên ngựa qua được!','Ngựa nặng lắm, bé nhìn xem cầu nào to và chắc?'),
+  O_(XS('tre','cây tre mảnh'),'cây tre mảnh','Cây tre mảnh võng xuống, kêu cọt kẹt! Ngựa lùi lại.','🌉😬','Cây tre mảnh sẽ võng xuống.'),O_(XS('to','khúc gỗ to'),'khúc gỗ to'),O_(XS('day','sợi dây leo'),'dây leo','Dây leo mỏng quá, đứt mất! Ngựa lùi lại!','🌿💥','Dây leo không đủ chắc.')],1,'Khúc gỗ to vừa chắc vừa dài nên ngựa qua được!','Ngựa nặng lắm, bé nhìn xem cầu nào to và chắc?'),
  mk('🐘','Voi còn to hơn ngựa nhiều! Bé chọn cầu cho voi nhé!',[
-  O_(XS(SHORT,'khúc gỗ ngắn'),'khúc gỗ ngắn','Khúc gỗ ngắn quá, không tới bờ bên kia!','🪵😬','Khúc gỗ ngắn không tới bờ bên kia.'),O_(XS(ROCKS,'cầu đá lớn'),'cầu đá lớn'),O_(XS(THIN,'cây tre mảnh'),'cây tre mảnh','Cây tre mảnh võng xuống, voi lùi lại!','🌉😬','Cây tre quá yếu cho voi.')],1,'Cầu đá lớn vừa dài vừa vững nên voi qua được!','Voi to và nặng lắm, bé nhìn xem cầu nào dài và vững nhất?')]}};
+  O_(XS('ngan','khúc gỗ ngắn'),'khúc gỗ ngắn','Khúc gỗ ngắn quá, không tới bờ bên kia!','🪵😬','Khúc gỗ ngắn không tới bờ bên kia.'),O_(XS('dacau','cầu đá lớn'),'cầu đá lớn'),O_(XS('tre','cây tre mảnh'),'cây tre mảnh','Cây tre mảnh võng xuống, voi lùi lại!','🌉😬','Cây tre quá yếu cho voi.')],1,'Cầu đá lớn vừa dài vừa vững nên voi qua được!','Voi to và nặng lắm, bé nhìn xem cầu nào dài và vững nhất?')]}};
 PZ.chuong={title:'Chuồng nào vừa cho ai?',make(){
  const WID=O_('<span class="pzi">🛖</span><small>chuồng rộng</small>','chuồng rộng'),HI=O_('<span class="pzi">🪺</span><small>ổ rơm trên cao</small>','ổ rơm'),HAY=O_('<span class="pzi">🌾</span><small>chuồng có máng cỏ</small>','chuồng có máng cỏ');
  const w=(o,l,e,why)=>({...o,line:l,e,why});
@@ -2792,11 +2800,11 @@ PZ.chia={title:'Chia bánh cho các bạn',make(){
  return[mk(['🐘','🐒'],2,[1,2,3]),mk(['🐘','🐒','🐓','🐎'],4,[2,3,4]),mk(['🐘','🐒','🐓','🐱'],4,[2,3,4])]}};
 
 PZ.duong={title:'Chọn đường lên núi',make(){
- const DM=(path,extra,n)=>`<span class="dm"><i class="dmr"></i><img class="dmn" src="assets/e3-nui.webp" alt=""><img class="dmh" src="assets/e3-nha-san.webp" alt=""><svg class="dmp" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#a0703c" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 7"/></svg>${extra}</span><small>${n}</small>`;
+ const DM=(k,extra,n)=>`<span class="dm sbd" style="background-image:url(assets/sb-nui-${k}.webp)">${extra}</span><small>${n}</small>`;
  return[{cls:'duong',say:'Nước dâng cao rồi! Dân làng cần chạy lên núi. Đường nào lên núi mà chân vẫn khô? Bé chọn nhé!',shown:'Đường nào lên núi mà chân vẫn khô?',scene:'<div class="strm"><span class="actor pzi">🏘️</span><span class="wv">🌊🌊</span><span class="pzi">⛰️</span></div>',
- o:[O_(DM('M18 48 L45 52 L70 50 L84 30','<i class="dmf"></i><i class="clue dmx" style="left:40%;top:70%"></i>','đường men sông bị ngập'),'đường men sông','Đường men sông bị nước tràn lên rồi, đi vào là ướt hết chân! Mọi người quay lại.','🌊','Đường men sông đã bị ngập.'),
-    O_(DM('M18 46 L40 32 L60 22 L80 16','<img class="dmd" src="assets/e3-da.webp" alt=""><i class="clue dmx" style="left:44%;top:28%"></i>','đường có đá lở'),'đường đá lở','Đá lở chắn mất đường rồi! Mọi người quay lại.','🪨⛔','Đường này bị đá chặn.'),
-    O_(DM('M18 46 L22 30 L40 20 L62 12 L78 12',''+'','đường lên dần'),'đường lên dần')],a:2,
+ o:[O_(DM('ngap','<i class="dmw"></i><i class="clue dmx" style="left:46%;top:64%"></i>','đường men sông bị ngập'),'đường men sông','Đường men sông bị nước tràn lên rồi, đi vào là ướt hết chân! Mọi người quay lại.','🌊','Đường men sông đã bị ngập.'),
+    O_(DM('da','<i class="clue dmx" style="left:63%;top:36%"></i>','đường có đá lở'),'đường đá lở','Đá lở chắn mất đường rồi! Mọi người quay lại.','🪨⛔','Đường này bị đá chặn.'),
+    O_(DM('len','','đường lên dần'),'đường lên dần')],a:2,
  h1:'Bé nhìn xem đường nào xa sông và không có gì chắn nhé!',h2:'Chỗ nguy hiểm trên từng đường đang sáng lên rồi.',yes:'Đường này cao dần, xa sông và không bị chắn nên đi được!',we:'⛰️'}]}};
 PZ.cuu={title:'Giúp từng người lên núi',make(){const H={tr:O_('<span class="pzi">🐃</span><small>cưỡi trâu</small>','trâu'),gi:O_('<span class="pzi">🧺</span><small>cái giỏ</small>','giỏ'),me:O_('<span class="pzi">🤱</span><small>mẹ bế</small>','mẹ bế')};
  const w=(o,l,e,why)=>({...o,line:l,e,why});
@@ -3190,7 +3198,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=90;
+const VER=91;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
