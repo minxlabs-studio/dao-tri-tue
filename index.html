@@ -638,6 +638,8 @@ section.on{animation:scrIn .38s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes kenb{to{transform:scale(1.14) translate(-2%,-1%)}}
 @media(max-aspect-ratio:1/1){.hbg{object-fit:contain!important;-webkit-mask-image:linear-gradient(transparent calc(50% - 28.1vw),#000 calc(50% - 24vw),#000 calc(50% + 24vw),transparent calc(50% + 28.1vw));mask-image:linear-gradient(transparent calc(50% - 28.1vw),#000 calc(50% - 24vw),#000 calc(50% + 24vw),transparent calc(50% + 28.1vw));transform:scale(1.22);animation:kenbP 14s ease-in-out infinite alternate}}
 @keyframes kenbP{to{transform:scale(1.28) translate(-1%,0)}}
+@media(max-aspect-ratio:1/1){.hbg.vt{object-fit:cover!important;-webkit-mask-image:none;mask-image:none;transform:scale(1.02);animation:kenbV 14s ease-in-out infinite alternate}}
+@keyframes kenbV{to{transform:scale(1.07) translate(0,-1%)}}
 .hhero{position:absolute;right:4%;bottom:10%;width:min(38vmin,300px);filter:drop-shadow(0 10px 12px #0004)}
 .hhero.fly{animation:hfly 1.4s cubic-bezier(.2,.9,.3,1.2) both, bob 2.4s 1.4s ease-in-out infinite}
 .hhero.cheer{animation:hcheer 1s ease-out both, bob 1.6s 1s ease-in-out infinite}
@@ -1216,7 +1218,7 @@ body.mcOn #act .talk #actCat{opacity:0}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 83</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 84</small>
 </section>
 
 <section id="home"><div class="wrap">
@@ -2111,7 +2113,9 @@ function hQuiz(q,done){const o=$('hq');o.style.backgroundImage=q.bg&&ILLON()?`li
    if(q.man||q.pic){sSay(`${q.man?'':'Đây là '}${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);if(w>=2||q.man){g.classList.remove('hint');void g.offsetWidth;g.classList.add('hint')}}
    else if(w===1)sSay(`Đây là ${x[1]}. ${q.hint||'Bé nhìn lại nhé!'}`);
    else{sSay(q.hint||'Bé nhìn thật kỹ rồi thử lại nhé! Bé làm được mà!');g.classList.remove('hint');void g.offsetWidth;g.classList.add('hint')}}})}
-function hScene(o){killVoice();const h=$('hst');$('hstBg').src=ILLON()?hU(o.bg):'';$('hstBg').parentElement.style.setProperty('--hb',ILLON()?`url('${hU(o.bg)}')`:'none');h.classList.toggle('nobg',!ILLON());
+const VERT=new Set(['mi1','mi2','mi3','mi6','mi4','mi5','mi7','mi8','mi9','n4','n8','mi10','m1e','m1f','n5','m1h','n6','n7','n2','ux-chao0']),PORT=matchMedia('(max-aspect-ratio:1/1)');function vU(u){const m=/^assets\/([\w-]+)\.webp$/.exec(u);return m&&PORT.matches&&VERT.has(m[1])?'assets/'+m[1]+'-d.webp':u}
+function hBg(){const b=$('hstBg'),u=b.dataset.u;if(!u)return;const v=vU(u);b.classList.toggle('vt',v!==u);if(b.getAttribute('src')!==v)b.src=v}PORT.addEventListener?.('change',hBg);
+function hScene(o){killVoice();const h=$('hst');$('hstBg').dataset.u=ILLON()?hU(o.bg):'';$('hstBg').src='';hBg();$('hstBg').parentElement.style.setProperty('--hb',ILLON()?`url('${hU(o.bg)}')`:'none');h.classList.toggle('nobg',!ILLON());
  const hh=$('hstHero');hh.style.display=o.nohero?'none':'';hh.src=ILLON()&&!o.nohero?hU(HIMG.hero[o.pose||1]):'';hh.className='hhero '+(o.anim||'fly');
  const cl=$('hstCl');if(o.cloud!=null&&ILLON()){cl.src=hU(HIMG.cloud[o.cloud]);cl.style.display=''}else cl.style.display='none';
  if(!o.nohero){h.classList.remove('intro');$('hstDots').innerHTML=''}
@@ -3161,7 +3165,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=83;
+const VER=84;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
