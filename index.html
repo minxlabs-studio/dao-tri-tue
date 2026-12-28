@@ -3005,7 +3005,7 @@ if(DE3){
   $('stage').innerHTML=`<div class="gb gsu"${BG('goi-suoi')}><div class="glv g2">${this.lv.map(leaf).join('')}</div></div>`;
   mood('idle');talk('Bánh chưng to lắm! Bé chọn lá thật to để gói nhé!',null,'Chọn lá thật to!')};
  G.pick3=function(){this.ph=0;this.big=0;this.lock=false;this.k=0;this.lv=[0,1,2].map(()=>({ok:1,n:'lá dong'}));
-  $('stage').innerHTML=`<div class="gb gsu"${BG('goi-suoi')}><div class="glv g3">${this.lv.map(leaf).join('')}</div><div class="gfk"><span class="gfb">🧺</span><div class="gfi" id="gfi"><i class="sm">${this.ING[0][0]}</i>${'<i class="e"></i>'.repeat(3)}</div></div></div>`;
+  $('stage').innerHTML=`<div class="gb gsu"${BG('goi-suoi')}><div class="glv g3">${this.lv.map(leaf).join('')}</div><div class="gfk"><span class="gfb">🧺</span><div class="gfi" id="gfi">${'<i class="e"></i>'.repeat(3)}</div></div></div>`;
   mood('idle');talk('Bé hái ba lá dong giúp Min nhé!',null,'Hái 3 lá dong!')};
  G.tap=function(b){if(this.ph!==0||!this.big)return tap0.call(this,b);if(this.lock)return;const o=this.lv[+b.dataset.g];
   const cu=b.querySelector('.gao');cu&&cu.remove();b.insertAdjacentHTML('beforeend',GAOI);
