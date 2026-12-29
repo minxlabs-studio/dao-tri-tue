@@ -1,5 +1,5 @@
 // Offline support: the game shell is cached on install; Google Fonts are cached the first time they load.
-const CACHE='daotritue-v98';
+const CACHE='daotritue-v100';
 // Voice clips never change under the same name, so they keep their own cache across versions.
 const VOICE='daotritue-giong-1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
