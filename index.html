@@ -1375,6 +1375,12 @@ body.sgon #hstGo{visibility:hidden}
 .sgtx{color:#fff;text-align:center;text-shadow:0 2px 0 #1f6b2d}.sgtx b{display:block;font-size:36px;line-height:1.15}.sgtx small{font-size:18px;font-weight:700}
 .sgno{min-height:48px;border:3px solid #b79f78;border-radius:24px;background:#fff;padding:8px 24px;font-size:18px;font-weight:700}
 @media (orientation:landscape) and (max-height:520px){.sgbox{width:min(560px,100%);padding:12px 16px;gap:10px}.sgtop{display:flex;align-items:center;gap:14px}.sgtop b{font-size:24px}.sggo{flex-direction:row;justify-content:center;gap:16px;padding:8px}.sgpic img,.sgpic i{height:104px;width:104px;font-size:76px;line-height:104px}}
+/* Min đọc tên hình nào thì hình đó nổi lên */
+.pzb.doc,.nps.doc{animation:docn .5s ease-in-out infinite alternate;box-shadow:0 0 0 6px #ffd21f,0 5px 0 #f4b400!important;z-index:2}@keyframes docn{to{transform:scale(1.05)}}
+.actor.khat{animation:khat 1.6s ease-in-out infinite}@keyframes khat{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.hgd{position:relative!important;width:max-content;margin:auto}.dayt{position:absolute;left:50%;top:3%;width:7%;translate:-50% 0;height:var(--h);border:3px solid #3b2417;border-radius:8px;background:repeating-linear-gradient(#e8b45c 0 9px,#a9702c 9px 12px);animation:tha .9s ease-out}@keyframes tha{from{height:0}}
+.cuu .pzo.n2 .pzb,.chu .pzo.n2 .pzb{align-content:center}.cuu .pzo.n2 .pzb .e3,.chu .pzo.n2 .pzb>.pzi .e3{height:1.35em!important}.chu .pzo.n2 .chz{font-size:1.02em}.cuu .pzo.n2 .pzb .e3[src*="me-be"]{height:1.6em!important}.hgd .k2{height:min(70vw,36dvh)!important}
+@media (orientation:landscape) and (max-height:520px){.hgd .k2{height:calc(100dvh - 170px)!important}.hang .hgr{--hu:11.5vmin!important}.chu .pzo.n2 .chz{font-size:.95em}}
 </style>
 </head>
 <body>
@@ -2837,12 +2843,16 @@ function fxo(s,e,ms){if(!s)return;const d=document.createElement('div');d.classN
 function actorDo(s,kind){const a=s&&s.querySelector('.actor');if(!a||!a.animate)return;
  if(kind==='no')a.animate([{translate:'0 0'},{translate:'14px 0'},{translate:'-22px 0'},{translate:'0 0'}],{duration:1000});
  if(kind==='ok')a.animate([{translate:'0 0',scale:'1'},{translate:'0 -18px',scale:'1.15'},{translate:'0 0',scale:'1'}],{duration:700,iterations:2})}
+/* Min đọc tên từng hình rồi mới mở cho bé chọn. Tên nào chưa thu giọng thì bỏ qua cả lượt, để không lẫn giọng máy với giọng Min */
+function docTen(L,say,ok){const co=t=>{try{return!!vgPlan(t)}catch(e){return false}};if(co(say)&&!L.every(x=>co(x[1])))return null;
+ return()=>{let i=0;const nx=()=>{L.forEach(x=>x[0].classList.remove('doc'));if(i>=L.length||!ok())return;const x=L[i++];x[0].classList.add('doc');speak(x[1],nx)};if(ok())nx()}}
 A.pz={title:'Bé suy nghĩ cùng Min',rounds:3,own:1,
  start(){const c=PZ[HERO.th];if(!c)return win();this.c=c;this.R=c.make();this.rounds=this.R.length;this.r=0;$('actTitle').textContent=c.title;this.round()},
  round(){const R=this.R[this.r];this.cur=R;this.lock=false;this.w=0;this.ix=shuffle(R.o.map((_,i)=>i));const n=this.ix.length;
   $('stage').innerHTML=`<div class="pz ${R.cls||''}"><div class="pzs" id="pzs">${E3(R.scene||'')}</div><div class="pzo n${n}">${this.ix.map((k,i)=>`<button class="pzb" data-g="${i}" aria-label="${R.o[k].n}">${E3(R.o[k].h)}</button>`).join('')}</div></div>`;
   mood('idle');R.on&&R.on(this);
-  const ask=()=>talk(R.say,null,R.shown||R.say);
+  const bs=[...document.querySelectorAll('.pzb')],ten=R.o.every(o=>String(o.h).includes('<small>'))?docTen(bs.map(b=>[b,R.o[this.ix[+b.dataset.g]].n]),R.say,()=>cur==='pz'&&this.cur===R&&!this.lock&&bs[0].isConnected):null;
+  const ask=()=>talk(R.say,ten,R.shown||R.say);
   if(R.snd){gate(1,9000);$('say').textContent=R.shown||R.say;playAnimal(R.snd,ask,ask)}else ask()},
  tap(b){if(this.lock)return;const R=this.cur,k=this.ix[+b.dataset.g],o=R.o[k],s=$('pzs');
   if(k===R.a){this.lock=true;b.classList.add('pzok');s.classList.add('won');R.we&&fxo(s,R.we,2200);actorDo(s,'ok');R.onwin&&R.onwin(this,b);mood('happy','hop');jingle('ok');burst(16);
@@ -3071,7 +3081,7 @@ const VUNG=c=>{const b=c==='trong'?['#6cc9f2','#d8f3ff']:['#8a5a30','#b98a55'];
  return`<svg class="vung clue" viewBox="0 0 140 96" aria-hidden="true"><path d="M14 58C6 34 34 22 56 26C76 8 116 16 122 38C142 50 130 78 104 78C82 94 28 92 14 58Z" fill="${b[0]}" stroke="#3b2417" stroke-width="6"/><path d="M34 50q14 -9 28 0t28 0M50 66q12 -8 24 0t24 0" fill="none" stroke="${b[1]}" stroke-width="6" stroke-linecap="round"/>${c==='trong'?'<path d="M108 4l4 10l10 4l-10 4l-4 10l-4 -10l-10 -4l10 -4z" fill="#fff" stroke="#3b2417" stroke-width="3"/>':'<circle cx="24" cy="16" r="7" fill="#8a5a30" stroke="#3b2417" stroke-width="4"/><circle cx="124" cy="12" r="5" fill="#8a5a30" stroke="#3b2417" stroke-width="4"/>'}</svg>`};
 if(DE3){
  const only=(R,keep)=>({...R,o:keep.map(i=>R.o[i]),a:keep.indexOf(R.a)});
- const goi0=PZ.goi0.make;PZ.goi0.make=()=>{const L=goi0(),R=only(L[1],[0,1]);
+ const goi0=PZ.goi0.make;PZ.goi0.make=()=>{const L=goi0(),R=only(L[1],[0,1]);L[0]=only(L[0],[0,1]);
   R.o[0]={...R.o[0],h:`<span class="pzi cuk">${ob('cui','🪵')}<b>🔥</b></span><small>củi khô</small>`};
   R.o[1]={...R.o[1],h:`<span class="pzi cuk uot">${VUNG('trong')}${ob('cui','🪵')}<b>💧</b></span><small>củi ướt</small>`};return[L[0],R]};
  PZ.bong.make=()=>{const D={voi:['🐘','voi','cái vòi dài'],ga:['🐓','gà','cái mào và cái đuôi'],ngua:['🐎','ngựa','bốn chân cao và cái bờm']};
@@ -3083,6 +3093,11 @@ if(DE3){
  PZ.nga.make=()=>{const mk=(it)=>{const cs=shuffle([it,it,5]);return{cls:'nga',say:'Rầm! Rầm! Ba chú voi bước ra! Sơn Tinh cần voi nhiều ngà nhất. Bé chạm vào chú voi đó nhé!',shown:'Voi nào nhiều ngà nhất?',scene:'<span class="pzi">⛰️</span>',
    o:cs.map(n=>O_(`${VOI(n,1)}<i class="cnt">${n}</i>`,`voi ${n} ngà`,`Bạn này chỉ có ${n} ngà thôi.`,'🤔','Bạn này ít ngà.')),a:cs.indexOf(5),
    h1:'Mình đếm ngà từng bạn nhé!',h2:'Số ngà của từng bạn hiện lên rồi. Bé so nhé!',yes:'Bạn này có 5 ngà, nhiều nhất!',we:'🐘'}};return[mk(1),mk(2)]};
+ /* mỗi lượt chỉ còn hai lựa chọn khác hẳn nhau: [lượt, các lựa chọn giữ lại] */
+ const hai=(id,K)=>{const f=PZ[id].make;PZ[id].make=()=>{const L=f();return K.map(([r,k])=>only(L[r],k))}};
+ hai('cau',[[0,[0,1]],[1,[0,1]],[2,[0,1]]]);hai('hang',[[0,[0,1]],[1,[0,2]],[2,[0,1]]]);hai('chuong',[[0,[0,1]],[1,[1,2]],[2,[1,2]]]);
+ hai('cuu',[[0,[0,1]],[1,[0,1]],[2,[0,2]]]);hai('duong',[[0,[0,2]]]);hai('ga',[[0,[0,1]],[2,[1,2]]]);
+ {const f=PZ.mam.make;PZ.mam.make=()=>[f()[0],f()[0]].map(R=>only(R,[0,1]))}
  PZ.thuyen.make=()=>PZ.thuyen.make0().map(R=>only(R,[0,1]));
  PZ.tam.make=()=>{const mk=an=>({cls:'tam',say:`Bạn ${an[1]} lấm lem bùn đất! Bé chọn nước để tắm cho bạn nhé!`,shown:'Chọn nước sạch để tắm',scene:`<span class="actor pzi mudy">${an[0]}</span>`,
    o:[O_(`${VUNG('trong')}<small>nước trong</small>`,'nước trong'),O_(`${VUNG('bun')}<small>vũng bùn</small>`,'vũng bùn','Ôi, nước này đục quá! Bạn thú bẩn thêm rồi!',VUNG('bun'),'Nước bùn làm bẩn thêm.')],a:0,
@@ -3160,7 +3175,7 @@ const SAU='<svg class="sauk clue" viewBox="0 0 90 50" aria-hidden="true"><g fill
 /* bàn tay xòe để đo một gang */
 const GANG=`<svg class="gang" viewBox="0 0 120 100" aria-hidden="true">${[1,0].map(k=>`<g stroke="${k?'#3b2417':'#f3bf92'}" stroke-width="${k?25:16}" stroke-linecap="round" fill="none"><path d="M60 72L14 50M60 72L36 20M60 72L60 13M60 72L84 20M60 72L106 50"/></g><circle cx="60" cy="72" r="${k?25:20.5}" fill="${k?'#3b2417':'#f3bf92'}"/>`).join('')}</svg>`;
 Object.assign(MISSIONS[1],{img:'assets/c2-07.webp',winBg:'assets/c2-18.webp',map:'assets/map-l2.jpg',mapL:'assets/map-l2-ngang.jpg',
- stg:[['k-nha-nho','Tìm nhà người em'],['k-gao','Chăm cây khế'],['k-khe','Hái khế chín'],['k-chim','Mời chim thần'],['k-tui','May túi ba gang'],['k-dao','Bay ra đảo vàng'],['k-chuoi','Bổ trái cây'],['k-tui-to','Người anh tham lam']],
+ stg:[['k-nha-nho','Tìm nhà người em'],['k-nuoc-do','Chăm cây khế'],['k-khe','Hái khế chín'],['k-chim','Mời chim thần'],['k-tui','May túi ba gang'],['k-dao','Bay ra đảo vàng'],['k-chuoi','Bổ trái cây'],['k-tui-to','Người anh tham lam']],
  win:['Khế chín vàng, cả làng cùng vui!','Min học được điều hay! Biết đủ và biết chia sẻ thì ai cũng vui!','Bé được tặng một quả khế thật ngọt!'],
  steps:(()=>{const S_=(bg,...lines)=>({s:{bg:`assets/c2-${bg}.webp`,lines}}),G_=(g,t)=>({g,l:1,o:null,t}),B_=(bg,...lines)=>({brk:{bg:`assets/c2-${bg}.webp`,lines}}),UX=f=>`<img class="uxp" src="assets/ux-k-${f}.webp" alt="" draggable="false">`;return[
 S_('01','Ngày xưa, ở một làng quê có hai anh em.'),
@@ -3211,11 +3226,11 @@ PZ.c2nha={title:'Nhà của người em',make(){return[
   o:[O_(KI('cay-khe')+'<small>cây khế</small>','cây khế'),O_(KI('bui-tre')+'<small>bụi tre</small>','bụi tre','Đây là bụi tre, không có quả đâu!',KI('bui-tre','fx'),'Bụi tre không có quả.')],a:0,
   h1:'Cây khế có quả màu vàng đó!',h2:'Bé tìm cây có nhiều quả vàng nhé!',yes:'Đúng rồi! Cây khế có thật nhiều quả vàng!',we:'✨'}]}};
 PZ.c2cay={title:'Chăm cây khế',make(){return[
- {cls:'m2',say:'Cây khế héo lá vì khát! Mình cho cây cái gì nhỉ?',shown:'Cây khát rồi! Cho cây gì nhỉ?',scene:`<span class="actor">${KI('cay-heo')}</span>`,
-  o:[O_(KI('gao')+'<small>gáo nước</small>','gáo nước'),O_(KI('da')+'<small>hòn đá</small>','hòn đá','Hòn đá không làm cây hết khát đâu!',KI('da','fx'),'Hòn đá cứng lắm, cây không uống được.')],a:0,
+ {cls:'m2',say:'Cây khế héo lá vì khát! Mình cho cây cái gì nhỉ?',shown:'Cây khát rồi! Cho cây gì nhỉ?',scene:`<span class="actor khat">${KI('cay-khat')}</span>`,
+  o:[O_(KI('nuoc-do')+'<small>nước mát</small>','nước mát'),O_(KI('da')+'<small>hòn đá</small>','hòn đá','Hòn đá không làm cây hết khát đâu!',KI('da','fx'),'Hòn đá cứng lắm, cây không uống được.')],a:0,
   h1:'Khi khát, bé uống gì nhỉ?',h2:'Cây cũng uống nước như bé đó!',yes:'Nước mát quá! Lá khế xanh trở lại rồi!',we:'💧',
-  onwin(){setTimeout(()=>{const a=document.querySelector('.m2 .actor .k2');if(a){a.src='assets/k-cay-khe.webp';sparkle(a)}},700)}},
- {cls:'m2',say:'Ôi, có con sâu đang ăn lá khế! Bé gọi bạn nào tới bắt sâu nhỉ?',shown:'Bạn nào bắt được sâu?',scene:`<span class="actor">${KI('cay-khe')}${SAU}</span>`,
+  onwin(){setTimeout(()=>{const a=document.querySelector('.m2 .actor .k2');if(a){a.src='assets/k-cay-vui.webp';a.parentNode.classList.remove('khat');sparkle(a)}},700)}},
+ {cls:'m2',say:'Ôi, có con sâu đang ăn lá khế! Bé gọi bạn nào tới bắt sâu nhỉ?',shown:'Bạn nào bắt được sâu?',scene:`<span class="actor">${KI('cay-vui')}${SAU}</span>`,
   o:[O_(KI('chim-sau')+'<small>chim sâu</small>','chim sâu'),O_(KI('ca')+'<small>con cá</small>','con cá','Con cá sống dưới nước, không lên cây được!',KI('ca','fx'),'Con cá không lên cây được.')],a:0,
   h1:'Bạn nào bay được lên cây nhỉ?',h2:'Bạn đó có cánh và có mỏ nhọn đó!',yes:'Chim sâu bắt được sâu rồi! Cây khế cảm ơn bé!',we:KI('chim-sau','fx'),
   onwin(){const s=document.querySelector('.sauk');s&&s.classList.add('di')}}]}};
@@ -3278,7 +3293,7 @@ A.seq.RDM[1]=[{o:['an','bay','chia'],pre:1},{o:['an','bay','chia'],pre:0}];
 
 /* ===== Màn 3: Thạch Sanh (tranh 2D, 8 chặng; kịch bản ở tab "Kịch bản Màn 3" của tài liệu mô tả game) ===== */
 Object.assign(MISSIONS[2],{img:'assets/c3-16.webp',winBg:'assets/c3-19.webp',map:'assets/map-l3.jpg',mapL:'assets/map-l3-ngang.jpg',
- stg:[['k-cui','Nhặt củi'],['k-me-lt','Chào bà'],['k-den','Canh miếu'],['k-cung','Ai nói thật'],['k-long','Tìm Đại Bàng'],['k-day-dai','Xuống hang'],['k-dan','Gảy đàn thần'],['k-nieu','Niêu cơm thần']],
+ stg:[['k-cui','Nhặt củi'],['k-me-lt','Chào bà'],['k-den-sang','Canh miếu'],['k-cung','Ai nói thật'],['k-long','Tìm Đại Bàng'],['k-day-dai','Xuống hang'],['k-dan','Gảy đàn thần'],['k-nieu','Niêu cơm thần']],
  win:['Tiếng đàn thần vang lên, cả nước vui như hội!','Min học được điều hay! Dũng cảm, thật thà thì ai cũng quý!','Bé được tặng một cây đàn nhỏ!'],
  steps:(()=>{const S_=(bg,...lines)=>({s:{bg:`assets/c3-${bg}.webp`,lines}}),G_=(g,t)=>({g,l:1,o:null,t}),B_=(bg,...lines)=>({brk:{bg:`assets/c3-${bg}.webp`,lines}}),UX=f=>`<img class="uxp" src="assets/ux-t-${f}.webp" alt="" draggable="false">`;return[
 S_('01','Ngày xưa, có chàng Thạch Sanh sống một mình dưới gốc đa.','Min|Cái cây, tiếng Anh là','EN|tree'),
@@ -3322,10 +3337,15 @@ G_('seq')]})()});
 for(let i=1;i<20;i++)VERT.add('c3-'+String(i).padStart(2,'0'));
 /* một câu hỏi hai lựa chọn: [tên ảnh, nhãn], lý do sai, gợi ý */
 const PZ2=(title,o)=>({title,make(){return[{cls:'m2',say:o.say,shown:o.shown,scene:`<span class="actor">${KI(o.sc,o.scc)}</span>`,o:[O_(KI(o.a[0],o.a[2])+`<small>${o.a[1]}</small>`,o.a[1]),O_(KI(o.b[0],o.b[2])+`<small>${o.b[1]}</small>`,o.b[1],o.no,KI(o.b[0],'fx'),o.why)],a:0,h1:o.h1,h2:o.h2,yes:o.yes,we:'✨',onwin(){o.sw&&setTimeout(()=>{const a=document.querySelector('.m2 .actor .k2');if(a){a.src=`assets/k-${o.sw}.webp`;a.className='k2';sparkle(a)}},600)}}]}});
-PZ.c3den=PZ2('Soi đường ban đêm',{sc:'mieu-toi',sw:'mieu-sang',a:['den','đèn sáng'],b:['quat','cái quạt'],say:'Trời tối quá! Cái nào soi sáng được đường đi nhỉ?',shown:'Cái nào soi sáng?',no:'Cái quạt chỉ để quạt mát thôi!',why:'Quạt không phát sáng.',h1:'Ở nhà trời tối, mẹ bật cái gì nhỉ?',h2:'Bé tìm món có lửa sáng nhé!',yes:'Đúng rồi! Đèn sáng lên, nhìn thấy đường rồi!'});
+PZ.c3den=PZ2('Soi đường ban đêm',{sc:'mieu-toi',sw:'mieu-sang',a:['den-sang','đèn sáng'],b:['chuoi','quả chuối'],say:'Trời tối quá! Cái nào soi sáng được đường đi nhỉ?',shown:'Cái nào soi sáng?',no:'Quả chuối để ăn mà, không sáng đâu!',why:'Quả chuối không phát sáng.',h1:'Ở nhà trời tối, mẹ bật cái gì nhỉ?',h2:'Bé tìm món có lửa sáng nhé!',yes:'Đúng rồi! Đèn sáng lên, nhìn thấy đường rồi!'});
 PZ.c3bong=PZ2('Bóng của ai?',{sc:'tran',scc:'bongden',sw:'tran',a:['tran','con trăn'],b:['meo','con mèo'],say:'Cái bóng dài ngoằng này là của ai nhỉ?',shown:'Bóng của ai?',no:'Con mèo có bốn chân, không dài như vậy đâu!',why:'Mèo có bốn chân và hai cái tai.',h1:'Cái bóng này dài thật dài đó!',h2:'Bạn này không có chân, bò trên mặt đất!',yes:'Đúng rồi! Đó là con trăn to Chằn Tinh!'});
 PZ.c3ai=PZ2('Ai nói thật?',{sc:'tran',a:['ts','Thạch Sanh'],b:['lt','Lý Thông'],say:'Ai đã đuổi Chằn Tinh chạy mất nhỉ?',shown:'Ai đuổi Chằn Tinh?',no:'Lý Thông ở nhà ngủ khò mà!',why:'Lý Thông không đi canh miếu.',h1:'Bé nhớ lại xem, ai đi canh miếu nhỉ?',h2:'Người đó có cây cung vàng!',yes:'Đúng rồi! Chính Thạch Sanh đuổi Chằn Tinh!'});
-PZ.c3day=PZ2('Dây nào xuống tới đáy hang?',{sc:'hang',a:['day-dai','dây dài'],b:['day-ngan','dây ngắn','nho'],say:'Hang sâu lắm! Bé chọn sợi dây dài nhé!',shown:'Chọn sợi dây dài',no:'Dây ngắn quá, chưa tới đáy hang!',why:'Dây ngắn không xuống tới nơi.',h1:'Hang sâu thì cần dây dài đó!',h2:'Bé tìm cuộn dây to hơn nhé!',yes:'Dây dài xuống tới đáy hang rồi!'});
+/* dây thả thật vào hang: dây ngắn lơ lửng, dây dài chạm đáy */
+const DAY=(h,c)=>`<svg class="${c}" viewBox="0 0 60 200" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="M4 10H56" stroke="#3b2417" stroke-width="16" stroke-linecap="round"/><path d="M6 10H54" stroke="#b9793b" stroke-width="8" stroke-linecap="round"/><path d="M30 12V${h}" stroke="#3b2417" stroke-width="18" stroke-linecap="round"/><path d="M30 12V${h}" stroke="#e8b45c" stroke-width="10" stroke-linecap="round"/><path d="M30 24V${h}" stroke="#a9702c" stroke-width="10" stroke-dasharray="3 9"/></svg>`;
+const THA=h=>{const s=document.querySelector('.hgd');if(!s)return;s.querySelector('.dayt')?.remove();s.insertAdjacentHTML('beforeend',`<i class="dayt" style="--h:${h}%"></i>`)};
+PZ.c3day={title:'Dây nào xuống tới đáy hang?',make(){return[{cls:'m2',say:'Hang sâu lắm! Bé chọn sợi dây dài nhé!',shown:'Chọn sợi dây dài',scene:`<span class="actor hgd">${KI('hang-sau')}</span>`,
+  o:[O_(DAY(190,'k2 dayk')+'<small>dây dài</small>','dây dài'),O_(DAY(62,'k2 dayk')+'<small>dây ngắn</small>','dây ngắn','Dây ngắn quá, chưa tới đáy hang!','','Dây ngắn không xuống tới nơi.')],a:0,
+  h1:'Hang sâu thì cần dây dài đó!',h2:'Bé tìm sợi dây dài hơn nhé!',yes:'Dây dài xuống tới đáy hang rồi!',we:'',onno(){THA(28)},onwin(){THA(88)}}]}};
 PZ.c3khoa=PZ2('Mở cũi cho hoàng tử',{sc:'cui-khoa',sw:'cui-mo',a:['chia','chìa khóa'],b:['la','cái lá'],say:'Cũi bị khóa rồi! Cái nào mở được khóa nhỉ?',shown:'Cái nào mở được khóa?',no:'Cái lá mềm lắm, không mở được khóa đâu!',why:'Cái lá mềm, không mở được khóa.',h1:'Bé thấy bố mẹ mở cửa bằng cái gì nhỉ?',h2:'Món đó cứng và có răng cưa!',yes:'Cạch! Cũi mở ra rồi, hoàng tử nhỏ vui quá!'});
 A.nhat.K.cui={t:'Nhặt củi trong rừng',ok:'cui',no:'da',gio:'<img class="nhg" src="assets/e3-gio.webp" alt="">',n:[2],say:['Bé nhặt ba khúc củi bỏ vào giỏ nhé!'],show:'Nhặt 3 khúc củi!',sai:'Hòn đá không đốt lửa được đâu!',xong:['Đủ ba khúc củi rồi! Mình nấu cơm thôi!'],tok:'khúc củi',tno:'hòn đá'};
 /* Gảy đàn thần: nghe rồi chạm lại dây đàn, dài dần 1, 2, 3 nốt */
@@ -3360,7 +3380,7 @@ A.seq.RDM[2]=[{o:['tran','cuu','com'],pre:1},{o:['tran','cuu','com'],pre:0}];
 
 /* ===== Màn 4: Con Rồng cháu Tiên (tranh 2D, 8 chặng; kịch bản ở tab "Kịch bản Màn 4" của tài liệu mô tả game) ===== */
 Object.assign(MISSIONS[3],{img:'assets/c4-18.webp',winBg:'assets/c4-18.webp',map:'assets/map-l4.jpg',mapL:'assets/map-l4-ngang.jpg',
- stg:[['k-ngu-tinh','Rồng dưới biển'],['k-hoa','Tiên trên núi'],['k-ngoc','Rồng gặp Tiên'],['k-chan','Giữ ấm trứng'],['k-no-1','Trứng nở'],['k-luoi','Bắt cá, trồng lúa'],['k-thuyen','Lên núi, xuống biển'],['k-trong','Trống đồng']],
+ stg:[['k-ngu-tinh','Rồng dưới biển'],['k-hoa','Tiên trên núi'],['k-ngoc','Rồng gặp Tiên'],['k-trung-am','Giữ ấm trứng'],['k-no-1','Trứng nở'],['k-luoi-ca','Bắt cá, trồng lúa'],['k-thuyen','Lên núi, xuống biển'],['k-trong','Trống đồng']],
  win:['Trống đồng vang lên, cả nhà Rồng Tiên cùng vui!','Min học được điều hay! Người Việt mình là anh em một nhà!','Bé được tặng một chiếc đèn lồng thật xinh!'],
  steps:(()=>{const S_=(bg,...lines)=>({s:{bg:`assets/c4-${bg}.webp`,lines}}),G_=(g,t)=>({g,l:1,o:null,t}),B_=(bg,...lines)=>({brk:{bg:`assets/c4-${bg}.webp`,lines}}),UX=f=>`<img class="uxp" src="assets/ux-t-${f}.webp" alt="" draggable="false">`;return[
 S_('01','Ngày xưa, dưới biển có chàng Lạc Long Quân, giống Rồng.','Min|Biển, tiếng Anh là','EN|sea'),
@@ -3403,9 +3423,9 @@ G_('seq')]})()});
 ['intro','g','mid','dan'].forEach(k=>delete MISSIONS[3][k]);
 for(let i=1;i<20;i++)VERT.add('c4-'+String(i).padStart(2,'0'));
 PZ.c4ca=PZ2('Tìm Ngư Tinh',{sc:'thuyen',a:['ngu-tinh','cá thật to'],b:['ca-nho','cá nhỏ','nho'],say:'Con cá nào thật to, làm lật được thuyền nhỉ?',shown:'Tìm con cá thật to',no:'Con cá này nhỏ xíu, không lật được thuyền đâu!',why:'Cá nhỏ thì không lật được thuyền.',h1:'Bé tìm con cá to hơn nhé!',h2:'Ngư Tinh to thật to, màu xám đó!',yes:'Đúng rồi! Đây là Ngư Tinh, con cá thật to!'});
-PZ.c4chan=PZ2('Giữ ấm cho trứng',{sc:'trung',a:['chan','chăn ấm'],b:['quat','cái quạt'],say:'Trứng lạnh rồi! Cái nào làm trứng ấm lên nhỉ?',shown:'Cái nào làm trứng ấm?',no:'Quạt thì càng lạnh thêm đó!',why:'Quạt làm mát, không làm ấm.',h1:'Khi lạnh, bé đắp cái gì nhỉ?',h2:'Món đó dày, mềm và ấm lắm!',yes:'Chăn ấm quá! Trứng hết lạnh rồi!'});
-PZ.c4luoi=PZ2('Bắt cá cùng cha',{sc:'ca-nho',a:['luoi','cái lưới'],b:['bong-lua','bông lúa'],say:'Muốn bắt cá thì cần cái gì nhỉ?',shown:'Cái nào bắt được cá?',no:'Bông lúa không bắt được cá đâu!',why:'Bông lúa để lấy gạo nấu cơm.',h1:'Món này đan bằng dây, có nhiều lỗ nhỏ!',h2:'Cha tung nó xuống nước để bắt cá đó!',yes:'Đúng rồi! Cha tung lưới, bắt được nhiều cá quá!'});
-PZ.c4lua=PZ2('Trồng lúa cùng mẹ',{sc:'bat',a:['lua','cây lúa'],b:['da','hòn đá'],say:'Muốn có cơm ăn thì mình trồng cái gì nhỉ?',shown:'Trồng gì để có cơm?',no:'Hòn đá không mọc lên được đâu!',why:'Hòn đá không phải là cây.',h1:'Cái nào có lá xanh, lớn lên được nhỉ?',h2:'Hạt cơm mình ăn mọc ra từ cây này đó!',yes:'Đúng rồi! Trồng cây lúa thì có gạo nấu cơm!'});
+PZ.c4chan=PZ2('Giữ ấm cho trứng',{sc:'trung-lanh',sw:'trung-am',a:['chan-am','chăn ấm'],b:['may-mua','mưa lạnh'],say:'Trứng lạnh rồi! Cái nào làm trứng ấm lên nhỉ?',shown:'Cái nào làm trứng ấm?',no:'Mưa làm trứng ướt và lạnh thêm đó!',why:'Mưa lạnh lắm, không làm ấm.',h1:'Khi lạnh, bé đắp cái gì nhỉ?',h2:'Món đó dày, mềm và ấm lắm!',yes:'Chăn ấm quá! Trứng hết lạnh rồi!'});
+PZ.c4luoi=PZ2('Bắt cá cùng cha',{sc:'ca-nho',a:['luoi-ca','cái lưới'],b:['hoa','bông hoa'],say:'Muốn bắt cá thì cần cái gì nhỉ?',shown:'Cái nào bắt được cá?',no:'Bông hoa không bắt được cá đâu!',why:'Bông hoa để ngắm cho đẹp.',h1:'Món này đan bằng dây, có nhiều lỗ nhỏ!',h2:'Cha tung nó xuống nước để bắt cá đó!',yes:'Đúng rồi! Cha tung lưới, bắt được nhiều cá quá!'});
+PZ.c4lua=PZ2('Trồng lúa cùng mẹ',{sc:'bat',a:['lua-chin','cây lúa'],b:['da','hòn đá'],say:'Muốn có cơm ăn thì mình trồng cái gì nhỉ?',shown:'Trồng gì để có cơm?',no:'Hòn đá không mọc lên được đâu!',why:'Hòn đá không phải là cây.',h1:'Cái nào có lá xanh, lớn lên được nhỉ?',h2:'Hạt cơm mình ăn mọc ra từ cây này đó!',yes:'Đúng rồi! Trồng cây lúa thì có gạo nấu cơm!'});
 A.nhat.K.hoa={t:'Hái hoa trên núi',ok:'hoa',no:'da',gio:'<img class="nhg" src="assets/e3-gio.webp" alt="">',n:[2],say:['Bé hái ba bông hoa bỏ vào giỏ nhé!'],show:'Hái 3 bông hoa!',sai:'Đây là hòn đá, không phải bông hoa!',xong:['Đủ ba bông hoa rồi! Mang về cho nàng Âu Cơ thôi!'],tok:'bông hoa',tno:'hòn đá'};
 A.mecung.TH.tron={ck:['O'],tok:'min3',giua:'k-trung',go:'Kéo Min đi quanh trứng theo ',r1:' Quả trứng ấm áp quá!',idle:'Mình đi một vòng quanh quả trứng nhé!'};
 /* Gõ trứng: mỗi quả chạm hai lần, vỏ nứt rồi em bé chui ra; đếm tới ba */
@@ -3500,7 +3520,7 @@ PZ.c5chan=PZ2('Tìm dấu chân to',{sc:'me-giong',a:['chanto','dấu chân to']
 PZ.c5do=PZ2('Dỗ bé Gióng',{sc:'giong-1',sw:'giong-0',a:['trong-lac','trống lắc'],b:['da','hòn đá'],say:'Cái nào là đồ chơi để dỗ em bé nhỉ?',shown:'Đồ chơi nào cho em bé?',no:'Hòn đá cứng lắm, không phải đồ chơi đâu!',why:'Hòn đá không phải đồ chơi.',h1:'Món nào kêu lắc cắc nhỉ?',h2:'Món đó màu đỏ, có cái cán để cầm!',yes:'Lắc cắc! Lắc cắc! Bé Gióng thích lắm!'});
 PZ.c5bong=PZ2('Bóng của cái gì?',{sc:'trong-lac',scc:'bongden',sw:'trong-lac',a:['trong-lac','trống lắc'],b:['com-nam','nắm cơm'],say:'Cái bóng này là của cái gì nhỉ?',shown:'Bóng của cái gì?',no:'Nắm cơm không có cái cán dài đâu!',why:'Nắm cơm không có cán.',h1:'Cái bóng này có một cái cán dài đó!',h2:'Món đồ chơi này kêu lắc cắc!',yes:'Đúng rồi! Đó là cái trống lắc!'});
 PZ.c5tre=PZ2('Tìm gậy cho Gióng',{sc:'roi-gay',sw:'tre',a:['tre','cây tre'],b:['hoa','bông hoa'],say:'Roi sắt gãy rồi! Cái nào dài và cứng để Gióng cầm nhỉ?',shown:'Cái nào dài và cứng?',no:'Bông hoa mềm lắm, không làm gậy được đâu!',why:'Bông hoa mềm và ngắn.',h1:'Bé tìm món dài và cứng nhé!',h2:'Cây này màu xanh, mọc cao bên đường!',yes:'Đúng rồi! Cây tre vừa dài vừa cứng!'});
-A.nhat.K.loren={t:'Tìm đồ trong lò rèn',ok:'ngua-sat',oks:['ngua-sat','giap','roi'],ten:['Ngựa sắt đây rồi!','Áo giáp sắt đây rồi!','Roi sắt đây rồi!'],no:'nieu',nos:['nieu','hoa'],gio:'',n:[2],say:['Bé tìm ngựa sắt, áo giáp và roi sắt cho Gióng nhé!'],show:'Tìm ngựa sắt, áo giáp, roi sắt!',sai:'Món này không phải của Gióng! Bé tìm đồ bằng sắt nhé!',xong:['Đủ ba món rồi! Mang về cho Gióng thôi!'],tok:'đồ của Gióng',tno:'món khác'};
+A.nhat.K.loren={t:'Tìm đồ trong lò rèn',ok:'ngua-sat',oks:['ngua-sat','giap','roi'],ten:['Ngựa sắt đây rồi!','Áo giáp sắt đây rồi!','Roi sắt đây rồi!'],no:'nieu',nos:['nieu','hoa'],gio:'',n:[2],say:['Đồ sắt của Gióng có màu xám. Bé tìm ba món màu xám nhé!'],show:'Tìm 3 món màu xám!',sai:'Món này không phải màu xám! Bé tìm món màu xám nhé!',xong:['Đủ ba món rồi! Mang về cho Gióng thôi!'],tok:'đồ của Gióng',tno:'món khác'};
 A.mecung.CHU.G={a:.95,n:'gờ',d:Array.from({length:25},(_,i)=>{const t=(-55-305*i/24)*Math.PI/180;return[.5+.5*Math.cos(t),.5+.5*Math.sin(t)]}).concat([[.95,.52],[.78,.52],[.58,.52]]),t:'Đường này cong như chữ gờ! Bé kéo ngựa sắt chạy theo nhé!'};
 A.mecung.CHU.D={a:.8,n:'dờ',d:[[0,0],[0,.25],[0,.5],[0,.75],[0,.97],[.04,1],[.22,1]].concat(Array.from({length:19},(_,i)=>{const t=(90-10*i)*Math.PI/180;return[.4+.6*Math.cos(t),.5+.5*Math.sin(t)]}),[[.24,0]]),t:'Đường này giống chữ dờ! Bé kéo ngựa sắt chạy một vòng nhé!'};
 A.mecung.TH.ngua={ck:['G','D'],tok:'k-giong-bay',giua:'k-giac',giuaR:1,g1:'k-com-nam',go:'Kéo ngựa sắt theo ',r1:' Có nắm cơm này!',r2:' Ngựa chạy một vòng quanh giặc Ân rồi!',idle:'Mình cưỡi ngựa chạy tiếp nhé!'};
@@ -3545,7 +3565,7 @@ A.seq.EVM[4]={be:[SQI('c5-04'),'Bé Gióng nằm im','bé Gióng nằm im'],an:[
 A.seq.RDM[4]=[{o:['be','an','bay'],pre:1},{o:['be','an','bay'],pre:0}];
 /* ===== Màn 6: Cóc kiện Trời (tranh 2D, 8 chặng, kèm tiệc kết cả game; kịch bản ở tab "Kịch bản Màn 6" của tài liệu mô tả game) ===== */
 Object.assign(MISSIONS[5],{img:'assets/c6-10.webp',winBg:'assets/c6-19.webp',map:'assets/map-l6.jpg',mapL:'assets/map-l6-ngang.jpg',
- stg:[['k-ruong-kho','Trời nắng hạn'],['k-coc','Cóc lên đường'],['k-cua','Thêm bạn mới'],['k-may','Đường mây'],['k-chum','Nấp cho kỹ'],['k-trong','Đánh trống'],['k-ongtroi','Gặp ông Trời'],['k-may-mua','Mưa rồi!']],
+ stg:[['k-mam-khat','Trời nắng hạn'],['k-coc','Cóc lên đường'],['k-cua','Thêm bạn mới'],['k-may','Đường mây'],['k-chum-day','Nấp cho kỹ'],['k-trong','Đánh trống'],['k-ongtroi','Gặp ông Trời'],['k-may-mua','Mưa rồi!']],
  win:['Ai cũng no nê và vui như hội!','Min học được điều hay! Nhỏ bé mà biết đoàn kết thì làm được việc lớn!','Bé được tặng một cái trống đồng nhỏ!'],
  fin:['Bé đã cùng Min đi hết sáu truyện cổ tích!','Bé là siêu nhân giỏi nhất!'],
  steps:(()=>{const S_=(bg,...lines)=>({s:{bg:`assets/c6-${bg}.webp`,lines}}),G_=(g,t)=>({g,l:1,o:null,t}),B_=(bg,...lines)=>({brk:{bg:`assets/c6-${bg}.webp`,lines}}),UX=f=>`<img class="uxp" src="assets/ux-c-${f}.webp" alt="" draggable="false">`;return[
@@ -3589,7 +3609,7 @@ S_('19','Cả làng mở tiệc thật to, mời các bạn trong sáu truyện 
 G_('moqua')]})()});
 ['intro','g','mid','dan'].forEach(k=>delete MISSIONS[5][k]);
 for(let i=1;i<20;i++)VERT.add('c6-'+String(i).padStart(2,'0'));
-PZ.c6can=PZ2('Cây đang cần gì?',{sc:'ruong-kho',sw:'ruong-xanh',a:['may-mua','mây mưa'],b:['mat-troi','ông mặt trời'],say:'Ruộng khô quá! Cây đang cần gì nhỉ?',shown:'Cây khô cần gì?',no:'Nắng nữa thì cây càng khô đó!',why:'Nắng làm cây khô thêm.',h1:'Cây khát nước rồi đó!',h2:'Cái này cho nước rơi tí tách!',yes:'Đúng rồi! Cây cần nước mưa để xanh tươi!'});
+PZ.c6can=PZ2('Cây đang cần gì?',{sc:'mam-khat',sw:'mam-vui',a:['may-mua','mây mưa'],b:['mat-troi','ông mặt trời'],say:'Ruộng khô quá! Cây đang cần gì nhỉ?',shown:'Cây khô cần gì?',no:'Nắng nữa thì cây càng khô đó!',why:'Nắng làm cây khô thêm.',h1:'Cây khát nước rồi đó!',h2:'Cái này cho nước rơi tí tách!',yes:'Đúng rồi! Cây cần nước mưa để xanh tươi!'});
 PZ.c6ban={title:'Bạn nào đang kêu?',make(){return[...PZ2('',{sc:'ong',scc:'bongden',sw:'ong',a:['ong','con ong'],b:['cop','con cọp'],say:'Vo ve, vo ve! Bạn nào kêu vậy nhỉ?',shown:'Ai kêu vo ve?',no:'Cọp kêu gầm gừ cơ!',why:'Cọp kêu gầm gừ.',h1:'Bạn này nhỏ xíu và biết bay!',h2:'Bạn này có cánh, đi tìm hoa làm mật!',yes:'Đúng rồi! Bạn Ong kêu vo ve!'}).make(),
  ...PZ2('',{sc:'cop',scc:'bongden',sw:'cop',a:['cop','con cọp'],b:['cua','con cua'],say:'Gầm gừ, gầm gừ! Bạn nào kêu vậy nhỉ?',shown:'Ai kêu gầm gừ?',no:'Cua không kêu gầm gừ đâu!',why:'Cua không biết gầm.',h1:'Bạn này to và có cái đuôi dài!',h2:'Bạn này có lông vằn đen!',yes:'Đúng rồi! Bạn Cọp kêu gầm gừ!'}).make()]}};
 PZ.c6chich=PZ2('Ai đuổi được Thần Sấm?',{sc:'tsam',a:['ong','con ong'],b:['gatroi','con gà'],say:'Bạn nào biết chích để đuổi Thần Sấm nhỉ?',shown:'Bạn nào biết chích?',no:'Gà không biết chích đâu!',why:'Gà không biết chích.',h1:'Bạn này nhỏ xíu mà có cái kim nhọn!',h2:'Bạn này bay vo ve vo ve!',yes:'Đúng rồi! Ong bay ra, Thần Sấm sợ quá!'});
@@ -3611,12 +3631,12 @@ A.cocnhay={title:'Cóc nhảy qua đá',rounds:1,own:1,
  target(){return this.lock?null:document.querySelector(`.cnb[data-g="${this.c+1}"]`)}};
 /* Nấp cho kỹ: mỗi bạn chọn một trong hai chỗ, bạn chạy vào nấp rồi ló đầu ra */
 A.nap={title:'Tìm chỗ nấp',rounds:3,own:1,
- Q:[{b:'cua',ok:['chum','chum nước'],no:['bui-cay','bụi cây'],say:'Bạn Cua thích nước! Cua nấp vào đâu nhỉ?',shown:'Cua nấp vào đâu?',sai:'Bụi cây khô lắm! Cua thích chỗ có nước cơ!',yes:'Tõm! Cua nấp trong chum nước!'},
-  {b:'ong',ok:['canh-cua','cánh cửa'],no:['chum','chum nước'],say:'Bạn Ong biết bay! Ong nấp vào đâu cho khô cánh nhỉ?',shown:'Ong nấp vào đâu?',sai:'Chum nước làm ướt cánh Ong mất!',yes:'Vo ve! Ong nấp sau cánh cửa!'},
+ Q:[{b:'cua',ok:['chum-day','chum nước'],no:['bui-cay','bụi cây'],say:'Bạn Cua thích nước! Cua nấp vào đâu nhỉ?',shown:'Cua nấp vào đâu?',sai:'Bụi cây khô lắm! Cua thích chỗ có nước cơ!',yes:'Tõm! Cua nấp trong chum nước!'},
+  {b:'ong',ok:['cua-mo','cánh cửa'],no:['chum-day','chum nước'],say:'Bạn Ong biết bay! Ong nấp vào đâu cho khô cánh nhỉ?',shown:'Ong nấp vào đâu?',sai:'Chum nước làm ướt cánh Ong mất!',yes:'Vo ve! Ong nấp sau cánh cửa!'},
   {b:'cop',ok:['bui-cay','bụi cây to'],no:['da-phang','hòn đá nhỏ'],say:'Bạn Cọp to lắm! Cọp nấp vào đâu cho kín nhỉ?',shown:'Cọp nấp vào đâu?',sai:'Hòn đá nhỏ xíu, không che được Cọp đâu!',yes:'Suỵt! Cọp nấp sau bụi cây to!'}],
  start(){this.r=0;this.round()},
  round(){this.lock=false;this.w=0;const q=this.q=this.Q[this.r],o=shuffle([1,0]);$('stage').innerHTML=`<div class="np r${this.r}"><span class="npb">${KI(q.b)}</span><div class="npo">${o.map(k=>`<button class="nps${k?' ok':''}${!k&&this.r===2?' be':''}" data-g="${k}" aria-label="${(k?q.ok:q.no)[1]}">${KI((k?q.ok:q.no)[0])}<small>${(k?q.ok:q.no)[1]}</small></button>`).join('')}</div></div>`;
-  mood('idle');talk(q.say,null,q.shown)},
+  mood('idle');const bs=[...document.querySelectorAll('.nps')];talk(q.say,docTen(bs.map(b=>[b,b.getAttribute('aria-label')]),q.say,()=>cur==='nap'&&this.q===q&&!this.lock&&bs[0].isConnected),q.shown)},
  tap(b){if(this.lock||GATE||!b.classList.contains('nps'))return;const q=this.q,f=document.querySelector('.npb'),z=f.getBoundingClientRect(),t=b.querySelector('.k2').getBoundingClientRect(),x=t.left+t.width/2-z.left-z.width/2;this.lock=true;
   if(b.dataset.g==='1'){const y=t.top-z.top-z.height*.18;f.classList.add('sau');f.animate([{translate:'0 0',scale:1},{translate:`${x*.5}px ${Math.min(-20,y*.2)}px`,scale:.9},{translate:`${x}px ${y}px`,scale:.62}],{duration:750,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{if(cur!=='nap')return;noise(.1,.2,0,900);b.classList.add('got');sparkle(b);mood('happy','hop');jingle('ok');burst(16);talk(q.yes,()=>{if(cur!=='nap')return;if(++this.r>=this.rounds)win();else this.round()})};return}
   this.w++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');mood('sad','no-no');jingle('no');f.animate([{translate:'0 0'},{translate:`${x*.45}px 30px`},{translate:'0 0'}],{duration:700});$('say').textContent=q.sai;speak(q.sai);if(this.w>1)this.help();setTimeout(()=>{if(cur==='nap')this.lock=false},720)},
