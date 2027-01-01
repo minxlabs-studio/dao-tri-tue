@@ -19,6 +19,7 @@
 <meta name="claude:search" content="Mèo Min phiêu lưu ký là trò chơi học tập cho bé mẫu giáo khoảng 3 đến 5 tuổi, không cần biết đọc. Chú mèo Min dẫn bé đi qua bản đồ đảo với bảy khu: hái táo đếm số, học tiếng Anh bằng nghe và nối cặp, cho mèo ăn cá đúng màu, trốn tìm con vật, xếp hình thành nhà và ô tô, đàn con vật và tô màu. Có giọng đọc tiếng Việt, nút to, không đếm giờ, nhận hình dán vào sổ.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
+html,body{touch-action:pan-x pan-y}
 :root{color-scheme:light dark;--sea:light-dark(#0b6fb8,#0a2f57);--sea2:light-dark(#1d8fe0,#0e4479);--sand:#ffd166;--coral:#ff5a5f;--leaf:#2bb673;--cat:#ff9f43;
 --bg:light-dark(#eaf6ff,#071a30);--card:light-dark(#fff,#10294a);--ink:light-dark(#10233d,#eef5ff);--mute:light-dark(#4b607a,#a9bdd6);--line:light-dark(#cfe3f5,#21426b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -1416,7 +1417,7 @@ body.sgon #hstGo{visibility:hidden}
   <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
   <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
   <button class="big" id="playBtn">▶ Chơi nào!</button>
-  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 102</small>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 103</small>
 </section>
 
 <section id="pick"><div class="pkh"><img src="assets/min0.webp" alt="" draggable="false"><h2>Bé chọn một bạn đi cùng Min nhé!</h2></div>
@@ -1680,7 +1681,7 @@ function vgPlan(txt){const out=[];
 
 /* Web Audio voice: clips are fetched, silence trimmed, and scheduled back to back so a sentence flows */
 const BUF={};let vGain=null;window.__wa=()=>waOK();
-window.__dbg={AC:()=>AC,getBuf:u=>getBuf(u)};const waOK=()=>{try{return !!(AC&&AC.state==='running'&&window.fetch)}catch(e){return false}};
+window.__dbg={AC:()=>AC,getBuf:u=>getBuf(u)};const waOK=()=>{try{return !!(AC&&AC.state==='running'&&!acStuck&&window.fetch)}catch(e){return false}};
 function trimBuf(b){const d=b.getChannelData(0),sr=b.sampleRate;let mx=0;for(let i=0;i<d.length;i+=16)mx=Math.max(mx,Math.abs(d[i]));const th=Math.max(.008,mx*.04);
   let s=0,e=d.length-1;while(s<e&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;
   s=Math.max(0,s-Math.floor(sr*.015));e=Math.min(d.length,e+Math.floor(sr*.07));const n=AC.createBuffer(b.numberOfChannels,Math.max(1,e-s),sr);
@@ -1690,24 +1691,48 @@ function prefetchVoice(txt){try{const p=vgPlan(txt);if(p&&waOK())p.forEach(u=>u!
 function playWA(list,after,fallback){
   try{speechSynthesis.cancel()}catch(e){}
   if(curClip){try{curClip.pause()}catch(e){}}
-  if(!vGain){vGain=AC.createGain();vGain.gain.value=1;vGain.connect(AC.destination)}
-  let done=false,srcs=[],tm=0;const me={pause(){done=true;clearTimeout(tm);srcs.forEach(x=>{try{x.stop()}catch(e){}})}};curClip=me;
+  if(!vGain||vGain.context!==AC){vGain=AC.createGain();vGain.gain.value=1;vGain.connect(AC.destination)}
+  let done=false,srcs=[],tm=0;const me={pause(){done=true;clearInterval(tm);srcs.forEach(x=>{try{x.stop()}catch(e){}})}};curClip=me;
   const urls=list.filter(u=>u!=='|');const to=setTimeout(()=>{if(!done&&curClip===me&&!srcs.length){done=true;fallback()}},7000);
   Promise.all(urls.map(getBuf)).then(bufs=>{clearTimeout(to);if(done||curClip!==me)return;
     let t=AC.currentTime+.04,k=0;
     for(const u of list){if(u==='|'){t+=.16;continue}const b=bufs[k++],x=AC.createBufferSource();x.buffer=b;x.connect(vGain);x.start(t);srcs.push(x);t+=b.duration+.03}
     duck((t-AC.currentTime)*1000+300);
-    tm=setTimeout(()=>{if(!done&&curClip===me){done=true;after&&after()}},(t-AC.currentTime)*1000+120)})
+    // the line ends when the audio clock gets there; a clock that stands still means nothing is heard, so say the line again another way
+    const ctx=AC;let seen=ctx.currentTime,still=0;
+    tm=setInterval(()=>{if(done||curClip!==me){clearInterval(tm);return}const now=ctx.currentTime;
+      if(now>=t+.1){done=true;clearInterval(tm);after&&after()}
+      else if(now>seen){seen=now;still=0}
+      else if(!document.hidden&&++still>=7){me.pause();if(AC===ctx&&ctx.state==='running')acStuck=true;acKick();fallback()}},100)})
   .catch(()=>{clearTimeout(to);if(!done&&curClip===me){done=true;fallback()}})}
 const VEL=new Audio();VEL.preload='auto';let velOk=false;
 // iPhone: the side mute switch silences Web Audio. Ask for the 'playback' audio session and keep a silent <audio> looping so voice and effects are heard anyway.
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const SIL=new Audio();SIL.loop=true;SIL.preload='auto';SIL.setAttribute('playsinline','');let silOk=false;
-function silStart(){if(silOk||!S.sound)return;try{if(!SIL.src){const n=4000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),W=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));W(0,'RIFF');dv.setUint32(4,36+n,true);W(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);W(36,'data');dv.setUint32(40,n,true);b.fill(128,44);SIL.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function silStart(){if((silOk&&!SIL.paused)||!S.sound)return;try{if(!SIL.src){const n=4000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),W=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));W(0,'RIFF');dv.setUint32(4,36+n,true);W(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);W(36,'data');dv.setUint32(40,n,true);b.fill(128,44);SIL.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
   const p=SIL.play();if(p&&p.then)p.then(()=>{silOk=true}).catch(()=>{});else silOk=true}catch(e){}}
 ['touchend','click'].forEach(ev=>addEventListener(ev,silStart,true));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SIL.pause()}catch(e){}silOk=false}});
-addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}if(velOk)return;velOk=true;try{VEL.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=VEL.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SIL.pause()}catch(e){}silOk=false}else wakeSound()});
+addEventListener('pageshow',e=>{if(e.persisted)wakeSound()});
+/* iPhone: after the screen locks, a call, or another app/tab, Web Audio may stay paused, or claim 'running' while its clock stands still (WebKit bugs 263627, 276687).
+   acKick = suspend + resume. If a tap with a kick did not help either, the next tap builds a new AudioContext. */
+let acStuck=false,acSeen=-1,acTry=0;
+function acKick(){const c=AC;if(!c)return;const go=()=>{try{const q=c.resume();q&&q.catch&&q.catch(()=>{})}catch(e){}};
+  try{if(c.state==='running'){const q=c.suspend();q&&q.then?q.then(go,go):go()}else go()}catch(e){go()}}
+function bgmWake(){if(bgm&&bgmOn&&bgm.paused&&bgm.src&&S.sound&&S.music!==false)try{const q=bgm.play();q&&q.catch&&q.catch(()=>{})}catch(e){}}
+function wakeSound(){acSeen=-1;if(AC)acKick();silStart();bgmWake();try{curClip&&curClip.wake&&curClip.wake()}catch(e){}}
+setInterval(()=>{if(!AC||document.hidden)return;const t=AC.currentTime;
+  if(AC.state==='running'){if(t>acSeen&&acSeen>=0){acStuck=false;acTry=0}else if(t===acSeen&&!acStuck){acStuck=true;acKick()}}acSeen=t},1000);
+['touchend','click'].forEach(ev=>addEventListener(ev,()=>{bgmWake();if(!AC||(AC.state==='running'&&!acStuck))return;
+  const n=Date.now();if(!acTry){acTry=n;acKick();return}
+  if(n-acTry<1500){if(AC.state!=='running')acKick();return}
+  if(BLOW.stream)return;
+  const old=AC;try{AC=new (window.AudioContext||window.webkitAudioContext)();acStuck=false;acSeen=-1;acTry=0;const q=AC.resume();q&&q.catch&&q.catch(()=>{})}catch(e){AC=old;return}
+  try{const q=old.close();q&&q.catch&&q.catch(()=>{})}catch(e){}},true));
+addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}},{capture:true});
+// iPhone counts a touch as permission to play only when the finger lifts, so unlock the shared voice element there and retry until it has really played
+VEL.addEventListener('playing',()=>{velOk=true});
+['touchend','click'].forEach(ev=>addEventListener(ev,()=>{if(velOk||!VEL.paused)return;try{VEL.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=VEL.play();p&&p.then&&p.then(()=>{velOk=true},()=>{})}catch(e){}},true));
 function playSeq(list,after,fallback){
   if(waOK())return playWA(list,after,()=>playEl(list.filter(u=>u!=='|'),after,fallback));
   return playEl(list.filter(u=>u!=='|'),after,fallback)}
@@ -1715,7 +1740,7 @@ function playEl(list,after,fallback){
   try{speechSynthesis.cancel()}catch(e){}
   if(curClip){try{curClip.pause()}catch(e){}}
   list.forEach(u=>{const w=new Audio();w.preload='auto';w.src=u});
-  let i=0,done=false,started=false,wd=0;const me={pause(){done=true;clearTimeout(wd);try{VEL.pause()}catch(e){}}};curClip=me;
+  let i=0,done=false,started=false,wd=0;const me={pause(){done=true;clearTimeout(wd);try{VEL.pause()}catch(e){}},wake(){if(!done&&started&&VEL.paused&&!VEL.ended){const q=VEL.play();q&&q.catch&&q.catch(()=>{})}}};curClip=me;
   const fin=()=>{if(!done){done=true;clearTimeout(wd);after&&after()}};
   const fail=()=>{if(done||curClip!==me)return;if(!started){done=true;clearTimeout(wd);fallback()}else next()};
   const next=()=>{if(done||curClip!==me)return;clearTimeout(wd);if(i>=list.length)return setTimeout(fin,120);
@@ -1763,13 +1788,13 @@ function mcHide(){clearTimeout(mcT);document.body.classList.remove('mcOn')}
 let AC=null;
 function note(f,len=.3,type='triangle',vol=.18,delay=0){
   if(!S.sound)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
     const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+delay;
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len+.02)}catch(e){}
 }
 function tone(f,len,type,vol,delay,to){
   if(!S.sound)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
     const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);
     if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);
@@ -2574,7 +2599,8 @@ function playAnimal(en,after,fb){const k=ASND[en];fb=fb||after;if(!k||!S.sound||
   const to=setTimeout(()=>{if(!done&&!src){done=1;playVEL(u,after,fb)}},4000);
   getBuf(u).then(b=>{clearTimeout(to);if(done||curClip!==me)return;const d=b.getChannelData(0);let mx=.01;for(let i=0;i<d.length;i+=8)mx=Math.max(mx,Math.abs(d[i]));
     const g=AC.createGain();g.gain.value=Math.min(8,.9/mx);g.connect(AC.destination);src=AC.createBufferSource();src.buffer=b;src.connect(g);src.start();duck(b.duration*1000+300);
-    setTimeout(()=>{if(!done&&curClip===me){done=1;after&&after()}},Math.min(3200,b.duration*1000)+200)}).catch(()=>{clearTimeout(to);if(!done){done=1;playVEL(u,after,fb)}})}
+    const ctx=AC,c0=ctx.currentTime;setTimeout(()=>{if(!done&&curClip===me&&!document.hidden&&ctx.currentTime===c0){me.pause();acStuck=ctx===AC&&ctx.state==='running';acKick();playVEL(u,after,fb)}},600);
+    setTimeout(()=>{if(!done&&curClip===me){done=1;after&&after()}},Math.max(700,Math.min(3200,b.duration*1000)+200))}).catch(()=>{clearTimeout(to);if(!done){done=1;playVEL(u,after,fb)}})}
 A.tieng={title:'Ai kêu thế nhỉ?',rounds:4,
  start(){this.r=0;this.round()},
  round(){this.lock=false;const no=[0,2,3,3,4,4][PL];const SP=HERO.on&&MISSIONS[HERO.m]&&MISSIONS[HERO.m].snd;const pool=SP||SOUNDS.slice(0,PL<=2?6:SOUNDS.length);const ch=shuffle(pool.filter(x=>x!==this.t)).slice(0,no);this.t=ch[0];this.ch=shuffle(ch);
@@ -3054,7 +3080,7 @@ const BLOW={n:0,hand:0,stream:null,iv:0,granted:0,deny:0,
   if(this.granted)return this.getMic().then(()=>this.begin()).catch(()=>this.gate());
   this.gate()},
  getMic(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{this.stream=st;this.granted=1;this.mode='mic';
-   AC=AC||new (window.AudioContext||window.webkitAudioContext)();try{if(AC.state==='suspended')AC.resume()}catch(e){}
+   AC=AC||new (window.AudioContext||window.webkitAudioContext)();try{if(AC.state!=='running')AC.resume()}catch(e){}
    this.src=AC.createMediaStreamSource(st);this.an=AC.createAnalyser();this.an.fftSize=1024;this.src.connect(this.an)})},
  gate(){const g=document.createElement('div');g.id='blowGate';
   g.innerHTML='<div class="bgc"><h3>🎤 Min muốn nghe bé thổi</h3><p>Máy chỉ đo to nhỏ ngay trên điện thoại. Không ghi âm, không lưu, không gửi đi đâu cả.</p><button class="bgl" id="bgLeaf">🍃 Bé chơi bằng ngón tay</button><button class="bgh" id="bgHold"><i></i><span>Ba mẹ giữ nút này một giây để cho phép micro</span></button></div>';
@@ -3886,6 +3912,9 @@ $('giftBox').onclick=giftOpen;
 function renderBook(){const got=STICKERS.filter(x=>S.stickers.includes(x)).length;$('page').innerHTML=`<div class="bprog"><i style="width:${got/STICKERS.length*100}%"></i><b>${got} / ${STICKERS.length} ⭐</b></div>`+STICKERS.map(s=>`<div class="sl ${S.stickers.includes(s)?'has':'empty'}">${S.stickers.includes(s)?s:'❓'}</div>`).join('')}
 
 /* ---------- events ---------- */
+// Two-finger pinch: Safari zooms the page or jumps to the tab overview, which cuts the sound. Keep the page at one size.
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 // A child often rests one finger on the screen; browsers then skip the click for the other finger.
 const TD={};let tSup=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;TD[e.pointerId]={x:e.clientX,y:e.clientY,multi:Object.keys(TD).length>0}},true);
@@ -3956,7 +3985,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=102;
+const VER=103;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));
