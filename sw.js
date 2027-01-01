@@ -1,5 +1,5 @@
 // Offline support: the game shell is cached on install; Google Fonts are cached the first time they load.
-const CACHE='daotritue-v102';
+const CACHE='daotritue-v103';
 // Voice clips never change under the same name, so they keep their own cache across versions.
 const VOICE='daotritue-giong-1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
@@ -9,8 +9,8 @@ self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(/\/sw\.js$/.test(url.pathname))return;
+  if(req.headers.has('range')&&/\.mp3$/.test(url.pathname))return; // <audio> needs a real partial response (iPhone), so let the network answer
   if(url.origin===location.origin&&/\/assets\/voice\/.*\.mp3$/.test(url.pathname)){
-    if(req.headers.has('range'))return; // <audio> fallback needs a real partial response (iPhone), so let the network answer
     e.respondWith(caches.open(VOICE).then(c=>c.match(url.href).then(hit=>hit||fetch(url.href).then(r=>{if(r.ok)c.put(url.href,r.clone());return r}))));return;
   }
   // pages: network first so updates arrive, cache as fallback when offline
