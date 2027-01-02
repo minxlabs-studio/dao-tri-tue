@@ -3,6 +3,9 @@
   "name": "dao-tri-tue",
   "main": "cloudflare/may-chu.js",
   "compatibility_date": "2026-12-17",
+  // Địa chỉ chính. Cloudflare tự tạo bản ghi tên miền, miễn là minxlabs.studio nằm trong cùng tài khoản
+  "routes": [{ "pattern": "game.minxlabs.studio", "custom_domain": true }],
+  "workers_dev": true,
   // Chỉ những gì tools/dong-goi.sh chép vào .web/ mới lên web, nên src/, tools/ và CLAUDE.md không lộ ra ngoài
   "build": { "command": "sh tools/dong-goi.sh" },
   "assets": {
