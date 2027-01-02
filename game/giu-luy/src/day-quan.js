@@ -19,7 +19,7 @@ const DIEN={
 const BAI={
  no:['Bắn thẳng dọc hàng của mình.','Cột 2 hoặc cột 3, phía sau ruộng.','Hàng nào có giặc cũng cần ít nhất một lính nỏ.'],
  ruong:['Cứ 13 giây cho 25 lúa. Bấm bó lúa để nhặt.','Cột 1, sát chân thành.','Trồng sớm trước khi giặc đông.'],
- nhu:['Chặn giặc. Chạm vào là lùi lại, giặc đuổi theo thì sập bẫy.','Cột 5, có lính đánh ở hàng trên và hàng dưới.','Dùng cho quân tiên phong giáp dày, tên bắn thẳng không thủng.'],
+ nhu:['Chặn giặc. Chạm vào là lùi lại, giặc đuổi theo thì sập bẫy.','Cột 5, có lính đánh ở hàng trên và hàng dưới.','Trúng kế thì vỡ giáp quân tiên phong và được thêm 25 lúa.'],
  luy:['Rất dày, đứng chặn cho lính phía sau bắn.','Cột 5 hoặc cột 6, trước mặt lính nỏ.','Lũy không biết đánh, phía sau phải có lính.'],
  chong:['Giặc đầu tiên giẫm vào là sập hố.','Cột 5 hoặc cột 6, trên đường giặc tới.','Đào mất 9 giây, nên đặt trước khi giặc tới gần.'],
  duoc:['Tên bay qua bắt lửa, đau gấp đôi.','Ngay trước mặt lính nỏ, cùng một hàng.','Ban đêm còn soi sáng bãi đánh.'],
