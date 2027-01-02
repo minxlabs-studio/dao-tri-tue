@@ -20,5 +20,5 @@
 ## Game khác trong thư mục `game/`
 
 - `game/bay-tran/`: "Bày trận sử Việt", game chiến thuật theo lượt, không dùng chung code với Mèo Min. Sửa trong `game/bay-tran/src/`, rồi chạy `python3 game/bay-tran/src/ghep.py`.
-- `game/giu-luy/`: "Giữ lũy nước Việt", game giữ từng hàng, không dùng chung code với Mèo Min. Sửa trong `game/giu-luy/src/`, rồi chạy `python3 game/giu-luy/src/ghep.py`. Thử: `ghep.py --thu`, rồi `node src/choithu.js 0,1,2` (chơi tới thẻ thắng hoặc thua) và `node src/bot.js 8` (tỉ lệ thắng). Tranh nằm trong `hinh/`, tiếng trong `am/`, bản đồ chọn trận trong `src/ban-do.js`; tranh gốc và lệnh cắt ở kho file của dự án, `game-giu-hang/`.
+- `game/giu-luy/`: "Giữ lũy nước Việt", game giữ từng hàng, không dùng chung code với Mèo Min. Sửa trong `game/giu-luy/src/`, rồi chạy `python3 game/giu-luy/src/ghep.py`. Thử: `ghep.py --thu`, rồi `node src/choithu.js 0,1,2` (số màn đếm từ 0, chơi tới thẻ thắng hoặc thua) và `node src/bot.js 8` (tỉ lệ thắng). 39 màn ở `CHANG`, năm thời kì ở `THOI`, cây kỹ năng ở `KN`, đều trong `src/luat.js`. Tranh nằm trong `hinh/`, tiếng trong `am/`, bản đồ chọn trận trong `src/ban-do.js`; tranh gốc và lệnh cắt ở kho file của dự án, `game-giu-hang/`.
 - `sw.js` bỏ qua mọi thứ trong `game/`, để trang của game khác không đè lên bản Mèo Min lưu sẵn khi mất mạng.
