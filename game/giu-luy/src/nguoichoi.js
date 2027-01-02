@@ -20,7 +20,7 @@ for(let i=+A;i<=+B;i++){await E(`for(let j=0;j<${i};j++)sao[MAN[j].khoa]=sao[MAN
   for(let v=0;v<1400;v++){const z=await E(`(()=>{const veG=ve;let het=0;for(let k=0;k<4&&!G.het;k++){__toi(${lan<3?1400:900});if(!intro&&!G.het)nghi('${lan<3?'cham':'tot'}')}return{het:G.het,gio:G.gio,giac:G.giac.length,lua:G.lua,co:G.the.some(c=>!c.cho&&G.lua>=QUAN[c.k].gia),quan:G.quan.length,dot:G.dot}})()`);
    if(z.het)break;if(!z.giac&&!z.co&&z.quan)s.ranh+=5.6,s.ranhMax=Math.max(s.ranhMax,s.ranh);else s.ranh=0;if(z.giac&&s.cho1==null)s.cho1=Math.round(z.gio);s.dong=Math.max(s.dong,z.giac);if(z.lua>500)s.du++;
    if(DIR&&!anh&&lan===1&&z.giac>=4&&z.dot>=3){anh=1;await p.screenshot({path:`${DIR}/m${String(i+1).padStart(2,'0')}.png`})}}
-  const k=await E(`(()=>{const r={het:G.het,dot:G.dot+'/'+G.t.dot,sao:G.het==='thang'?saoDat(G):0,gio:Math.round(G.gio),ke:G.trungKe,cham:__n,truot:__truot,the:G.the.map(c=>c.k).join(' ')};__toi(1500);return{...r,h:$('the').querySelector('h2')?.textContent}})()`);
+  const k=await E(`(()=>{const r={het:G.het,dot:G.dot+'/'+G.t.dot,sao:G.het==='thang'?saoDat(G):0,gio:Math.round(G.gio),ke:G.trungKe,cham:__n,truot:__truot,the:G.the.map(c=>c.k).join(' ')};__toi(2400);return{...r,h:$('the').querySelector('h2')?.textContent}})()`);
   console.log(`màn ${i+1} lần ${lan}${r?' ['+r+']':''} ${k.het||'treo'} ${k.dot} sao ${k.sao} ${k.gio}s nhử ${k.ke} chạm ${k.cham} trượt ${k.truot} giặc đông nhất ${s.dong} gặp giặc lúc ${s.cho1}s rảnh dài nhất ${Math.round(s.ranhMax)}s dư lúa ${Math.round(s.du*5.6)}s | ${k.the}`);
   if(k.het==='thang')break;await E("$('the').querySelector('[data-v=lai]')?.click()||truoc(I)")}}
 console.log('lỗi',loi);await b.close()})()

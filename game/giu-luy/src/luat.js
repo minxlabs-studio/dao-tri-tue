@@ -179,7 +179,7 @@ function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G
     q.cho=c.nh;q.giat=.22;if(q.k==='da'){const e=a.reduce((m,e)=>e.x<m.x?e:m);G.dan.push({l:'da',x:q.x,y:q.y,x0:q.x,x1:Math.max(q.x+.6,e.x-(e.an||e.so>0?0:e.v*.85)),t:0,bay:.95,st:c.st*(G.co.has('muisat')?1.15:1)})}
     else if(q.k==='phao'){for(const e of a)trung(G,e,c.st*(G.co.has('muisat')?1.15:1),{qua:1,xa:1});G.su.push({l:'phaoban',x:q.x,y:q.y})}
     else{banTen(G,q,c);if(c.hai)q.ban2=.16}}
-  G.quan=G.quan.filter(q=>q.hp>0||(['chong','rom','voi'].includes(q.k)||G.su.push({l:'mat',x:q.x,y:q.y}),false));
+  G.quan=G.quan.filter(q=>q.hp>0||(['chong','rom','voi'].includes(q.k)||G.su.push({l:'mat',x:q.x,y:q.y,k:q.k}),false));
   // đạn
   for(const d of G.dan){if(d.l==='da'){d.t+=dt;d.x=d.x0+(d.x1-d.x0)*Math.min(1,d.t/d.bay);if(d.t>=d.bay){d.xong=1;G.su.push({l:'roi',x:d.x1,y:d.y});for(const e of G.giac)if(Math.abs(e.y-d.y)<=1&&Math.hypot(e.x-d.x1,(e.y-d.y)*1.1)<(e.y===d.y?.7:1.2))trung(G,e,e.y===d.y?d.st:d.st*.35,{qua:1,xa:1})}continue}
     if(d.l==='giac'){d.x-=5*dt;const q=G.quan.find(q=>q.hp>0&&q.y===d.y&&q.k!=='chong'&&!q.chay&&!trongTre(G,q)&&Math.abs(q.x+.15-d.x)<.15);if(q){q.hp-=d.st;q.dau=.12;d.xong=1;G.su.push({l:'trung',x:d.x,y:d.y})}else if(d.x<-.8)d.xong=1;continue}
