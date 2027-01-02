@@ -11,17 +11,17 @@ const VE={
 const cay=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-22" stroke="#2b120c" stroke-width="12"/><path d="M0 0V-22" stroke="#8a4a20" stroke-width="6"/><path d="M-30 -18Q-36 -48 -10 -52Q0 -76 18 -54Q40 -46 30 -18Z" fill="#3e7a35" ${N}/><path d="M-20 -30Q-18 -44 -4 -44" stroke="#8fc25a" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
 const SAO=b=>`<svg viewBox="0 0 60 58" aria-hidden="true"><path d="M30 4L38 21L56 23L43 36L46 54L30 45L14 54L17 36L4 23L22 21Z" fill="${b?'#f5b93a':'#d9c59b'}" ${N} stroke-width="4"/></svg>`;
 let soCanh=0;
-function canh(low=true){const id=++soCanh;const g=(x,y,s,h,r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r} 50 50)">${h}</g>`;
+function canh(low=true){const id=++soCanh;const g=(x,y,s,h,r=0,l=1)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r} 50 50)"><g ${l?`class="lac" style="animation-delay:-${(x%7)*.5}s"`:''}>${h}</g></g>`;
  return`<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Thuyền Nam Hán mắc vào bãi cọc trên sông Bạch Đằng">
  <defs><linearGradient id="troi${id}" x2="0" y2="1"><stop stop-color="#d8401f"/><stop offset="1" stop-color="#f9b44a"/></linearGradient><linearGradient id="nc${id}" x2="0" y2="1"><stop stop-color="#3b9a8f"/><stop offset="1" stop-color="#0f5552"/></linearGradient></defs>
- <path fill="url(#troi${id})" d="M0 0H1200V560H0Z"/><circle cx="600" cy="210" r="125" fill="#ffe08a"/>
+ <path fill="url(#troi${id})" d="M0 0H1200V560H0Z"/><circle class="nang" cx="600" cy="210" r="165" fill="#ffe08a" opacity=".3"/><circle cx="600" cy="210" r="125" fill="#ffe08a"/><g class="may"><path d="M120 110q20 -34 56 -18q30 -28 58 4q36 -4 34 24H112q-10 -6 8 -10Z" fill="#fdf1d8" opacity=".75"/><path d="M820 70q20 -34 56 -18q30 -28 58 4q36 -4 34 24H812q-10 -6 8 -10Z" fill="#fdf1d8" opacity=".6"/></g><g class="chim" fill="none" stroke="#2b120c" stroke-width="5" stroke-linecap="round"><path d="M0 120q12 -14 22 0q10 -14 22 0M60 90q12 -14 22 0q10 -14 22 0M90 140q12 -14 22 0q10 -14 22 0"/></g>
  <path d="M0 260Q120 120 250 230Q340 100 470 262H0ZM760 262Q850 130 950 210Q1060 90 1200 230V262Z" fill="#c4552f"/>
  <path d="M0 290Q160 190 330 285L420 300H0ZM800 300Q960 180 1200 280V300Z" fill="#7d2f22"/>
  <path fill="url(#nc${id})" d="M0 290H1200V560H0Z"/><path d="M500 305H700M470 325H730M520 345H690" stroke="#ffe08a" stroke-width="7" stroke-linecap="round"/>
  ${g(485,115,2.3,VE.soai(),-9)}${g(300,190,1.5,VE.dich(),8)}${g(790,180,1.6,VE.dich(),12)}
- ${low?[[250,300],[400,290],[560,300],[710,292],[860,305]].map(([x,y])=>g(x,y,1.5,VE.coc())).join(''):''}
- <path d="M0 440Q80 425 160 440T320 440T480 440T640 440T800 440T960 440T1120 440T1280 440V560H0Z" fill="#17706d" stroke="#2b120c" stroke-width="5"/>
+ ${low?[[250,300],[400,290],[560,300],[710,292],[860,305]].map(([x,y])=>g(x,y,1.5,VE.coc(),0,0)).join(''):''}
+ <path class="song" d="M-160 440Q-80 425 0 440Q80 425 160 440T320 440T480 440T640 440T800 440T960 440T1120 440T1280 440V560H-160Z" fill="#17706d" stroke="#2b120c" stroke-width="5"/>
  ${g(330,385,1.7,VE.nhe())}${g(690,395,1.7,VE.nhe())}
- <path d="M0 520Q80 505 160 520T320 520T480 520T640 520T800 520T960 520T1120 520T1280 520V560H0Z" fill="#0f5552"/>
+ <path class="song cham2" d="M-160 520Q-80 505 0 520Q80 505 160 520T320 520T480 520T640 520T800 520T960 520T1120 520T1280 520V560H-160Z" fill="#0f5552"/>
  <path d="M0 330Q120 330 190 560H0ZM1200 330Q1080 340 1020 560H1200Z" fill="#4f7d35" stroke="#2b120c" stroke-width="6"/>
- ${g(20,380,1.5,VE.cung())}<g transform="translate(1180 380) scale(-1.5 1.5)">${VE.cung()}</g></svg>`}
+ ${g(20,380,1.5,VE.cung(),0,0)}<g transform="translate(1180 380) scale(-1.5 1.5)">${VE.cung()}</g></svg>`}
