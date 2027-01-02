@@ -3,9 +3,12 @@
 <title>Ý chí Việt Nam</title>
 <meta name="claude:search" content="Game giữ từng hàng bằng tiếng Việt. Người chơi trồng ruộng lấy lúa, đặt lính nỏ, lũy tre, voi chiến để chặn giặc đi thẳng theo năm hàng, qua 39 màn theo năm thời kì lịch sử Việt Nam, từ Cổ Loa tới Cầu Giấy, gom dần 14 loại quân và học kỹ năng hỗ trợ.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f45"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ý chí Việt Nam"><meta name="description" content="Game giữ thành đề tài sử Việt: 39 màn từ Cổ Loa tới Cầu Giấy.">
+<meta property="og:title" content="Ý chí Việt Nam"><meta property="og:description" content="Gom quân, nhử giặc vào bẫy, giữ thành qua năm thời kì lịch sử."><meta property="og:image" content="https://minxlabs-studio.github.io/dao-tri-tue/game/giu-luy/hinh/chia-se.jpg">
+<link rel="apple-touch-icon" href="hinh/icon.png"><link rel="icon" href="hinh/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
-:root{--nen:#f3e8cd;--dam:#1f6b5c;--vang:#ffcf4d;--do:#c8402b;--kem:#fffaf0;--muc:#2a1a12}
+:root{--nen:#f3e8cd;--dam:#173f45;--vang:#ffcf4d;--do:#c8402b;--kem:#fffaf0;--muc:#2a1a12}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{color-scheme:light;background:var(--nen);color:var(--muc);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -47,9 +50,9 @@ canvas{display:block}.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:cent
 /* màn chơi */
 body.danh{overflow:hidden}
 #choi{--tl:env(safe-area-inset-left,0px);--tr:env(safe-area-inset-right,0px)}
-#choi.on{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;background:var(--dam);gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));grid-template:"lua tien trong nut" auto "thap thap thap thap" auto "san san san san" minmax(0,1fr) "tip tip kn kn" auto/auto minmax(0,1fr) auto auto;align-items:center}
-#lua{grid-area:lua}#tien{grid-area:tien}#trong{grid-area:trong}#nut{grid-area:nut;display:flex;gap:6px}#thap{grid-area:thap}#san{grid-area:san}#tip{grid-area:tip}#kn{grid-area:kn}
-.lua{display:flex;align-items:center;gap:2px;font-weight:800;font-size:22px;line-height:1;min-width:86px;height:46px;padding:0 8px 0 3px;font-variant-numeric:tabular-nums;background:var(--kem);border:2.5px solid var(--muc);border-radius:13px}.lua[hidden]{display:none}.lua canvas{width:34px;height:34px}.lua.thieu{animation:rung .3s}
+#choi.on{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;background:var(--dam);gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));grid-template:"lua tien tien nut" auto "thap thap thap thap" auto "san san san san" minmax(0,1fr) "duoi duoi duoi duoi" auto/auto minmax(0,1fr) auto auto;align-items:center}
+#lua{grid-area:lua}#tien{grid-area:tien}#nut{grid-area:nut;display:flex;gap:6px}#thap{grid-area:thap}#san{grid-area:san}#duoi{grid-area:duoi;display:flex;gap:8px;align-items:center}#tip{flex:1}
+.lua{position:relative;display:grid;align-content:end;justify-items:center;font-weight:800;font-size:22px;line-height:1;width:96px;height:48px;font-variant-numeric:tabular-nums}.lua span{position:relative;z-index:1;min-width:66px;margin-left:30px;padding:4px 8px 4px 20px;text-align:center;background:var(--vang);border:2.5px solid var(--muc);border-radius:10px;align-self:center}.lua{align-content:center}.lua img{position:absolute;z-index:2;left:-2px;bottom:1px;width:52px}.lua.thieu{animation:rung .3s}
 @keyframes rung{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #tien{position:relative;height:20px;margin:0 4px;align-self:center;background:#fffaf0;color:var(--muc);border:2.5px solid var(--muc);border-radius:10px}#tien i{position:absolute;inset:0 auto 0 0;background:var(--do);border-radius:6px 0 0 6px;transition:width .6s}#tien svg{position:absolute;bottom:0;width:20px;transform:translateX(-4px)}#tien b{position:absolute;inset:0;text-align:center;font-size:14px;line-height:15px;z-index:1}
 #nut button{min-height:44px;min-width:44px;padding:4px;display:grid;place-items:center;font-size:16px;box-shadow:none;border-width:2px}
@@ -62,18 +65,21 @@ body.danh{overflow:hidden}
 .qu canvas{width:min(100%,54px);height:50px}.qu b{font-size:17px;font-weight:800;line-height:1}.qu span{min-height:2.1em;display:grid;place-items:center;text-align:center}
 .qu::after{content:"";position:absolute;inset:0 0 auto 0;height:calc(var(--c,0)*100%);background:#2a1a1299}.qu.dat b{color:#a31d12}
 .qu.dat{opacity:.62}.qu[aria-pressed=true]{background:var(--vang);opacity:1}.qu.goi{animation:goi .8s infinite alternate}@keyframes goi{to{background:var(--vang);transform:translateY(-4px)}}
-#do{flex:0 0 42px;border-width:2.5px;padding:2px;font-size:13px;border-radius:13px;display:grid;place-items:center;align-content:center;gap:3px}#do svg{width:30px}
-#do{margin-left:auto}
-/* màn ngang: mọi thứ gọn trên một hàng, sân đánh chiếm hết phần còn lại */
+#do{flex:none;width:54px;height:54px;min-height:0;padding:5px;border-radius:50%;background:var(--kem);box-shadow:none;border-width:2.5px}#do img{width:100%;height:100%;object-fit:contain;display:block}#do[aria-pressed=true]{background:var(--do);border-color:#fff}
+/* hàng thẻ quân nằm trong một khay riêng, tách khỏi kho lương */
+#thap{background:#0e2a2f;border:2.5px solid var(--muc);border-radius:15px;padding:4px}
+/* màn ngang: kho lương, khay thẻ, tạm dừng ở trên; xẻng, tiến độ, kỹ năng, trống ở dưới */
 @media(orientation:landscape) and (min-width:560px){
- #choi.on{gap:5px 8px;padding:5px calc(8px + var(--tr)) calc(3px + env(safe-area-inset-bottom,0px)) calc(8px + var(--tl));grid-template:"lua thap kn trong nut" auto "san san san san san" minmax(0,1fr) "tip tip tien tien tien" auto/auto minmax(0,1fr) auto auto auto}
- #san{margin:0 calc(-8px - var(--tr)) 0 calc(-8px - var(--tl))}#thap{justify-content:flex-start}#do{margin-left:4px}.qu{flex:0 1 92px}
- #tip{min-height:22px;max-height:22px;font-size:14px;white-space:nowrap;text-overflow:ellipsis;display:block;line-height:22px}#tien{height:15px;min-width:190px;margin:0}#tien b{font-size:12px;line-height:10px}#kn button{width:58px;height:58px}}
-@media(orientation:landscape) and (min-width:560px) and (max-height:520px){#choi.on{gap:3px 6px;padding-top:3px}.lua{min-width:74px;font-size:19px;height:42px}.lua canvas{width:28px;height:28px}
- .qu{flex:0 1 62px;padding:0;border-radius:11px}.qu canvas{height:38px;width:min(100%,46px)}.qu span{display:none}.qu b{font-size:14px;padding-bottom:2px}#do{flex:0 0 38px;font-size:0;gap:0}#do svg{width:25px}#kn{gap:4px}#kn button{width:44px;height:44px;border-width:2px}#trong{width:46px;height:46px;min-height:46px!important}#nut{gap:4px}#nut button{min-width:40px;min-height:42px}#tip{min-height:18px;max-height:18px;line-height:18px;font-size:13px}#tien{height:13px}#tien b{line-height:8px;font-size:11px}#tien svg{width:15px}
+ #choi.on{gap:6px 12px;padding:6px calc(10px + var(--tr)) calc(5px + env(safe-area-inset-bottom,0px)) calc(10px + var(--tl));grid-template:"lua thap nut" auto "san san san" minmax(0,1fr) "duoi duoi duoi" auto/auto minmax(0,1fr) auto}
+ .lua{width:150px;height:84px;font-size:30px}.lua img{width:88px;bottom:2px}.lua span{margin-left:64px;min-width:86px;padding:8px 8px 8px 24px}
+ #san{margin:0 calc(-10px - var(--tr)) 0 calc(-10px - var(--tl))}#thap{justify-self:center;justify-content:center}.qu{flex:0 1 92px;width:92px}
+ #tien{flex:0 1 300px;order:1}#kn{order:2}#trong{order:3}#kn button{width:58px;height:58px}#trong{width:66px;height:66px}#trong canvas{width:48px;height:48px}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:520px){#choi.on{gap:3px 8px;padding-top:3px;padding-bottom:3px}.lua{width:92px;height:46px;font-size:19px}.lua img{width:52px;bottom:-1px}.lua span{margin-left:32px;min-width:60px;padding:4px 5px 4px 18px}
+ #thap{padding:2px;border-radius:12px;gap:4px}#thap .qu{flex:0 1 62px;width:62px;padding:0;border-radius:10px}#thap .qu canvas{height:36px;width:min(100%,46px)}#thap .qu span{display:none}#thap .qu b{font-size:14px;padding-bottom:2px}#nut{gap:4px}#nut button{min-width:44px;min-height:44px}
+ #do,#kn button{width:44px;height:44px}#do{padding:4px}#trong{width:50px;height:50px;min-height:50px!important}#trong canvas{width:36px;height:36px}#duoi{min-height:0;margin-top:-1px}#tip{min-height:0;max-height:34px;font-size:13px;line-height:1.2}#tien{height:15px;flex-basis:170px}#tien b{line-height:10px;font-size:11px}
  #bao{top:3px;padding:2px 10px;font-size:14px;line-height:1.15}#bao b{font-size:16px}#bao canvas{width:36px;height:36px}}
 /* trống tổng phản công, tướng ra lệnh */
-#trong{position:relative;width:50px;height:50px;min-height:50px!important;padding:0;border-radius:50%;background:conic-gradient(var(--vang) calc(var(--k,0)*1%),#0004 0);flex:none;overflow:visible}#trong canvas{width:36px;height:36px;border-radius:50%;background:#fff3;filter:grayscale(.5)}
+#trong{position:relative;width:50px;height:50px;min-height:50px!important;padding:0;border-radius:50%;background:conic-gradient(var(--vang) calc(var(--k,0)*1%),#0a2226 0);border:2.5px solid #e9d9ae;flex:none;overflow:visible}#trong canvas{width:36px;height:36px;border-radius:50%;background:#fff3;filter:saturate(.6)}
 #trong.day{background:var(--vang);animation:trong .5s infinite alternate}#trong.day canvas{filter:none}@keyframes trong{to{transform:scale(1.07);box-shadow:0 0 0 4px #ffd23f88}}
 #chieu{position:absolute;inset:0;display:none;pointer-events:none;overflow:hidden;background:#2a1a1266;z-index:2}#chieu.on{display:block}
 #chieu>div{position:absolute;left:0;right:0;top:50%;height:min(56%,270px);transform:translateY(-50%);background:linear-gradient(100deg,#fffaf0 0 46%,#f3e0ae 46% 100%);color:var(--muc);border:solid var(--muc);border-width:5px 0;display:flex;align-items:flex-end;animation:dai .18s ease-out}
@@ -83,8 +89,8 @@ body.danh{overflow:hidden}
 /* cây kỹ năng */
 #the.rong{max-width:820px}.khungK{display:flex;gap:14px;align-items:center;background:#fbe6a6;border-radius:14px;padding:10px 14px;margin:10px 0;min-height:132px}.khungK>img{width:84px;height:84px;object-fit:contain;flex:none}.khungK b{font-size:21px;font-weight:800}.khungK span{display:block;font-size:15px}.khungK .ly{color:#a31d12;font-weight:700}#the .khungK .hang{margin-top:8px}
 .cay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nhanhK{background:#efe2c0;border-radius:14px;padding:8px 6px}#the .nhanhK h3{margin:0 0 6px;text-align:center}.bacK{display:flex;justify-content:center;gap:4px;align-items:center;padding-bottom:15px;position:relative}.bacK:last-child{padding-bottom:0}.bacK:not(:last-child)::after{content:"";position:absolute;bottom:0;height:15px;width:4px;background:var(--muc)}.bacK i{font-style:normal;font-size:13px;flex:none}
-.kn{display:grid;justify-items:center;align-content:start;gap:1px;padding:5px 3px;border-width:2.5px;font-size:13px;width:100%;max-width:104px;line-height:1.05;box-shadow:none}.kn img{width:46px;height:46px;object-fit:contain}.kn em{font-style:normal;font-weight:500;font-size:12px}.kn.co{background:#a9d6c5}.kn.hoc{background:var(--kem);border-color:var(--do)}.kn.thieu{background:var(--kem)}.kn.dong{background:#e5d8b6}.kn.dong img,.kn.thieu img{filter:grayscale(.8);opacity:.6}.kn[aria-pressed=true]{outline:4px solid var(--vang);outline-offset:1px}
-@media(max-width:600px){.bacK.re{flex-direction:column}.kn{font-size:12px}.cay{gap:5px}.nhanhK{padding:7px 4px}}
+.kn{display:grid;justify-items:center;align-content:start;gap:1px;padding:5px 3px;border-width:2.5px;font-size:13px;width:100%;max-width:104px;line-height:1.05;box-shadow:none}.kn img{width:46px;height:46px;object-fit:contain}.kn em{font-style:normal;font-weight:500;font-size:13px}.kn.co{background:#a9d6c5}.kn.hoc{background:var(--kem);border-color:var(--do)}.kn.thieu{background:var(--kem)}.kn.dong{background:#e5d8b6}.kn.dong img,.kn.thieu img{filter:grayscale(.8);opacity:.6}.kn[aria-pressed=true]{outline:4px solid var(--vang);outline-offset:1px}
+@media(max-width:600px){.bacK.re{flex-direction:column}.kn{font-size:13px}.cay{gap:5px}.nhanhK{padding:7px 4px}}
 .mangK span{display:flex;align-items:center;gap:5px;font-weight:700}.mangK img{width:40px;height:40px;object-fit:contain}#the .mangK{margin-top:4px}.moi img{width:88px;height:88px;object-fit:contain;flex:none}
 #soTay .qu:disabled canvas{filter:brightness(0) opacity(.45)}
 /* thẻ đọc */
@@ -98,6 +104,10 @@ body.danh{overflow:hidden}
 #moQ{min-height:3em;margin-top:8px;font-weight:700}
 .moi{display:flex;gap:12px;align-items:center;background:#d8ebe0;border-radius:14px;padding:8px 14px;margin-top:12px}.moi canvas{width:88px;height:88px;flex:none}.moi b{font-size:21px;font-weight:800;display:block;line-height:1.1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* thẻ thông tin khi cầm điện thoại ngang: cây kỹ năng nằm cạnh phần mô tả, chữ gọn lại để thấy nhiều hơn */
+@media(orientation:landscape) and (max-height:520px){#phu{padding-top:6px;padding-bottom:6px}#the{padding:10px 14px;border-width:3px;max-width:760px}#the h2{font-size:25px;margin-bottom:2px}#the h3{font-size:17px;margin:8px 0 4px}#the .hang.cuoi{bottom:-6px;margin:6px -14px -10px;padding:6px 14px 8px}
+ #cayKN{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;grid-template-rows:auto auto 1fr}#cayKN .cay{grid-column:2;grid-row:1/4}#cayKN .khungK{flex-direction:column;align-items:flex-start;gap:4px;margin:6px 0;align-self:start;position:sticky;top:0}#cayKN .khungK>img{width:52px;height:52px}
+ #cayKN .bacK.re{flex-direction:column}#cayKN .kn{max-width:none}#cayKN .kn img{width:38px;height:38px}#cayKN .khungK span{font-size:14px}}
 </style></head><body>
 <div id="tai"><picture><source media="(orientation:portrait)" srcset="hinh/tai.webp"><img alt="" src="hinh/bia.webp"></picture><b>Ý chí Việt Nam</b><div><em>Đang gọi quân…</em><i><img alt="" src="hinh/nhu-chay.webp"></i></div></div>
 <section class="man on" id="mo"><div id="bia"><img src="hinh/bia.webp" alt="Voi chiến và quân ta xông trận"><div><h1>Ý chí Việt Nam</h1><p class="lead" style="text-shadow:0 0 4px #fffaf0,0 0 4px #fffaf0,0 0 6px #fffaf0;font-weight:600">Nhường đất để nhử giặc, rồi đánh úp từ hai bên.</p></div></div>
@@ -106,10 +116,10 @@ body.danh{overflow:hidden}
  <h2>Năm thời kì giữ nước</h2>
  <div class="bando"><div><div id="bd"></div><div class="chugiai"><span><i style="background:#5fae97"></i>Đã giữ được</span><span><i style="background:#ee8a74"></i>Giặc đang chiếm</span><span><i style="background:#fbf3df"></i>Chưa tới</span><span>Vùng vẽ giãn ra cho dễ bấm.</span></div></div><div id="thoi"></div></div><button id="moHet">Mở hết các màn để xem trước</button></div></section>
 <section class="man" id="choi">
- <div class="lua" id="lua"><canvas></canvas><span id="sLua" aria-label="Lúa"></span></div><div id="tien"></div><button id="trong" aria-label="Đánh trống tổng phản công"><canvas></canvas></button><div id="nut"><button id="nhanh" aria-label="Tốc độ">x1</button><button id="dung" aria-label="Tạm dừng"></button></div>
+ <div class="lua" id="lua"><img alt="" src="hinh/thung.webp"><span id="sLua" aria-label="Lúa"></span></div><div id="tien"></div><div id="nut"><button id="nhanh" aria-label="Tốc độ">x1</button><button id="dung" aria-label="Tạm dừng"></button></div>
  <div id="thap"></div>
  <div id="san"><canvas id="ban" tabindex="0" role="application" aria-label="Bãi chiến trường. Phím số để chọn quân, mũi tên để chọn ô, Enter để đặt"></canvas><div id="bao" role="status"></div><div id="chieu" aria-hidden="true"></div></div>
- <p id="tip" aria-live="polite"></p><div id="kn"></div>
+ <div id="duoi"><button id="do" aria-label="Dỡ quân"><img alt="" src="hinh/xeng.webp"></button><p id="tip" aria-live="polite"></p><div id="kn"></div><button id="trong" aria-label="Đánh trống tổng phản công"><canvas></canvas></button></div>
 </section>
 <div id="phu" role="dialog" aria-modal="true"><div id="the"></div></div>
 <script>
