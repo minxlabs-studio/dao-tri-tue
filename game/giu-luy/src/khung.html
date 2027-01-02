@@ -50,6 +50,15 @@ canvas{display:block}.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:cent
  .duoi{grid-row:2;grid-column:1;border-top:0;border-right:4px solid var(--muc);overflow:auto;padding:8px;display:flex;flex-direction:column}#san{grid-row:2;grid-column:2}
  #thap{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qu{max-width:none}#do{min-height:46px;grid-column:1/3;display:flex;justify-content:center;gap:8px;font-size:16px}#do svg{width:24px}#tip{order:2;margin:10px 4px 0}}
 @media(orientation:landscape) and (min-width:560px) and (max-height:480px){#bao{top:3px;padding:2px 10px;font-size:14px;line-height:1.15}#bao b{font-size:16px}#bao canvas{width:36px;height:36px}.dau{padding:3px 8px}.dau button{min-height:40px}.duoi{padding:5px}#thap{gap:5px 5px}.qu{min-height:0;padding:0 2px 1px;grid-template-columns:38px 1fr;column-gap:2px;align-items:center}.qu canvas{width:38px;height:44px;grid-row:1/3}.qu span{min-height:0;font-size:13px}.qu b{font-size:15px}#do{min-height:40px}#tip{font-size:14px;line-height:1.2;margin-top:6px}}
+/* trống tổng phản công, tướng ra lệnh */
+#trong{position:relative;width:50px;height:50px;min-height:50px!important;padding:0;border-radius:50%;background:conic-gradient(var(--do) calc(var(--k,0)*1%),#0b1538 0);flex:none;overflow:visible}#trong canvas{width:36px;height:36px;border-radius:50%;background:var(--dam);filter:grayscale(.7)}
+#trong.day{background:var(--vang);animation:trong .5s infinite alternate}#trong.day canvas{filter:none}@keyframes trong{to{transform:scale(1.07);box-shadow:0 0 0 4px #ffd23f88}}
+#chieu{position:absolute;inset:0;display:none;pointer-events:none;overflow:hidden;background:#0b153899;z-index:2}#chieu.on{display:block}
+#chieu>div{position:absolute;left:0;right:0;top:50%;height:min(56%,270px);transform:translateY(-50%);background:linear-gradient(100deg,#e23b2e 0 46%,#b3241b 46% 100%);border:solid var(--muc);border-width:5px 0;display:flex;align-items:flex-end;animation:dai .18s ease-out}
+#chieu img{height:112%;flex:none;margin-left:3%;animation:tuong .3s cubic-bezier(.2,1.5,.5,1)}#chieu p{align-self:center;padding:0 10px;font-weight:700;line-height:1.2;animation:tuong .3s reverse}#chieu b{display:block;font-size:clamp(27px,8vw,46px);font-weight:800;line-height:1;color:var(--vang);margin:3px 0 6px}
+@keyframes dai{from{transform:translateY(-50%) scaleY(.05)}}@keyframes tuong{from{transform:translateX(-70%)}}#chieu p{animation:chuv .3s}@keyframes chuv{from{transform:translateX(60%);opacity:0}}
+.huy{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:15px}.huy svg{width:22px;height:22px;flex:none}
+#soTay .qu:disabled canvas{filter:brightness(0) opacity(.45)}
 /* thẻ đọc */
 #phu{position:fixed;inset:0;background:#0b1538cc;display:none;overflow:auto;padding:14px;z-index:5}#phu.on{display:grid}
 #the{background:var(--kem);color:var(--muc);border:4px solid var(--muc);border-radius:22px;padding:18px;max-width:620px;width:100%;margin:auto;box-shadow:0 7px 0 var(--muc)}
@@ -65,12 +74,12 @@ canvas{display:block}.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:cent
 <div id="tai"><b>Giữ lũy nước Việt</b><i></i></div>
 <section class="man on" id="mo"><canvas id="tranh" role="img" aria-label="Lính nỏ đứng sau lũy tre, giặc đi thẳng tới theo từng hàng"></canvas>
  <div class="trong"><h1>Giữ lũy nước Việt</h1>
- <p class="lead">Trồng ruộng lấy lúa, dùng lúa gọi quân, chặn giặc trên từng hàng. Thắng mỗi trận được thêm một loại quân mới.</p>
- <div class="hang" id="muc" role="group" aria-label="Chọn mức chơi"></div>
+ <p class="lead">Muốn thắng, đôi khi phải nhường đất cho giặc. Cho quân lùi lại để nhử, rồi đánh úp từ hai bên.</p>
+ <div class="hang" id="muc" role="group" aria-label="Chọn mức chơi"></div><button id="mSo" style="margin-top:12px">Sổ tay quân và giặc</button>
  <h2>11 trận</h2><p style="margin:-6px 0 12px">Thắng trận này thì mở trận sau.</p><div class="ds" id="ds"></div><button id="moHet">Mở hết các trận để xem trước</button></div></section>
 <section class="man" id="choi">
- <div class="dau"><div class="lua" id="lua"><canvas></canvas><span id="sLua" aria-label="Lúa"></span></div><div id="tien"></div><button id="nhanh" aria-label="Tốc độ">x1</button><button id="dung" aria-label="Tạm dừng"></button></div>
- <div id="san"><canvas id="ban" tabindex="0" role="application" aria-label="Bãi chiến trường. Phím số để chọn quân, mũi tên để chọn ô, Enter để đặt"></canvas><div id="bao" role="status"></div></div>
+ <div class="dau"><div class="lua" id="lua"><canvas></canvas><span id="sLua" aria-label="Lúa"></span></div><div id="tien"></div><button id="trong" aria-label="Đánh trống tổng phản công"><canvas></canvas></button><button id="nhanh" aria-label="Tốc độ">x1</button><button id="dung" aria-label="Tạm dừng"></button></div>
+ <div id="san"><canvas id="ban" tabindex="0" role="application" aria-label="Bãi chiến trường. Phím số để chọn quân, mũi tên để chọn ô, Enter để đặt"></canvas><div id="bao" role="status"></div><div id="chieu" aria-hidden="true"></div></div>
  <div class="duoi"><p id="tip" aria-live="polite"></p><div id="thap"></div></div>
 </section>
 <div id="phu" role="dialog" aria-modal="true"><div id="the"></div></div>
