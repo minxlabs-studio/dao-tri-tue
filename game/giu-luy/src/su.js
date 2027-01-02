@@ -24,8 +24,13 @@ const CHIEU={
  lang:['Đá lăn','Đá lăn từ vách núi, quật ngã cả hàng.','Nghĩa quân Lam Sơn','lang'],
  rachgam:['Pháo hai bờ','Đại bác mai phục nã xuống đám đông nhất.','Nguyễn Huệ','ngochoi'],
  ngochoi:['Hỏa hổ','Ống phun lửa quét sạch mọi hàng.','Vua Quang Trung','ngochoi'],
+ danang:['Đại bác trên lũy','Súng trên lũy nã xuống đám đông nhất.','Nguyễn Tri Phương','danang'],
+ caugiay:['Phục binh Cầu Giấy','Quân mai phục đánh vào sau lưng giặc.','Hoàng Tá Viêm','caugiay'],
  votan:['Voi trận','Voi xông lên trên mọi hàng.','Hai Bà Trưng','langbac']};
 const chieuCua=t=>CHIEU[t.votan?'votan':t.id];
 const MO_RIENG={loa:['An Dương Vương dựng nước Âu Lạc và xây thành Cổ Loa, lũy đất cuộn nhiều vòng như vỏ ốc.','Theo truyền thuyết, tướng Cao Lỗ chế ra chiếc nỏ bắn được nhiều mũi tên. Quân Triệu Đà kéo đến. Hãy giữ lấy lũy!'],
  votan:['Giặc kéo tới không dứt, mỗi đợt một đông.','Giữ được bao nhiêu đợt?']};
-const THOI_LOI={loa:0,langbac:0,datrach:0,bd938:1,nguyet:1,dbd1258:1,hamtu:1,bd1288:1,lang:2,rachgam:3,ngochoi:3};
+const THOI_LOI={loa:0,langbac:0,datrach:0,bd938:1,nguyet:1,dbd1258:1,hamtu:1,bd1288:1,lang:2,rachgam:3,ngochoi:3,danang:3,caugiay:3};
+
+// lính Pháp dùng chung luật với giặc đời trước, chỉ khác tên
+const TEN_PHAP={bo:'Lính bộ Pháp',khien:'Lính đẩy ván che',ky:'Kị binh Pháp',thang:'Lính vác thang',giap:'Lính công binh',cung:'Lính bắn súng',co:'Lính cầm cờ',xe:'Đại bác Pháp',tuong:'Chỉ huy Pháp',tien:'Lính xung kích'};

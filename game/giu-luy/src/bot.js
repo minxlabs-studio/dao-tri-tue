@@ -1,13 +1,16 @@
 // node bot.js [trận i] : máy chơi thử. tot: biết chơi, vung: đặt bừa
-const fs=require('fs');const L=new Function(fs.readFileSync(__dirname+'/luat.js','utf8')+';return{TRAN,VO_TAN,QUAN,GIAC,vanMoi,buoc,datQuan,duocDat,taiO,nhatLua,KHO_MO,HANG,COT,saoDat,MUC,rut,xetRut,banPhuc,danhTrong}')();
-if(process.env.HS)for(const t of L.TRAN)t.tang*=+process.env.HS;
-const moDen=i=>['ruong','no',i>0&&'nhu',...L.TRAN.slice(0,i).map(t=>t.mo)].filter(Boolean);
-function chonThe(t,mo){const co=new Set(t.loai.map(l=>l[0])),nuoc=t.nuoc.length/t.hang.length;const d=['ruong',mo.includes('lien')?'lien':0,'no','luy',mo.includes('da')&&!nuoc?'da':0,mo.includes('rom')&&co.has('xe')?'rom':'duoc',co.has('ky')?'giao':0,'nhu','chong','da','luoi','trong','voi'];return[...new Set(d.filter(k=>k&&mo.includes(k)))].slice(0,6)}
-function choi(i,muc,kieu){const t=i<0?L.VO_TAN:L.TRAN[i],G=L.vanMoi(t,muc,chonThe(t,moDen(i<0?99:i)));let n=0;
+const fs=require('fs');const L=new Function(fs.readFileSync(__dirname+'/luat.js','utf8')+';return{MAN,KN,hocDuoc,dungKN,VO_TAN,QUAN,GIAC,vanMoi,buoc,datQuan,duocDat,taiO,nhatLua,KHO_MO,HANG,COT,saoDat,MUC,rut,xetRut,banPhuc,danhTrong}')();
+if(process.env.HS)for(const t of L.MAN)t.tang*=+process.env.HS;
+const moDen=i=>['no',...L.MAN.slice(0,i).map(t=>t.mo)].filter(Boolean);
+// kỹ năng học được tới màn i: mỗi màn hai sao, mỗi trận xong thêm hai điểm
+const hoc=i=>{if(i<4)return{co:[],mang:[]};let d=i*2+Math.floor(i/3)*2;const co=[];for(const k of['muaten','khoimu','tenlua','khoicay','boithu','ruongtot','voixung','muisat','dunglu','luychac'])if(d>=L.KN[k].gia&&L.hocDuoc(co,k)){co.push(k);d-=L.KN[k].gia}return{co,mang:co.filter(k=>L.KN[k].hoi).slice(0,i>=18?3:2)}};
+function chonThe(t,mo){const co=new Set(t.loai.map(l=>l[0])),nuoc=t.nuoc.length/t.hang.length;const d=['ruong',mo.includes('lien')?'lien':0,'no','luy',mo.includes('da')&&!nuoc?'da':0,mo.includes('rom')&&co.has('xe')?'rom':'duoc',co.has('ky')?'giao':0,'nhu','phao','chong','da','luoi','trong','voi'];return[...new Set(d.filter(k=>k&&mo.includes(k)))].slice(0,6)}
+function choi(i,muc,kieu){const t=i<0?L.VO_TAN:L.MAN[i],G=L.vanMoi(t,muc,chonThe(t,moDen(i<0?99:i)),kieu==='cham'||process.env.KHONGKN?undefined:hoc(i<0?39:i));let n=0;
  const dat=(k,x,y)=>{const j=G.the.findIndex(c=>c.k===k);return j>=0&&!!L.datQuan(G,j,x,y)},dem=(k,y)=>G.quan.filter(q=>q.k===k&&(y==null||q.y===y)).length;
  while(!G.het&&G.gio<1500){L.buoc(G,1/30);if(++n%(kieu==='cham'?60:18))continue; // nghĩ 0,6 giây một lần
   for(const b of G.bo)if(b.t>(kieu==='cham'?4:1.2))L.nhatLua(G,b);
-  if(kieu!=='khong'&&kieu!=='vung'){L.danhTrong(G);if(Math.random()<(kieu==='cham'?.15:.7))for(const q of G.quan)if(L.xetRut(G,q)==='duoc'&&L.banPhuc(G,q.x0,q.y,q).length){const e=G.giac.filter(e=>e.y===q.y).reduce((m,e)=>Math.min(m,e.x),9);if(e-q.x0<1.3){L.rut(G,q.x0,q.y);break}}}
+  if(kieu!=='khong'&&kieu!=='vung'){if(i<0||i>=5)L.danhTrong(G);if((i<0||i>=3)&&Math.random()<(kieu==='cham'?.15:.7))for(const q of G.quan)if(L.xetRut(G,q)==='duoc'&&L.banPhuc(G,q.x0,q.y,q).length){const e=G.giac.filter(e=>e.y===q.y).reduce((m,e)=>Math.min(m,e.x),9);if(e-q.x0<1.3){L.rut(G,q.x0,q.y);break}}}
+  if(kieu!=='vung')for(let z=0;z<G.kn.length;z++){const c=G.kn[z];if(c.cho>0)continue;if(c.k==='boithu'){L.dungKN(G,z);continue}let b=null,m=0;for(const e of G.giac){if(e.x>6.9)continue;const n=G.giac.filter(u=>Math.abs(u.y-e.y)<=1&&Math.abs(u.x-e.x)<1.5).length+(4-e.x)*.4;if(n>m){m=n;b=e}}if(b&&m>=3)L.dungKN(G,z,Math.max(0,Math.min(6,Math.round(b.x-(c.k==='dunglu'?1:0)))),b.y)}
   if(kieu==='vung'){if(Math.random()<.3&&G.the.length){const j=Math.floor(Math.random()*G.the.length);L.datQuan(G,j,Math.floor(Math.random()*7),t.hang[Math.floor(Math.random()*t.hang.length)])}continue}
   const ngNhan=y=>G.giac.filter(e=>e.y===y).reduce((s,e)=>s+(e.hp+e.khien)*(1.6-e.x/9),0),suc=y=>dem('no',y)+dem('luoi',y)+dem('lien',y)*2+dem('da',y)*3+dem('giao',y)*2;
   const hg=[...t.hang].sort((a,b)=>(ngNhan(b)/(suc(b)*220+120))-(ngNhan(a)/(suc(a)*220+120))),y=hg[0],nguy=ngNhan(y)>suc(y)*260+60,gan=G.giac.filter(e=>e.y===y).reduce((m,e)=>Math.min(m,e.x),9);
@@ -20,7 +23,7 @@ function choi(i,muc,kieu){const t=i<0?L.VO_TAN:L.TRAN[i],G=L.vanMoi(t,muc,chonTh
   if(nguy||G.lua>300||t.bang){const d=dem('da',y)<2&&G.lua>=250?['da']:[];if(o([...d,...(dem('no',y)+dem('lien',y)?['lien']:[]),'no','lien','luoi'],[2,1,3,0],y))continue}
   if(G.lua>150){for(const y of hg)if(!dem('nhu',y)&&!dem('giao',y)&&ngNhan(y)&&dat('nhu',4,y))break}
   if(G.lua>225){if(G.the.some(c=>c.k==='duoc'))for(const y of hg)if(dem('no',y)+dem('lien',y)>1&&!dem('duoc',y)&&dat('duoc',4,y))break;for(const y of hg)if(!dem('luy',y)&&dat('luy',5,y))break;for(const y of hg)if(dat('giao',4,y)||dat('chong',6,y))break}
-  if(t.bang||G.lua>350)for(const y of hg)if(dat('voi',2,y)||dat('trong',3,y)||o(['lien','da','no','luoi'],[2,3,1],y)||dat('luy',5,y)||dat('giao',4,y)||dat('chong',5,y))break}
+  if(t.bang||G.lua>350)for(const y of hg)if(dat('voi',2,y)||dat('trong',3,y)||o(['phao','lien','da','no','luoi'],[2,3,1],y)||dat('luy',5,y)||dat('giao',4,y)||dat('chong',5,y))break}
  return{th:G.het==='thang',sao:G.het==='thang'?L.saoDat(G):0,dot:G.dot,gio:G.gio,ke:G.trungKe}}
-if(require.main===module){const ds=process.argv[2]?process.argv[2].split(',').map(Number):L.TRAN.map((_,i)=>i).concat(-1);for(const i of ds){const r=[];for(const[m,k,n]of[['de','tot',6],['vua','tot',16],['vua','khong',16],['kho','tot',10],['de','cham',8],['vua','cham',10]]){const a=Array.from({length:n},()=>choi(i,m,k));r.push(`${m}/${k} ${Math.round(a.filter(x=>x.th).length/n*100)}% sao ${(a.reduce((s,x)=>s+x.sao,0)/n).toFixed(1)} nhử ${(a.reduce((s,x)=>s+x.ke,0)/n).toFixed(1)} ${Math.round(a.reduce((s,x)=>s+x.gio,0)/n)}s`)}console.log((i<0?'vô tận':L.TRAN[i].id).padEnd(9),r.join(' | '))}}
+if(require.main===module){const ds=process.argv[2]?process.argv[2].split(',').map(Number):L.MAN.map((_,i)=>i).concat(-1),[m0]=[+process.env.N||1];for(const i of ds){const r=[];for(const[m,k,n]of[['de','cham',8],['vua','cham',10],['vua','tot',12],['kho','tot',8]]){const a=Array.from({length:Math.ceil(n*m0)},()=>choi(i,m,k)),l=a.length;r.push(`${m}/${k} ${String(Math.round(a.filter(x=>x.th).length/l*100)).padStart(3)}% sao ${(a.reduce((s,x)=>s+x.sao,0)/l).toFixed(1)} ${Math.round(a.reduce((s,x)=>s+x.gio,0)/l)}s`)}console.log((i<0?'vô tận':`${L.MAN[i].tran+1}-${L.MAN[i].chang+1}`).padEnd(7),r.join(' | '))}}
 module.exports={L,choi};
