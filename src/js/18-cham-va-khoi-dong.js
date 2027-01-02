@@ -72,7 +72,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)retu
    const a=Math.random()*6.28,r=26+Math.random()*26;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),720)}},{passive:true,capture:true});
 // self-update: if the server has a newer version than this page, reload once (only on a menu screen, never mid-game)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(GATE&&e.target.closest&&e.target.closest('#stage,#hqo')&&!e.target.closest('#earBtn')){e.stopImmediatePropagation();if(ev==='click')e.preventDefault()}},true));
-const VER=106;
+const VER=107;
 /* ghi lại chỗ đang chơi và lỗi gần nhất, để biết game dừng ở đâu nếu bị văng */
 function crumb(k,v){try{const d=JSON.parse(localStorage.getItem('min-dbg')||'{}');if(k==='step'){d.step=v;d.t=Date.now();d.live=1}else if(k==='exit'){d.live=0}else if(k==='err'){(d.err=d.err||[]).push(v);d.err=d.err.slice(-4)}localStorage.setItem('min-dbg',JSON.stringify(d))}catch(e){}}
 addEventListener('error',e=>crumb('err',VER+' '+String(e.message).slice(0,90)+' @'+(e.lineno||0)));addEventListener('unhandledrejection',e=>crumb('err',VER+' P '+String(e.reason&&e.reason.message||e.reason).slice(0,90)));

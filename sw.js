@@ -1,5 +1,5 @@
 // Offline support: the game shell is cached on install; Google Fonts are cached the first time they load.
-const CACHE='daotritue-v106';
+const CACHE='daotritue-v107';
 // Voice clips never change under the same name, so they keep their own cache across versions.
 const VOICE='daotritue-giong-1';
 // The page is stored as './' only: Cloudflare redirects index.html to ./, and a redirected copy can't be shown offline.

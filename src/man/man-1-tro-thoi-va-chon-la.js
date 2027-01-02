@@ -105,9 +105,19 @@ if(DE3){
  G.help=function(){if(this.ph!==0||!this.big)return help0.call(this);if(this.lock)return;const t=this.target();if(t){t.classList.remove('hintp');void t.offsetWidth;t.classList.add('hintp')}speak('Bé tìm lá to hơn nhé!')};
  G.target=function(){if(this.ph!==0||!this.big)return target0.call(this);return this.lock?null:document.querySelector(`.glf[data-g="${this.lv.findIndex(o=>o.ok)}"]`)};
 }
+const MSV=k=>{const T=(x,y,r)=>`<rect x="${x-2}" y="${y}" width="4" height="${r*.9}" fill="#8a5a33" stroke="#3b2a1e" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f9b4a" stroke="#3b2a1e" stroke-width="1.8"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.35}" fill="#6fce6a"/>`,
+ trees=T(11,62,12)+T(90,70,13)+T(10,112,15)+T(91,118,15)+T(14,148,13)+T(87,150,14),
+ P=(w)=>`<path d="M28 160 L72 160 L${50+w} 44 L${50-w} 44 Z" fill="#ecc78c" stroke="#3b2a1e" stroke-width="2.4" stroke-linejoin="round"/>`,
+ hut=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><rect x="-10" y="0" width="20" height="14" fill="#c98f52" stroke="#3b2a1e" stroke-width="1.8"/><path d="M-14 1 L0 -13 L14 1 Z" fill="#e0a33a" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><rect x="-3" y="5" width="6" height="9" fill="#5b3b22"/></g>`,
+ bg=`<rect width="100" height="160" fill="#a5d983"/><rect width="100" height="44" fill="#cdeeff"/><ellipse cx="25" cy="46" rx="40" ry="10" fill="#7cc35f" stroke="#3b2a1e" stroke-width="1.6"/><ellipse cx="80" cy="46" rx="38" ry="9" fill="#6fb655" stroke="#3b2a1e" stroke-width="1.6"/>`;
+ let m='';
+ if(k==='ok')m=P(5)+`<circle cx="80" cy="16" r="8" fill="#ffd34d" stroke="#3b2a1e" stroke-width="1.8"/>`+hut(50,30,.9)+`<circle cx="36" cy="138" r="3" fill="#ff7aa8" stroke="#3b2a1e" stroke-width="1"/><circle cx="66" cy="124" r="3" fill="#ffd34d" stroke="#3b2a1e" stroke-width="1"/>`;
+ else if(k==='tree')m=P(5)+`<g><rect x="20" y="88" width="60" height="16" rx="8" fill="#a8703d" stroke="#3b2a1e" stroke-width="2.2"/><ellipse cx="21" cy="96" rx="4.5" ry="8" fill="#d9a066" stroke="#3b2a1e" stroke-width="1.6"/><path d="M60 89 l4 6 M40 103 l-3 -5" stroke="#3b2a1e" stroke-width="1.4"/><circle cx="82" cy="90" r="7" fill="#3f9b4a" stroke="#3b2a1e" stroke-width="1.8"/><circle cx="76" cy="84" r="5" fill="#6fce6a" stroke="#3b2a1e" stroke-width="1.4"/></g>`;
+ else m=`<path d="M50 160 C96 138 96 112 50 101 C6 90 6 68 46 58 C66 53 56 46 52 43" fill="none" stroke="#3b2a1e" stroke-width="19" stroke-linecap="round"/><path d="M50 160 C96 138 96 112 50 101 C6 90 6 68 46 58 C66 53 56 46 52 43" fill="none" stroke="#ecc78c" stroke-width="14" stroke-linecap="round"/>`+hut(52,33,.38)+`<circle cx="84" cy="18" r="7" fill="#ffd34d" stroke="#3b2a1e" stroke-width="1.6"/>`;
+ return `<svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${trees}${m}</svg>`};
 A.mist={title:'Thổi tan sương',rounds:1,own:1,
  start(){this.w=0;this.lock=false;this.k=0;const L=shuffle([['tree','🌳','cây đổ chắn lối','Cây đổ chắn mất lối này rồi!'],['long','〰️','lối vòng rất xa','Lối này vòng xa quá, Min mệt rồi!'],['ok','⬆️','lối thẳng và sạch',null]]);this.L=L;this.fog=[0,1,2];
-  $('stage').innerHTML=`<div class="ms">${L.map((x,i)=>`<button class="ml" data-g="${i}" aria-label="${x[2]}"><span class="mlc clue">${x[1]}${x[0]==='tree'?'<em>🪵</em>':''}</span><i class="fog" id="fg${i}">🌫️</i></button>`).join('')}</div>`;
+  $('stage').innerHTML=`<div class="ms">${L.map((x,i)=>`<button class="ml" data-g="${i}" aria-label="${x[2]}"><span class="mlc clue">${MSV(x[0])}</span><i class="fog" id="fg${i}">🌫️</i></button>`).join('')}</div>`;
   mood('idle');talk('Trên đường về làng, sương mù phủ kín rừng! Bé thổi nhẹ cho sương tan, nhớ cách xa điện thoại một gang tay nhé!',()=>{
    BLOW.run({need:3,host:document.querySelector('.ms'),blow:n=>{const i=this.fog.shift();const f=$('fg'+i);f&&f.classList.add('gone');note(500+n*100,.2);this.k=n},tick:()=>{},done:()=>{this.fog=[];this.ask()}})},'Thổi tan sương!')},
  ask(){this.fog=[];talk('Thấy hết các lối rồi! Bé chọn lối vừa ngắn vừa an toàn nhé!',null,'Chọn lối vừa ngắn vừa an toàn')},

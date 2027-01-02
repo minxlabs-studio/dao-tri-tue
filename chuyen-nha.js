@@ -1,8 +1,8 @@
-// Chuyển link game từ GitHub sang Cloudflare mà giữ tiến độ của bé. Cả Mèo Min và Bày trận sử Việt cùng dùng file này.
+// Chuyển link game từ GitHub sang Cloudflare mà giữ tiến độ của bé. Mọi game trong repo cùng dùng file này.
 // Ở link cũ: gói tiến độ vào sau dấu # (phần này không gửi lên máy chủ nào) rồi mở link mới. Ở link mới: cất tiến độ vào máy.
 (function(){
   var NHA_MOI=''; // ví dụ 'https://game.minxlabs.studio/'. Để trống thì link cũ vẫn chạy như thường
-  var KHOA=/^(daotritue-(meo|be)-v1|baytran2-[a-z]+)$/;
+  var KHOA=/^(daotritue-(meo|be)-v1|baytran2-[a-z]+|giuluy-[a-z]+)$/;
   try{
     if(location.hostname==='minxlabs-studio.github.io'){
       if(!NHA_MOI)return;
