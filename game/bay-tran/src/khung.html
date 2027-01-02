@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Bày trận sử Việt</title>
+<meta name="claude:search" content="Game nhập vai chiến thuật theo lượt (tactical RPG) bằng tiếng Việt về lịch sử Việt Nam. Người chơi điều khiển Ngô Quyền và các tướng có chỉ số, lên cấp, khắc vũ khí, tận dụng địa hình và thủy triều qua hai chương: Đại La và Bạch Đằng năm 938. Có phần giới thiệu, bản đồ đường hành quân và sơ đồ chiến trường. Hình nét dày, màu đỏ sơn mài, có lời thoại nhân vật và cảnh giao đấu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--son:#b3261a;--dam:#3a0f0b;--song:#17706d;--vang:#f5b93a;--vo:#fdf1d8;--muc:#2b120c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--son);color:var(--muc);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.so{font-family:Lalezar,"Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.08;margin:0}p{margin:0}svg{display:block}
+button{font:700 16px/1.2 "Be Vietnam Pro",sans-serif;color:var(--muc);background:var(--vo);border:3px solid var(--muc);border-radius:14px;min-height:46px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 0 var(--muc);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--muc)}button.chinh{background:var(--vang)}button:disabled{opacity:.45}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.man{display:none;min-height:100%}.man.on{display:block}.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.trong{max-width:1040px;margin:auto;padding:20px 18px 40px}
+#mo .tranh{height:min(50vh,430px);overflow:hidden;border-bottom:4px solid var(--muc)}#mo .tranh svg{width:100%;height:100%}
+#mo h1{font-size:clamp(40px,9vw,64px);color:var(--vo)}#mo .lead,#moTa{color:var(--vo);max-width:60ch;margin:6px 0 14px}#mo h2{color:var(--vo);font-size:28px;margin:30px 0 12px}
+.muc button{flex:1 1 90px}.muc button[aria-pressed=true]{background:var(--song);color:#fff}#moTa{margin-top:12px;min-height:3em}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.luoi li{background:var(--dam);color:var(--vo);border:3px solid var(--muc);border-radius:16px;padding:10px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}.luoi svg{width:72px;border-radius:10px}.luoi span{font-size:14px;line-height:1.4;display:block}.luoi .so{font-size:30px;color:var(--vang)}
+/* lời thoại */
+#thoai.on{display:grid;height:100%;grid-template-rows:minmax(0,1fr) auto}
+#canhT{position:relative;overflow:hidden;background:#d8401f;border-bottom:4px solid var(--muc)}#canhT>.nen{position:absolute;inset:0}#canhT>.nen svg{width:100%;height:100%}
+#canhT .mat{position:absolute;bottom:0;width:min(62%,330px);transition:transform .25s,filter .25s}#canhT .mat svg{width:100%;overflow:visible}#canhT .trai{left:0}#canhT .phai{right:0}#canhT .phai svg{transform:scaleX(-1)}#canhT .im{filter:brightness(.5);transform:translateY(6%) scale(.92)}
+#loi{background:var(--vo);padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));min-height:190px;display:grid;grid-template-rows:auto 1fr auto;gap:6px}#loi h3{font-size:25px;color:var(--son)}#loi p{max-width:64ch;font-size:17px}
+/* bản đồ, sơ đồ */
+#bando.on{display:grid;height:100%;grid-template-rows:minmax(0,1fr) auto}#veBd{overflow:hidden;border-bottom:4px solid var(--muc);background:#2f8f8a}#veBd svg{width:100%;height:100%}
+.ten{font-family:Lalezar,sans-serif;fill:#2b120c;stroke:#fdf1d8;paint-order:stroke;stroke-linejoin:round}.nay{font-family:"Be Vietnam Pro",sans-serif;font-weight:600;fill:#2b120c;stroke:#fdf1d8;paint-order:stroke;stroke-linejoin:round}
+.mui{stroke-dasharray:1;animation:mui 1.8s .5s both}@keyframes mui{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.doi{background:var(--vo);padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px))}.doi h3{font-size:25px;color:var(--son);margin-bottom:4px}.doi p{max-width:64ch}.doi .hang{margin-top:12px;gap:8px}#bando .doi{min-height:200px}#bando .doi button{padding:8px 12px}
+#sodo.on{display:grid;grid-template-rows:auto 1fr;min-height:100%}#sdVe{background:#57803a;border-bottom:4px solid var(--muc)}#sdVe svg{width:100%;height:min(45vh,520px)}.sosd{font-family:Lalezar,sans-serif;fill:#fff}#sdDs{margin:8px 0 0;padding-left:24px;font-size:15px;line-height:1.45}#sdDs li::marker{font-weight:700;color:var(--son)}
+.dong{list-style:none;margin:0;padding:0}.dong li{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:baseline;padding:7px 0;border-bottom:2px solid #e6cd97}.dong .so{font-size:27px;color:var(--son)}
+.khac{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}.khac li{flex:1 1 140px;display:flex;align-items:center;gap:8px;background:#f3dba6;border-radius:12px;padding:8px}.khac svg{width:26px;height:50px}
+@media(min-width:820px) and (min-height:480px),(orientation:landscape) and (min-width:640px){#sodo.on{grid-template-columns:minmax(0,1fr) minmax(290px,400px);grid-template-rows:minmax(0,1fr);height:100%}#sdVe{border:0;border-right:4px solid var(--muc)}#sdVe svg{height:100%;max-height:100vh}#sodo .doi{overflow:auto}}
+@media(orientation:landscape) and (max-height:480px){#bando .doi{min-height:0}#bando.on{grid-template-columns:1fr 300px;grid-template-rows:1fr}}
+/* trận */
+#tran.on{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) auto}
+.dau{display:flex;gap:6px;align-items:center;background:var(--dam);color:var(--vo);padding:6px 8px}.dau>div{flex:1;font-size:13px;line-height:1.25}.dau b{font-size:15px}
+.dau button{min-height:44px;padding:4px 9px;font-size:13px;box-shadow:none;border-width:2px}.dau button[aria-pressed=true]{background:#ff8a70}
+.san{display:grid;place-items:center;overflow:hidden;height:100%;background:#57803a}#ban{width:100%;height:100%}
+.duoi{background:var(--vo);border-top:4px solid var(--muc);padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tt{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;font-size:14px;line-height:1.35}.tt svg{width:62px;border-radius:10px;border:3px solid var(--muc)}.tt h3{font-size:20px}
+.duoi .hang{gap:8px;flex-wrap:nowrap}.duoi .hang button{flex:1;padding:7px 6px;font-size:15px}
+.mau{height:9px;background:var(--muc);border-radius:5px;padding:2px;margin:3px 0}.mau i{display:block;height:100%;border-radius:3px;background:#57b04a;transition:width .3s}.mau.d i{background:#e0533d}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;line-height:1.35}.db>div{border:3px solid var(--muc);border-radius:12px;padding:5px 9px;background:#cfe3d9}.db>div+div{background:#f2c9bb}.db b{display:block}.db .s{font:22px/1 Lalezar,sans-serif}
+#ban .o{fill:transparent;cursor:pointer}#ban .dv{transition:transform .26s ease-out;pointer-events:none}#ban .di{fill:#3f9be8;fill-opacity:.42;stroke:#e9f6ff;stroke-width:2;pointer-events:none}#ban .tam{fill:#e8402a;fill-opacity:.36;pointer-events:none}#ban .ng{fill:#c2185b;fill-opacity:.3;pointer-events:none}
+#ban .chonv{fill:none;stroke:#fff3b0;stroke-width:7}#ban .nham{fill:none;stroke:#ff2e14;stroke-width:8}#ban .nham.hoi{stroke:#7be06a}
+.goi{animation:goi 1s infinite alternate}@keyframes goi{to{background:#ffe08a}}
+#bao{position:fixed;left:0;right:0;top:38%;background:var(--son);color:var(--vo);border-block:5px solid var(--muc);padding:12px 18px;text-align:center;transform:scaleY(0);transition:transform .2s;pointer-events:none;z-index:5}#bao.on{transform:none}#bao h3{font-size:34px}#bao.dich{background:#3f3a63}#bao.ta{background:var(--song)}
+/* giao đấu */
+#dau{position:fixed;inset:0;display:none;z-index:6;background:rgba(30,8,5,.72);place-items:center}#dau.on{display:grid}
+#dau .khung{width:min(100%,720px);border-block:5px solid var(--muc);background:linear-gradient(#f2a04a 0 62%,#6f9a43 62%)}#dau .khung.nuoc{background:linear-gradient(#f2a04a 0 62%,#17706d 62%)}
+#dau .hai{display:flex;justify-content:space-between;padding:26px 6% 8px;position:relative;overflow:hidden}#dau .hai svg{width:min(38vw,230px);overflow:visible}#dau .ben{position:relative}#dau .ben:last-child>svg{transform:scaleX(-1)}
+#dau .lao{animation:lao .36s}#dau .ben:last-child.lao{animation-name:lao2}@keyframes lao{45%{transform:translateX(38%)}}@keyframes lao2{45%{transform:translateX(-38%)}}
+#dau .rung{animation:rung .3s}@keyframes rung{25%{transform:translateX(-9px)}50%{transform:translateX(9px);filter:brightness(2)}75%{transform:translateX(-5px)}}#dau .ne{animation:ne .34s}@keyframes ne{50%{transform:translateY(-16%)}}#dau .guc{opacity:.15;transform:translateY(25%) rotate(14deg);transition:.35s}
+#dau .so3{position:absolute;top:-8px;left:0;right:0;text-align:center;font:44px/1 Lalezar,sans-serif;color:#fff;-webkit-text-stroke:8px var(--muc);paint-order:stroke;animation:len .6s forwards}@keyframes len{from{transform:translateY(20px)}}
+#dau .chu{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--dam);color:var(--vo);padding:8px 14px;font-size:14px}
+/* kết quả */
+.the{background:var(--vo);border:4px solid var(--muc);border-radius:22px;padding:20px;max-width:720px;margin:0 auto;box-shadow:0 7px 0 var(--muc)}.the h2{font-size:clamp(30px,6vw,40px);margin-bottom:8px}.the h3{font-size:24px;margin:18px 0 8px}.the .hang{margin-top:18px}
+.the .luoi li{background:#f3dba6;color:var(--muc)}.ss{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ss li{padding:10px 12px;background:#f3dba6;border-radius:12px}.nho{font-size:14px;margin-top:12px}.nho a{color:var(--son)}
+@media(min-width:820px) and (min-height:480px),(orientation:landscape) and (min-width:640px){#tran.on{grid-template-columns:minmax(0,1fr) minmax(280px,360px);grid-template-rows:auto 1fr}#tran .san{grid-row:1/3;grid-column:1}.duoi{border-top:0;border-left:4px solid var(--muc);padding:14px;justify-content:flex-start}.duoi .hang{flex-wrap:wrap}.duoi .hang button{flex:1 1 110px}}
+@media(orientation:landscape) and (max-height:480px){#loi{min-height:130px}#canhT .mat{width:30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<section class="man on" id="mo"><div class="tranh" id="tranhMo"></div><div class="trong">
+ <h1>Bày trận sử Việt</h1><p class="lead">Dẫn Ngô Quyền và các tướng qua từng trận đánh năm 938. Mỗi người một vũ khí, một thế mạnh, và lên cấp theo bạn sang chương sau.</p>
+ <div class="hang muc" id="muc" role="group" aria-label="Chọn mức chơi"></div><p id="moTa"></p><div class="hang" id="nutMo"></div><div class="hang" style="margin-top:10px"><button id="nGt">Giới thiệu và bản đồ</button></div>
+ <h2>Đội quân của bạn</h2><ul class="luoi" id="doiMo"></ul><h2>Các thời kì</h2><ul class="luoi" id="moc"></ul></div></section>
+<section class="man" id="thoai"><div id="canhT"></div><div id="loi"><h3 id="aiNoi"></h3><p id="cau" aria-live="polite"></p><div class="hang"><button class="chinh" id="tiepT">Tiếp</button><button id="docT">Đọc to</button><button id="boT">Bỏ qua</button></div></div></section>
+<section class="man" id="bando"><div id="veBd"></div><div class="doi"><h3 id="bdTen"></h3><p id="bdLoi" aria-live="polite"></p><div class="hang"><button id="bdLui">Lùi</button><button class="chinh" id="bdTiep">Tiếp</button><button id="bdDoc">Đọc to</button><button id="bdBo">Bỏ qua</button></div></div></section>
+<section class="man" id="sodo"><div id="sdVe"></div><div class="doi"><h3 id="sdTen"></h3><p id="sdMuc"></p><ol id="sdDs"></ol><div class="hang"><button class="chinh" id="sdVao"></button><button id="sdNuoc"></button><button id="sdBd">Bản đồ lịch sử</button><button id="tieng">Tắt tiếng</button></div></div></section>
+<section class="man" id="gioithieu"><div class="trong"><div class="the"><h2>Giới thiệu</h2><p>Năm 938, Ngô Quyền dẹp kẻ phản chủ rồi đánh tan đoàn thuyền Nam Hán trên sông Bạch Đằng, chấm dứt hơn một nghìn năm Bắc thuộc. Bạn sẽ dẫn đội quân của ông qua hai trận ấy.</p>
+<div class="hang"><button class="chinh" id="gtBd">Xem bản đồ từng bước</button><button id="gtVe">Về đầu</button></div><h3>Chuyện gì đã xảy ra</h3><ol class="dong" id="gtDong"></ol><h3>Ai là ai</h3><ul class="luoi" id="gtAi"></ul>
+<h3>Cách chơi</h3><ol class="ss" id="gtCach"><li>Bấm vào tướng của bạn, rồi bấm ô xanh để đi.</li><li>Bấm địch có khung đỏ, xem bảng dự báo, rồi bấm Đánh.</li><li>Đi hết quân thì tới lượt địch. Bấm "Tầm địch" để biết chỗ nào nguy hiểm.</li><li>Ngô Quyền ngã là thua trận, nên giữ ông phía sau tướng khác.</li></ol><ul class="khac" id="gtKhac"></ul>
+<p class="nho">Bờ biển trên bản đồ là bờ biển ngày nay (Natural Earth). Năm 938, bờ biển và dòng sông có thể khác.</p><div class="hang"><button id="gtVe2">Về đầu</button></div></div></div></section>
+<section class="man" id="tran"><div class="dau"><div id="tua"></div><button id="bNguy" aria-pressed="false">Tầm địch</button><button id="bSd">Sơ đồ</button><button id="thoat">Thoát</button></div>
+ <div class="san"><svg id="ban" viewBox="0 0 800 1000" role="group" aria-label="Bàn trận"></svg></div><div class="duoi"><div id="tip" aria-live="polite"></div><div class="hang" id="nut"></div></div></section>
+<section class="man" id="het"><div class="trong"><div class="the" id="the"></div></div></section>
+<div id="bao" role="status"></div><div id="dau"></div>
+<script>
+{
+//LUAT//
+//HINHCU//
+//HINH//
+//DIADO//
+//GAME//
+
+}
+</script></body></html>

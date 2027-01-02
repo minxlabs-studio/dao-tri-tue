@@ -16,3 +16,8 @@
 | Bảng giọng đọc | `src/giong/` |
 | Phần chạy chung | `src/js/` |
 | File hình | `assets/` |
+
+## Game khác trong thư mục `game/`
+
+- `game/bay-tran/`: "Bày trận sử Việt", game chiến thuật theo lượt, không dùng chung code với Mèo Min. Sửa trong `game/bay-tran/src/`, rồi chạy `python3 game/bay-tran/src/ghep.py`.
+- `sw.js` bỏ qua mọi thứ trong `game/`, để trang của game khác không đè lên bản Mèo Min lưu sẵn khi mất mạng.
