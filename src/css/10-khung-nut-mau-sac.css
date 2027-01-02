@@ -98,3 +98,17 @@
 #stgm .smtt{background:var(--m-thanh);border:4px solid var(--m-vien);box-shadow:0 5px 0 var(--m-vien-mo);color:var(--m-vien);text-shadow:none}#stgm .smx{background:var(--m-the);border:4px solid var(--m-vien)}#stgm .smx path{stroke:var(--m-vien)}
 #stgm .r0{stroke:var(--m-vien);opacity:1}#stgm .r1{stroke:#f0cf94}#stgm .r2{stroke:#ffb52e}#stgm.mapart .smshade{background:none}
 /* v93: tô theo nét chữ */
+/* Kể lại chuyện + Thổi tan sương: tranh to, lấp đầy khung (2/1) */
+.ml .mlc{display:block;width:100%;height:100%;font-size:0}.ml .mlc svg{width:100%;height:100%;display:block}
+@media (orientation:portrait){
+ #act.st .sq{height:auto;margin:auto 0;justify-content:center;gap:14px;padding:4px 2px}
+ #act.st .sqs{height:auto;flex:0 0 auto;gap:8px}
+ #act.st .sqd{height:auto;aspect-ratio:1.5;min-height:0;padding:0;display:block}
+ #act.st .sqd .pzi{display:block;width:100%;height:100%}#act.st .sqd .sqi{border-radius:9px}
+ #act.st .sq .pzo{display:flex;flex-direction:column;gap:10px;flex:0 0 auto;width:100%;max-width:none}
+ #act.st .sq .pzb{display:flex;flex-direction:row;align-items:center;flex:0 0 auto;height:clamp(92px,15dvh,130px);min-height:0;padding:6px;gap:12px;text-align:left}
+ #act.st .sq .pzb .pzi{flex:0 0 54%;height:100%;width:auto;aspect-ratio:1.6;min-height:0}
+ #act.st .sq .pzb small{flex:1;font-size:clamp(16px,4.6vw,21px);text-align:left;line-height:1.2}
+}
+@media (orientation:portrait){.ml{aspect-ratio:.5}}
+@media (orientation:landscape) and (max-height:520px){.ms{grid-template-columns:repeat(3,auto);justify-content:center;gap:14px}.ml{height:50dvh;width:calc(50dvh*.62);aspect-ratio:auto}}
