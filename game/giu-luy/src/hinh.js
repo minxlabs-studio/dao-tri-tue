@@ -1,7 +1,7 @@
 // Hình của bản giữ hàng: tranh trong hinh/*.webp (cắt bằng catanh.py), chuyển động làm bằng mã.
 // Gốc (0,0) của mỗi hình là giữa chân. Quân ta nhìn sang phải, giặc nhìn sang trái. Một ô rộng chừng 55, cao chừng 74.
 const{da,tr,ke,dat,to,MUC_VE,TAU}=CU;let g;const coVe=x=>{g=x;CU.datG(x)};
-const HINH={};const TEN_HINH=['ruong','no','luy','chong','duoc','luoi','da','giao','lien','rom','trong','voi','be','lua','tang','tre','nuoc','luydat','dat','choi','nhu','nhu-chay','ngua','xevo','bui','lau','coc','dalan','belua','manh','khoi','mattrong','co-ta','co-giac','no-ban','giao-ban','lien-ban','luoi-ban','da-ban','phao','f-xe','f-thuyen',...Object.keys(KN).map(k=>'kn-'+k),
+const HINH={};const TEN_HINH=['ruong','no','luy','chong','duoc','luoi','da','giao','lien','rom','trong','voi','be','lua','tang','tre','nuoc','luydat','dat','choi','nhu','nhu-chay','ngua','xevo','bui','lau','coc','s-thuyennan','s-thuyenmui','s-sen','s-duanuoc','s-vo','s-vit','s-duoc','s-beo','dalan','belua','manh','khoi','mattrong','co-ta','co-giac','no-ban','giao-ban','lien-ban','luoi-ban','da-ban','phao','f-xe','f-thuyen',...Object.keys(KN).map(k=>'kn-'+k),
  ...['b','m','x','t','f'].flatMap(p=>['bo','khien','ky','thang','giap','co','cung','ngat'].map(k=>p+'-'+k)),'xe','thuyen','t-tuong',...TRAN.map(t=>'nen-'+t.id),...['loa','langbac','datrach','bd938','nguyet','dbd1258','hamtu','bd1288','lang','ngochoi','danang','caugiay'].map(k=>'tg-'+k)];
 const taiHinh=bao=>{let n=0;return Promise.all(TEN_HINH.map(k=>new Promise(ok=>{const i=HINH[k]=new Image,x=()=>{bao(++n/TEN_HINH.length);ok()};i.onload=x;i.onerror=x;i.src=`hinh/${k}.webp`})))};
 // đạo quân giặc: b phương Bắc, m Mông Nguyên, x Xiêm, t Thanh
@@ -49,6 +49,8 @@ const TROI={loa:432,langbac:452,datrach:452,bd938:436,nguyet:448,dbd1258:470,ham
 const TONG={loa:'#7fb04a',langbac:'#4fa98c',datrach:'#5a68b8',bd938:'#3f9fae',nguyet:'#d3a02c',dbd1258:'#e0894a',hamtu:'#c98a5a',bd1288:'#2f9f90',lang:'#5f9a72',rachgam:'#79ab3c',ngochoi:'#dd7f62',danang:'#4f95b8',caugiay:'#8fa63c'};
 const song1=(x,y,w)=>{g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x-w/2,y-4,x,y);g.quadraticCurveTo(x+w/2,y+4,x+w,y);g.stroke()};
 const phu=(i,sx,sy,sw,sh,x,y,w,h,day)=>{const k=Math.max(w/sw,h/sh),a=w/k,b=h/k;g.drawImage(i,sx+(sw-a)/2,sy+(day?sh-b:0),a,b,x,y,w,h)};
+// cảnh trên hàng sông chưa mở: [hình, cột, cao, chỗ đứng trong hàng]
+const SONG=[[['s-duanuoc',.55,74,.95],['s-thuyenmui',2.5,42,.8],['s-sen',4.3,38,.85],['s-vo',6.1,84,.98]],[['s-beo',.7,28,.75],['s-vit',2.2,26,.6],['s-duoc',4.9,76,.9],['s-sen',6.5,34,.85]],[['s-sen',1,38,.8],['s-thuyennan',3.4,32,.75],['s-beo',5.8,28,.85]],[['s-thuyennan',1.3,32,.62],['s-sen',3.5,38,.88],['s-duanuoc',6.3,72,.95]],[['s-duoc',.7,70,.92],['s-beo',2.5,28,.8],['s-thuyenmui',4.4,42,.72],['s-sen',6.4,36,.85]]];
 // một ô đất: luống đất đắp nổi, mép không thẳng, cỏ mọc ven
 function oDat(x,y,w,h,s,c,r,rd,dem){const m=Math.min(3,w*.05),X=x+m,Y=y+m,W=w-2*m,H=h-2*m-3*s,J=()=>(rd()-.5)*3.4*s,R=Math.min(W,H)*.2;
  const P=[];for(const[a,b]of[[R,0],[W*.5,0],[W-R,0],[W,R],[W,H*.5],[W,H-R],[W-R,H],[W*.5,H],[R,H],[0,H-R],[0,H*.5],[0,R]])P.push([X+a+J()*.6,Y+b+J()*.6]);
@@ -62,12 +64,15 @@ function veNenNho(x,w,h,t){coVe(x);const i=HINH['nen-'+t.id];if(i?.naturalWidth)
 function veNen(x,L,t){coVe(x);const{w,h,cw,ch,ox,oy,sl}=L,sc=L.s;let r=7+t.id.length*97+t.id.charCodeAt(0);const rd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<9;i++)rd();g.lineJoin=g.lineCap='round';
  const im=HINH['nen-'+t.id],hz=TROI[t.id];if(im?.naturalWidth){phu(im,0,hz+20,1450,785-hz,0,oy-2,w,h-oy+2);phu(im,0,0,1450,hz+6,0,0,w,oy+2,1)}
  const het=t.nuoc.length===HANG;
- // sông: dải nước liền nhau, có bờ đất
- if(!het)for(let y=0;y<HANG;y++){if(!t.nuoc.includes(y)||t.nuoc.includes(y-1))continue;let n=1;while(t.nuoc.includes(y+n))n++;const Y=oy+y*ch,C=n*ch;g.save();g.beginPath();g.rect(0,Y,w,C);g.clip();if(HINH.nuoc.naturalWidth){const k=Math.max(.34*sc,C/562),q=1040*k;for(let a=0;a<w;a+=q)g.drawImage(HINH.nuoc,a,Y,q+1,562*k)}g.fillStyle='#37a5a83d';g.fillRect(0,Y,w,C);const b=g.createLinearGradient(0,Y,0,Y+16*sc);b.addColorStop(0,'#0f5f6a66');b.addColorStop(1,'#0f5f6a00');g.fillStyle=b;g.fillRect(0,Y,w,16*sc);g.restore();
+ // sông ngòi: hàng sông có giặc đi, và cả những hàng chưa mở. Hàng chưa mở không có ô, nước đậm hơn, có thuyền, sen, dừa nước
+ const dong=y=>!t.hang.includes(y),nc=y=>y>=0&&y<HANG&&!het&&(t.nuoc.includes(y)||dong(y));
+ for(let y=0;y<HANG;y++){if(!nc(y)||nc(y-1))continue;let n=1;while(nc(y+n))n++;const Y=y?oy+y*ch:oy-3*sc,C=y+n===HANG?h-Y+8*sc:oy+(y+n)*ch-Y;g.save();g.beginPath();g.rect(0,Y,w,C);g.clip();if(HINH.nuoc.naturalWidth){const k=Math.max(.34*sc,ch/562),q=1040*k,z=562*k;for(let b=Y;b<Y+C;b+=z)for(let a=-((b-Y)/z%2)*q*.37;a<w;a+=q)g.drawImage(HINH.nuoc,a,b,q+1,z+1)}g.fillStyle='#37a5a83d';g.fillRect(0,Y,w,C);
+  for(let i=y;i<y+n;i++)if(dong(i)){g.fillStyle='#0f6f7a2e';g.fillRect(0,i===y?Y:oy+i*ch,w,ch+9*sc)}
+  const b=g.createLinearGradient(0,Y,0,Y+16*sc);b.addColorStop(0,'#0f5f6a66');b.addColorStop(1,'#0f5f6a00');g.fillStyle=b;g.fillRect(0,Y,w,16*sc);g.restore();
   for(const[v,d]of[[Y,1],[Y+C,-1]]){g.beginPath();g.moveTo(-5,v-5*d*sc);for(let a=-5;a<=w+12;a+=12)g.lineTo(a,v+(2+rd()*4)*d*sc);g.lineTo(w+12,v-5*d*sc);g.closePath();g.fillStyle='#cfa673';g.fill();g.strokeStyle='#5a3b22';g.lineWidth=1.5;g.stroke();for(let a=rd()*20;a<w;a+=(14+rd()*26)*sc){g.strokeStyle=rd()<.5?'#5f9a55':'#8fb96a';g.lineWidth=2;const z=v-3*d*sc;g.beginPath();g.moveTo(a-4*sc,z-8*sc);g.lineTo(a,z);g.lineTo(a+4*sc,z-9*sc);g.stroke()}}}
- // ô đặt quân: kẻ ca rô mềm
- for(let y=0;y<HANG;y++){const Y=oy+y*ch,n=t.nuoc.includes(y);if(t.hang.includes(y)){for(let c=0;c<COT;c++){g.fillStyle=n?(c+y)%2?'#ffffff38':'#0f5f6a26':'#0000';if(n){g.beginPath();g.roundRect(ox+c*cw+1,Y+1.5,cw-2,ch-3,7);g.fill()}else oDat(ox+c*cw,Y,cw,ch,sc,c,y,rd,t.dem)}}
-  else for(let c=0;c<5;c++){const k=c%2?'tang':'tre';dat(ox+(c*1.45+.5+rd()*.4)*cw,Y+ch*(.86+rd()*.1),sc,()=>{bong(0,-1,22);ha(k,k==='tre'?84:36)})}}
+ // ô đặt quân
+ for(let y=0;y<HANG;y++){const Y=oy+y*ch,n=t.nuoc.includes(y);if(t.hang.includes(y))for(let c=0;c<COT;c++){if(n){g.fillStyle=(c+y)%2?'#ffffff38':'#0f5f6a26';g.beginPath();g.roundRect(ox+c*cw+1,Y+1.5,cw-2,ch-3,7);g.fill()}else oDat(ox+c*cw,Y,cw,ch,sc,c,y,rd,t.dem)}
+  else for(const[k,v,cao,d]of SONG[y%SONG.length])dat(ox+v*cw,Y+ch*d,sc,()=>{g.strokeStyle='#eafaf4b0';g.lineWidth=1.6;g.beginPath();g.ellipse(0,-1,cao*.5,cao*.09,0,0,TAU);g.stroke();ha(k,cao)})}
  for(const[c,y]of t.da)dat(ox+(c+.5)*cw,oy+(y+.9)*ch,sc,()=>{bong(0,-2,27,7);ha('tang',52)});
  // lũy đất bên trái
  const X=ox-3*sc,i=HINH.luydat;if(i?.naturalWidth){const k=(X-sl)/i.naturalWidth,q=i.naturalHeight*k;g.fillStyle='#8f4a2c';g.fillRect(0,oy-4,X-2,h);for(let y=oy-4;y<h;y+=q){g.drawImage(i,sl,y,X-sl,q+1);if(sl)g.drawImage(i,0,0,i.naturalWidth*.6,i.naturalHeight,0,y,sl+1,q+1)};if(t.dem){g.fillStyle='#0b1a4a70';g.fillRect(0,oy-4,X,h)}const b=g.createLinearGradient(X,0,X+10*sc,0);b.addColorStop(0,'#00000055');b.addColorStop(1,'#00000000');g.fillStyle=b;g.fillRect(X,oy,10*sc,h)}
