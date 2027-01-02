@@ -29,7 +29,7 @@ const GIAC={
  cung:{ten:'Cung thủ',mau:190,v:.2,an:60,tam:3.3,st:26,nh:1.7,diem:3,meo:'Đứng xa bắn tới. Quân nấp bụi tre thì nó không thấy. Nhử thì nó bỏ cung chạy vào.'},
  xe:{ten:'Xe phá thành',mau:1250,v:.15,nghien:1,diem:7,meo:'Cán nát mọi thứ. Hố chông hoặc rơm lửa phá được.'},
  tuong:{ten:'Tướng giặc',mau:3400,v:.1,an:330,diem:0,meo:'Chỉ huy. Cứ một lúc lại gọi thêm lính.'}};
-const MUC={de:{ten:'Dễ',k:.75},vua:{ten:'Vừa',k:1},kho:{ten:'Khó',k:1.2}};
+const MUC={de:{ten:'Dễ',k:.68},vua:{ten:'Vừa',k:1},kho:{ten:'Khó',k:1.2}};
 // hang: hàng có đường đi. nuoc: hàng là sông. da: ô có đá. dot: số đợt. co: đợt lớn. loai: [giặc, từ đợt nào]. nen, tang: điểm mỗi đợt.
 const TRAN=[
  {id:'loa',chieu:'ten',hang:[1,2,3],dot:6,co:[5],loai:[['bo',0]],nen:1,tang:.35,lua:150},
@@ -40,7 +40,7 @@ const TRAN=[
  {id:'dbd1258',chieu:'phan',tre:[[3,1],[2,2],[3,3]],dot:12,co:[5,11],loai:[['bo',0],['ky',1],['khien',5],['cung',7]],nen:1.2,tang:0.68,lua:125},
  {id:'hamtu',chieu:'hang',tre:[[3,1],[3,2],[3,4]],nuoc:[0,1],dot:13,co:[6,12],loai:[['bo',0],['khien',1],['ky',3],['giap',5],['co',4]],nen:1.2,tang:0.68,lua:125},
  {id:'bd1288',chieu:'be',tre:[[3,1],[2,2],[3,3]],nuoc:[0,1,2,3,4],trieu:1,dot:13,co:[6,12],loai:[['bo',0],['khien',1],['giap',3],['xe',7],['cung',5]],nen:1.3,tang:1.0,lua:150},
- {id:'lang',chieu:'dalan',tre:[[3,1],[3,3]],da:[[4,0],[2,2],[5,2],[4,4]],dot:14,co:[6,13],loai:[['bo',0],['ky',1],['thang',3],['giap',5],['xe',10],['cung',6],['co',8]],nen:1.2,tang:0.72,lua:150},
+ {id:'lang',chieu:'dalan',tre:[[3,1],[3,3]],da:[[4,0],[2,2],[5,2],[4,4]],dot:14,co:[6,13],loai:[['bo',0],['ky',1],['thang',3],['giap',5],['xe',11],['cung',6],['co',8]],nen:1.2,tang:0.72,lua:150},
  {id:'rachgam',chieu:'phao',tre:[[3,0],[3,2],[3,4]],nuoc:[1,3],dot:15,co:[7,14],loai:[['bo',0],['khien',1],['ky',3],['giap',4],['xe',7],['co',3],['cung',5]],nen:1.3,tang:0.48,lua:150},
  {id:'ngochoi',chieu:'hoaho',tre:[[3,1],[3,3]],bang:['no','no','lien','luoi','luy','luy','chong','giao','giao','da','rom','voi','voi','trong','nhu','nhu'],dot:16,co:[5,10,15],loai:[['bo',0],['khien',0],['thang',3],['giap',4],['xe',8],['co',2],['cung',6]],tuong:15,nen:2,tang:2.2,lua:0},
  {id:'danang',chieu:'phao',tre:[[3,2],[2,3],[3,4]],nuoc:[0,1],dot:15,co:[7,14],loai:[['bo',0],['khien',1],['cung',2],['giap',4],['xe',7],['co',5]],nen:1.3,tang:.53,lua:150},
@@ -48,8 +48,8 @@ const TRAN=[
 for(const t of TRAN){t.hang=t.hang||[0,1,2,3,4];t.nuoc=t.nuoc||[];t.da=t.da||[];t.tre=t.tre||[]}
 // 39 màn: mỗi trận ba màn. Hai màn đầu ngắn, mỗi màn thêm một điều mới; màn ba là cả trận. mo: lính thưởng khi thắng
 const CHANG=[
- [{ten:'Nỏ đầu tiên',nhac:'Một hàng thôi. Đặt lính nỏ chặn giặc.',hang:[2],dot:4,co:[3],tang:.1,lua:100,mo:'ruong'},{ten:'Ruộng dưới chân thành',nhac:'Trồng ruộng để có lúa gọi thêm lính.',dot:5,co:[4],tang:.3,mo:'luy'},{ten:'Giữ thành Cổ Loa',nhac:'Lũy tre đứng chặn, lính nỏ bắn phía sau.',mo:'nhu'}],
- [{ten:'Nhử giặc',nhac:'Quân tiên phong giáp dày. Nhử chúng vào bẫy rồi đánh vào sườn.',dot:6,co:[5],loai:[['bo',0]],tang:.25},{ten:'Khiên gỗ',nhac:'Khiên đỡ tên. Dùng kỹ năng hỗ trợ để phá đám đông.',dot:7,co:[6],loai:[['bo',0],['khien',2]],tang:.32,mo:'chong'},{ten:'Trận Lãng Bạc',nhac:'Khí thế đầy thì bấm trống đồng để voi xông trận.'}],
+ [{ten:'Nỏ đầu tiên',nhac:'Một hàng thôi. Đặt lính nỏ chặn giặc.',hang:[2],dot:4,co:[3],tang:.1,lua:100,mo:'ruong'},{ten:'Ruộng dưới chân thành',nhac:'Trồng ruộng để có lúa gọi thêm lính.',dot:5,co:[4],tang:.3,mo:'nhu'},{ten:'Giữ thành Cổ Loa',nhac:'Quân tiên phong giáp dày, tên bắn không thủng. Cho quân nhử dụ chúng vào bẫy.',mo:'luy'}],
+ [{ten:'Bờ hồ Lãng Bạc',nhac:'Lũy tre đứng chặn, lính nỏ bắn phía sau. Gặp quân tiên phong thì nhử.',dot:6,co:[5],loai:[['bo',0]],tang:.25},{ten:'Khiên gỗ',nhac:'Khiên đỡ tên. Dùng kỹ năng hỗ trợ để phá đám đông.',dot:7,co:[6],loai:[['bo',0],['khien',2]],tang:.32,mo:'chong'},{ten:'Trận Lãng Bạc',nhac:'Khí thế đầy thì bấm trống đồng để voi xông trận.'}],
  [{ten:'Vào đầm đêm',nhac:'Đêm tối, không có lúa rơi. Trồng ruộng thật sớm.',dot:6,co:[5],loai:[['bo',0]],tang:.3},{ten:'Mắt trong lau sậy',nhac:'Giặc mang khiên đi trong bóng tối.',dot:8,co:[7],tang:.36,mo:'duoc'},{ten:'Trận Dạ Trạch',nhac:'Chậu lửa soi sáng, tên bay qua bắt lửa.'}],
  [{ten:'Khúc sông đầu',nhac:'Một hàng sông. Quân xuống nước tự đóng bè.',nuoc:[2],dot:7,co:[6],loai:[['bo',0],['khien',2]],tang:.45},{ten:'Cung thủ trên thuyền',nhac:'Cung thủ bắn từ xa. Nhử thì nó bỏ cung chạy vào.',nuoc:[1,2],dot:9,co:[4,8],loai:[['bo',0],['khien',2],['cung',3]],tang:.52,mo:'luoi'},{ten:'Trận Bạch Đằng 938',nhac:'Hố chông dưới sông là bãi cọc. Nhử thuyền vào đó.'}],
  [{ten:'Thang bắc qua lũy',nhac:'Lính vác thang trèo qua lũy tre. Đừng chỉ trông vào lũy.',dot:8,co:[7],loai:[['bo',0],['khien',1],['thang',3]],tang:.5},{ten:'Lá cờ thúc quân',nhac:'Hạ lính cầm cờ trước, cả hàng giặc sẽ chậm lại.',dot:10,co:[4,9],loai:[['bo',0],['khien',1],['co',3]],tang:.56,mo:'da'},{ten:'Trận Như Nguyệt',nhac:'Máy ném đá ném qua đầu khiên.'}],
@@ -59,14 +59,14 @@ const CHANG=[
  [{ten:'Lối vào ải',nhac:'Hai tảng đá chắn mất ô đặt quân.',da:[[4,0],[4,4]],dot:10,co:[9],loai:[['bo',0],['ky',1],['thang',3]],tang:.6},{ten:'Kẹt giữa vách núi',nhac:'Bốn tảng đá, giáp sắt và xe phá thành.',dot:12,co:[5,11],loai:[['bo',0],['ky',1],['giap',4],['xe',8]],tang:.4,mo:'trong'},{ten:'Trận Chi Lăng',nhac:'Trống đồng giúp quân quanh nó đánh nhanh.'}],
  [{ten:'Sông Tiền',nhac:'Quân Xiêm kéo tới đông. Một hàng sông.',nuoc:[2],dot:11,co:[10],loai:[['bo',0],['khien',1],['ky',3],['giap',5]],tang:.44},{ten:'Hai nhánh sông',nhac:'Hai hàng sông, xe và cờ cùng tới.',dot:13,co:[6,12],loai:[['bo',0],['khien',1],['giap',4],['xe',7],['co',3]],tang:.46,mo:'voi'},{ten:'Trận Rạch Gầm',nhac:'Voi chiến dọn sạch cả một hàng trên bờ.'}],
  [{ten:'Hành quân thần tốc',nhac:'Không cần lúa. Có ai tới thì đặt ngay người đó.',dot:9,co:[8],loai:[['bo',0],['khien',0],['giap',4]],tang:1.7,tuong:-1},{ten:'Đồn Hà Hồi',nhac:'Giặc đông gấp đôi, có xe phá thành.',dot:12,co:[5,11],loai:[['bo',0],['khien',0],['thang',3],['giap',4],['xe',7],['co',2]],tang:2,tuong:-1},{ten:'Trận Ngọc Hồi',nhac:'Cuối trận có tướng giặc. Để dành trống.'}],
- [{ten:'Tàu chiến ngoài vịnh',nhac:'Giặc mang súng, bắn từ xa. Nấp vào bụi tre hoặc nhử cho chúng đuổi.',nuoc:[0],dot:10,co:[9],loai:[['bo',0],['cung',1],['khien',3]],tang:.55},{ten:'Lũy Liên Trì',nhac:'Đại bác giặc cán tới. Hố chông và rơm lửa phá được.',dot:13,co:[6,12],loai:[['bo',0],['cung',1],['giap',4],['xe',6]],tang:.5,mo:'phao'},{ten:'Vây giặc ở Đà Nẵng',nhac:'Súng thần công bắn xuyên cả hàng.'}],
+ [{ten:'Tàu chiến ngoài vịnh',nhac:'Giặc mang súng, bắn từ xa. Nấp vào bụi tre hoặc nhử cho chúng đuổi.',nuoc:[0],dot:10,co:[9],loai:[['bo',0],['cung',1],['khien',3]],tang:.55},{ten:'Lũy chặn bờ vịnh',nhac:'Đại bác giặc cán tới. Hố chông và rơm lửa phá được.',dot:13,co:[6,12],loai:[['bo',0],['cung',1],['giap',4],['xe',6]],tang:.5,mo:'phao'},{ten:'Vây giặc ở Đà Nẵng',nhac:'Súng thần công bắn xuyên cả hàng.'}],
  [{ten:'Giặc ra khỏi thành',nhac:'Kị binh Pháp đi trước, lính súng theo sau.',dot:11,co:[10],loai:[['bo',0],['ky',1],['cung',3]],tang:.58},{ten:'Ổ phục kích',nhac:'Năm hàng đều có giặc đông. Nhử chúng vào bẫy.',dot:13,co:[6,12],loai:[['bo',0],['cung',1],['ky',2],['giap',4],['co',5]],tang:.6,tuong:-1},{ten:'Trận Cầu Giấy',nhac:'Chỉ huy giặc ra trận ở đợt cuối.'}]];
 // năm thời kì, từ cổ đại tới cận đại
 const THOI=[{ten:'Cổ đại',phu:'Nước Âu Lạc',nam:'Trước Công nguyên',tran:[0]},{ten:'Nghìn năm Bắc thuộc',phu:'Khởi nghĩa giành độc lập',nam:'Năm 40 đến 938',tran:[1,2,3]},{ten:'Thời Lý, Trần',phu:'Chống Tống, chống Nguyên',nam:'1077 đến 1288',tran:[4,5,6,7]},{ten:'Thời Lê, Tây Sơn',phu:'Chống Minh, Xiêm, Thanh',nam:'1427 đến 1789',tran:[8,9,10]},{ten:'Cận đại',phu:'Chống Pháp',nam:'1858 đến 1873',tran:[11,12]}];
 const MAN=TRAN.flatMap((t,a)=>CHANG[a].map((c,b)=>({...t,...c,tran:a,chang:b,khoa:b===2?t.id:t.id+'-'+(b+1)})));
 // càng về sau giặc càng đông: hệ số theo trận, chỉnh bằng bot.js
-const HE=[1,1,1,1.15,1.2,1.04,1.22,1.15,.7,1.12,1.3,1.1,1.05],HEM={16:.9,25:.95,26:.85,28:.92,38:.9};
-for(const[i,m]of MAN.entries()){if(m.tran>2)m.tang=+(m.tang*HE[m.tran]*(HEM[i]||1)).toFixed(3);m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
+const HE=[1,1,1,1.15,1.2,1.04,1.1,1.15,.6,.8,1.3,1.04,.95],HEM={16:.9,20:.66,25:.72,26:.5,28:.85,38:.74};
+for(const[i,m]of MAN.entries()){m.tien=i<2?0:i===2?1:2;if(m.tran>2)m.tang=+(m.tang*HE[m.tran]*(HEM[i]||1)).toFixed(3);m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
 /* kỹ năng hỗ trợ: cây ba nhánh, mỗi nhánh có một chỗ rẽ hai đường. gia: điểm để học. hoi: giây chờ dùng lại. nham: phải chỉ ô */
 const KN={
  muaten:{nhanh:0,bac:0,gia:3,hoi:34,nham:1,ten:'Mưa tên',mo:'Chỉ một ô, tên rơi xuống chín ô quanh đó.'},
@@ -86,17 +86,24 @@ const KN={
  taphop:{nhanh:2,bac:3,gia:9,ten:'Tù và gọi quân',mo:'Mọi thẻ quân hồi nhanh hơn 15%.'}};
 const NHANH=['Đánh','Giữ','Nuôi quân'];
 const hocDuoc=(co,k)=>{const q=KN[k];return !co.includes(k)&&!Object.keys(KN).some(z=>z!==k&&KN[z].nhanh===q.nhanh&&KN[z].bac===q.bac&&co.includes(z))&&(!q.bac||Object.keys(KN).some(z=>KN[z].nhanh===q.nhanh&&KN[z].bac===q.bac-1&&co.includes(z)))};
+// đủ sáu loại mà có quân mới thì bớt loại nào trước
+const BOT=['trong','chong','duoc','voi','luoi','rom','giao','phao','da','lien','nhu'];
+const themBo=(bo,k)=>{if(bo.length>=6){const b=BOT.find(z=>bo.includes(z));bo.splice(bo.indexOf(b),1)}bo.push(k)};
 const SO_THE=6,NGHI=21;
 // vô tận: lấy ngẫu nhiên mọi loại giặc, mỗi đợt một nặng
-const VO_TAN={id:'loa',khoa:'votan',tran:8,votan:1,chieu:'voi',tre:[[3,1],[4,2],[3,3]],hang:[0,1,2,3,4],nuoc:[],da:[],dot:1e9,co:[],loai:[['bo',0],['khien',1],['ky',3],['thang',4],['co',4],['giap',5],['cung',6],['xe',8]],nen:1,tang:1,lua:150};
+const VO_TAN={id:'loa',khoa:'votan',tran:8,votan:1,tien:2,chieu:'voi',tre:[[3,1],[4,2],[3,3]],hang:[0,1,2,3,4],nuoc:[],da:[],dot:1e9,co:[],loai:[['bo',0],['khien',1],['ky',3],['thang',4],['co',4],['giap',5],['cung',6],['xe',8]],nen:1,tang:1,lua:150};
 const laCo=(t,i)=>t.votan?i%6===5:t.co.includes(i);
 function vanMoi(t,muc,the,kn={co:[],mang:[]}){const co=new Set(kn.co);return{t,muc,co,kn:kn.mang.map(k=>({k,cho:12,hoi:KN[k].hoi*(k==='muaten'&&co.has('tenday')?.66:1)})),tran:t.tran,lua:t.lua+(co.has('khodau')&&!t.bang?50:0),quan:[],giac:[],dan:[],bo:[],su:[],id:0,gio:0,dot:0,ke:t.hang.length<5?16:19,hangCho:[],
  the:t.bang?[]:the.map(k=>({k,cho:['ruong','no'].includes(k)?0:QUAN[k].hoi*.5})),bangT:1,roi:5,cong:t.hang.map(y=>({y,x:-.75,con:1,chay:0})),nghiRut:0,bay:[],khi:0,trungKe:0,xong:[],lenh:null,hang:0,sang:0,het:'',diet:0,can:0,hangTruoc:-1}}
 const taiO=(G,x,y)=>G.quan.find(q=>q.x0===x&&q.y===y&&q.k!=='voi'&&q.hp>0);
 const duocDat=(G,k,x,y)=>x>=0&&x<COT&&G.t.hang.includes(y)&&!taiO(G,x,y)&&!G.t.da.some(d=>d[0]===x&&d[1]===y)&&!(G.t.nuoc.includes(y)&&k==='voi');
-function datQuan(G,i,x,y){const th=G.the[i];if(!th||G.het)return null;const q=QUAN[th.k];if(!G.t.bang&&(th.cho>0||G.lua<q.gia)||!duocDat(G,th.k,x,y))return null;
+/* nâng cấp: đặt quân mạnh đè lên quân cùng việc nhưng yếu hơn, quân cũ trả lại đủ lúa theo phần sức còn. Lũy hỏng quá nửa thì đè lũy mới lên */
+const BAC=[['no','luoi','lien','da','phao'],['nhu','giao']];
+const lenDuoc=(G,k,x,y)=>{const c=taiO(G,x,y);if(!c||c.chay||c.k===k&&k!=='luy')return null;if(k==='luy')return c.k==='luy'&&c.hp<c.max*.55?c:null;return BAC.some(b=>b.includes(k)&&b.indexOf(c.k)>=0&&b.indexOf(c.k)<b.indexOf(k))?c:null};
+const traLai=c=>c.k==='luy'?0:Math.round(QUAN[c.k].gia*c.hp/c.max/5)*5;
+function datQuan(G,i,x,y){const th=G.the[i];if(!th||G.het)return null;const q=QUAN[th.k];if(!G.t.bang&&(th.cho>0||G.lua<q.gia)||!duocDat(G,th.k,x,y)&&!lenDuoc(G,th.k,x,y))return null;const cu=lenDuoc(G,th.k,x,y);
   if(G.t.bang)G.the.splice(i,1);else{G.lua-=q.gia;th.cho=q.hoi*(G.co.has('taphop')?.85:1)}
-  const mau=q.mau*(th.k==='luy'&&G.co.has('luychac')?1.4:1),c={id:++G.id,k:th.k,x0:x,x,y,hp:mau,max:mau,cho:th.k==='ruong'?q.nhip*.45:th.k==='chong'?q.ngu:th.k==='rom'?q.cho:.4,giat:0,dau:0,t:0};G.quan.push(c);G.su.push({l:'dat',x,y});return c}
+  const mau=q.mau*(th.k==='luy'&&G.co.has('luychac')?1.4:1),c={id:++G.id,k:th.k,x0:x,x,y,hp:mau,max:mau,cho:th.k==='ruong'?q.nhip*.45:th.k==='chong'?q.ngu:th.k==='rom'?q.cho:.4,giat:0,dau:0,t:0};if(cu){G.quan=G.quan.filter(u=>u!==cu);const n=G.t.bang?0:traLai(cu);G.lua+=n;c.len=1;G.su.push({l:'len',x,y,n})}G.quan.push(c);G.su.push({l:'dat',x,y});return c}
 function doQuan(G,x,y){const c=taiO(G,x,y);if(!c)return false;G.quan=G.quan.filter(q=>q!==c);if(!G.t.bang)G.lua+=Math.round(QUAN[c.k].gia*.4*c.hp/c.max/5)*5;G.su.push({l:'do',x,y});return true}
 /* Nhử và phục: quân lùi về ô trống gần nhất phía sau, xa nhất 3 ô (len qua được hố chông và quân mình), giặc gần đó đuổi theo; tên đầu tiên bước vào ô vừa bỏ thì sập bẫy,
    quân ở hai hàng bên đánh chéo vào, khiên không đỡ được. */
@@ -132,11 +139,11 @@ function dungKN(G,i,x,y){const c=G.kn[i];if(!c||c.cho>0||G.het)return false;cons
 const nhatLua=(G,b)=>{if(b.lay)return;b.lay=1;G.lua+=b.n;G.su.push({l:'lua',b})};
 const diemDot=(t,i)=>{const d=t.nen+t.tang*i;return Math.round(laCo(t,i)?d*2+3:d)};
 // số quân tiên phong ở đợt thường: về sau càng dày, để việc nhử luôn có ích
-const TP=(a,i,de)=>a<3||de?i>3&&i%3===0||a===1&&i===2?1:0:i>2&&i%3===0?i>8?2:1:0;
+const TP=(a,i,de,it=a===8||a===12)=>a<3||de?i>3&&i%3===0||a===1&&i===2?1:0:i>2&&i%3===0?(i>8?2:1)+(a>5&&!it?1:0):a>5&&!it&&i>4&&i%3===1?1:0;
 function chiaDot(G){const t=G.t,i=G.dot,co=laCo(t,i);let d=Math.round(diemDot(t,i)*(G.muc==='de'&&G.tran>2&&!t.bang?.62:1)),n=0;const R=Math.random,ds=[];
   if(t.tuong===i)ds.push('tuong');
   const l=t.loai.filter(q=>q[1]<=i).map(q=>q[0]);if(t.loai.some(q=>q[1]===i&&i)){const k=t.loai.find(q=>q[1]===i)[0];ds.push(k);d-=GIAC[k].diem}
-  const tp=G.tran>0?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:TP(G.tran,i,G.muc==='de'):0;for(let j=0;j<tp;j++)ds.push('tien');
+  const tp=t.tien===1?i===2||co?1:0:t.tien?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:TP(G.tran,i,G.muc==='de'):0;if(t.tien===2&&G.tran>5&&G.muc!=='de')d=Math.max(2,d-tp*2);for(let j=0;j<tp;j++)ds.push('tien');
   while(d>0&&n++<60){const c=l.filter(k=>GIAC[k].diem<=d),k=c[Math.floor(R()**1.15*c.length)];ds.push(k);d-=GIAC[k].diem}
   let hg=[];ds.forEach((k,j)=>{const hop=t.hang.filter(y=>!(t.nuoc.includes(y)&&(k==='ky'||k==='thang'))&&(k!=='tuong'||y===2));const nua=hg.filter(y=>hop.includes(y));if(!nua.length)hg=[...t.hang].sort(()=>R()-.5);let y=(nua.length?nua:hg.filter(y=>hop.includes(y)))[0];
     if(y===G.hangTruoc&&hop.length>1&&!j)y=hop.filter(q=>q!==y)[Math.floor(R()*(hop.length-1))];hg=hg.filter(q=>q!==y);if(!j)G.hangTruoc=y;G.hangCho.push({k,y,t:G.gio+(co?3:0)+j*(co?.75:1.6)*(.6+R()*.8)})});
