@@ -1,4 +1,5 @@
 khung/1-dau-trang.html
+css/00-bang-mau.css
 css/01-nen-tang.css
 css/02-ban-do-dao.css
 css/03-man-hinh-tro-choi.css
