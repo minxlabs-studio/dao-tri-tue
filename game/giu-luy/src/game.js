@@ -156,7 +156,7 @@ function ve(t){const c=$('ban').getContext('2d'),{d,w,h,cw,ch,s}=L;coVe(c);c.set
    if(f.l==='ngua')dat(x+f.t*230*s,y-Math.abs(Math.sin(f.t*13))*6,s,()=>ha('ngua',58,0,2));
    else if(f.l==='xe'){g.globalAlpha=mo;dat(x,y,s,()=>{bong(0,0,28);ha('xevo',56,0,3)});g.globalAlpha=1}
    else{g.globalAlpha=mo;dat(x+muot(b)*16*s,y-Math.sin(b*Math.PI)*30*s+(n?p*20*s:0),s*(f.to||1),()=>{if(!n)bong(0,-1,18);g.rotate((1-b)*-1.1);if(f.lua)g.filter='brightness(.45)';ha(mauG.p+'-ngat',48,0,3);g.filter='none'});if(b===1)sao3(x+16*s,y-50*s,t);g.globalAlpha=1}}
-  for(const q of G.cong)if(q.con||q.chay){const vr=Math.min((L.ox-L.sl)*1.4,L.ch*1.22);dat(q.con?L.ox+4*s-vr*.5:PX(q.x),PY(q.y),q.con?vr/135:s*.95,()=>veQuan('voi',0,t*(q.chay?1:.25)+q.y,{danh:q.chay}));}
+  for(const q of G.cong)if(q.con||q.chay){const vr=Math.min((L.ox-L.sl)*1.4,L.ch*1.22);dat(q.con?L.ox+4*s-vr*.5:PX(q.x),PY(q.y),q.con?vr/135:s*.95,()=>veQuan('voi',0,t*(q.chay?1:G.giac.some(e=>e.y===q.y&&e.x<2.2)?.6:.25)+q.y,{danh:q.chay||G.giac.some(e=>e.y===q.y&&e.x<2.2)}));}
   const ds=[];for(const q of G.quan)ds.push([q.y,q.k==='voi'?.4:q.k==='chong'?-.3:0,q]);for(const e of G.giac)ds.push([e.y,.2+e.lech,e]);for(const b of G.bo)ds.push([b.y,.9,b]);for(const c of G.xong)ds.push([c.y,.6,{...c,xong:1}]);for(const[x,y]of G.t.tre)ds.push([y,.35,{bui:1,x}]);if(intro)for(const e of intro.ds)ds.push([e.y,.2,e]);ds.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const thanh=(x,y,p,mau,r=34)=>{g.fillStyle=MUC_VE;g.beginPath();g.roundRect(x-r/2-2,y-2,r+4,8,4);g.fill();g.fillStyle='#fff3';g.fillRect(x-r/2,y,r,4);g.fillStyle=mau;g.fillRect(x-r/2,y,r*Math.max(0,p),4)};
   for(const[y,,q]of ds){

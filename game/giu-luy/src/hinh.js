@@ -60,11 +60,11 @@ const SONG=[[['s-duanuoc',.55,74,.95],['s-thuyenmui',2.5,42,.8],['s-sen',4.3,38,
 // trận có thành đá ong, còn lại là lũy đất cọc tre
 const THANHDA=new Set(['dbd1258','hamtu','ngochoi','danang']);
 // một ô đất: luống đất đắp nổi, mép không thẳng, cỏ mọc ven
-function oDat(x,y,w,h,s,c,r,rd,dem){const m=Math.min(3,w*.05),X=x+m,Y=y+m,W=w-2*m,H=h-2*m-3*s,J=()=>(rd()-.5)*3.4*s,R=Math.min(W,H)*.2;
+function oDat(x,y,w,h,s,c,r,rd,dem){const m=Math.min(3,w*.05),X=x+m,Y=y+m,W=w-2*m,H=h-2*m-3*s,J=()=>(rd()-.5)*3.4*s,R=Math.min(W,H)*.11;
  const P=[];for(const[a,b]of[[R,0],[W*.5,0],[W-R,0],[W,R],[W,H*.5],[W,H-R],[W-R,H],[W*.5,H],[R,H],[0,H-R],[0,H*.5],[0,R]])P.push([X+a+J()*.6,Y+b+J()*.6]);
  const ve=dy=>{g.beginPath();for(let i=0;i<12;i++){const a=P[i],b=P[(i+1)%12];i?g.quadraticCurveTo(a[0],a[1]+dy,(a[0]+b[0])/2,(a[1]+b[1])/2+dy):g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2+dy)}const a=P[0],b=P[1];g.quadraticCurveTo(a[0],a[1]+dy,(a[0]+b[0])/2,(a[1]+b[1])/2+dy);g.closePath()};
- ve(4*s);g.fillStyle='#4f3120';g.fill();ve(0);g.save();g.clip();g.fillStyle='#e9c48c';g.fillRect(x,y,w,h);
- if(HINH.dat?.naturalWidth){const k=.42*s*(L.w>L.h?1.15:1),q=560*k,z=604*k,ax=(c*97+r*53)%200*k,ay=(c*61+r*137)%240*k;for(let a=x-ax;a<x+w;a+=q)for(let b=y-ay;b<y+h;b+=z)g.drawImage(HINH.dat,a,b,q+1,z+1);g.fillStyle='#ebc88f80';g.fillRect(x,y,w,h)}
+ ve(4*s);g.fillStyle='#4f3120';g.fill();ve(0);g.save();g.clip();g.fillStyle='#d9a86a';g.fillRect(x,y,w,h);
+ if(HINH.dat?.naturalWidth){const k=.42*s*(L.w>L.h?1.15:1),q=560*k,z=604*k,ax=(c*97+r*53)%200*k,ay=(c*61+r*137)%240*k;for(let a=x-ax;a<x+w;a+=q)for(let b=y-ay;b<y+h;b+=z)g.drawImage(HINH.dat,a,b,q+1,z+1);g.fillStyle='#d9a86a4d';g.fillRect(x,y,w,h)}
  if((c+r)%2){g.fillStyle='#9a5f2c26';g.fillRect(x,y,w,h)}const v=g.createLinearGradient(0,Y,0,Y+H);v.addColorStop(0,'#fff2cf4d');v.addColorStop(.3,'#fff2cf00');v.addColorStop(.75,'#5a331800');v.addColorStop(1,'#5a331838');g.fillStyle=v;g.fillRect(x,y,w,h);if(dem){g.fillStyle='#14205a55';g.fillRect(x,y,w,h)}g.restore();
  ve(0);g.strokeStyle='#3d2616';g.lineWidth=1.6*s;g.stroke();
  for(let i=0;i<2;i++){const a=X+R+rd()*(W-2*R),b=Y+H+4*s;g.strokeStyle=rd()<.5?'#5f8f45':'#7fa552';g.lineWidth=1.8*s;g.beginPath();g.moveTo(a-3.5*s,b-6*s);g.lineTo(a,b);g.lineTo(a,b-8*s);g.moveTo(a,b);g.lineTo(a+3.5*s,b-6*s);g.stroke()}}
