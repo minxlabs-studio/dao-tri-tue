@@ -1,0 +1,18 @@
+/* BẢNG MÀU CHUNG của khung, nút, thẻ. Đổi một dòng là cả game đổi theo.
+   Hình vẽ sẵn trong assets/ và vài nét vẽ bằng code trong src/man, src/js không đổi theo. */
+:root{
+ --m-vien:#3b2417;        /* viền nâu đậm và chữ trên khung, thẻ, nút */
+ --m-vien-mo:#3b241755;   /* bóng mờ của viền */
+ --m-the:#fff;            /* nền thẻ chọn, nút tròn, nhãn */
+ --m-the-bong:#d9952c;    /* cạnh dưới màu cam của thẻ chọn */
+ --m-khung:#fff3d6f2;     /* nền kem của khung chơi */
+ --m-khung-bong:#b8761f;  /* cạnh dưới của khung chơi */
+ --m-thanh:#ffc650;       /* thanh tên trò, phần trên; vòng chặng trên bản đồ */
+ --m-thanh-2:#f7ab2b;     /* thanh tên trò, phần dưới */
+ --m-nhan:#ff8a1f;        /* màu nhấn: số chặng, chỗ cần chú ý */
+ --m-dung:#ddf5c8;        /* nền thẻ khi bé chọn đúng */
+ --m-dung-vien:#3f8f2e;   /* viền thẻ khi bé chọn đúng */
+ --m-khay:#e3a04b;        /* khay gỗ đựng đồ */
+ --m-troi:#a9e1f5;        /* nền trời sau khung chơi */
+ --m-co:#a8d866;          /* màu cỏ */
+}

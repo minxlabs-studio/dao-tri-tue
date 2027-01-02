@@ -9,7 +9,8 @@
 | Muốn sửa | Mở |
 |---|---|
 | Bảng tên hình, hình dùng chung | `src/hinh/` |
-| Màu, khung, nút | `src/css/10-khung-nut-mau-sac.css`, rồi các file `src/css/` khác |
+| Màu của khung, nút, thẻ | `src/css/00-bang-mau.css` (bảng màu chung) |
+| Hình dáng khung, nút | `src/css/10-khung-nut-mau-sac.css`, rồi các file `src/css/` khác |
 | Lời truyện và trò của từng màn | `src/man/` |
 | Kiểu dáng riêng Màn 2 đến Màn 6 | `src/css/man-*.css` |
 | Bảng giọng đọc | `src/giong/` |
