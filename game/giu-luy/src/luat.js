@@ -24,7 +24,7 @@ const GIAC={
  ky:{ten:'Kị binh',mau:230,v:.36,an:90,nhay:1,diem:3,meo:'Nhảy qua quân đầu tiên gặp phải. Lính giáo chặn được.'},
  thang:{ten:'Lính vác thang',mau:290,khien:150,v:.3,an:90,thang:1,diem:3,meo:'Bắc thang lên lũy tre cho cả đám trèo qua.'},
  giap:{ten:'Lính giáp sắt',mau:190,khien:880,v:.18,an:100,diem:4,meo:'Rất trâu. Dùng chậu lửa, lính giáo hoặc máy ném đá.'},
- tien:{ten:'Quân tiên phong',mau:560,v:.24,an:120,diem:4,che:1,meo:'Giáp trước dày, tên bắn thẳng gần như vô ích. Nhử vào bẫy để đánh vào sườn là vỡ trận.'},
+ tien:{ten:'Quân tiên phong',mau:560,v:.24,an:120,diem:4,che:1,meo:'Giáp dày, tên với đá gần như vô ích. Nhử vào bẫy là vỡ giáp, còn nhặt được lúa.'},
  co:{ten:'Lính cầm cờ',mau:250,v:.23,an:60,diem:3,meo:'Còn cờ thì cả hàng đi nhanh, đánh mạnh. Nhử vào bẫy để hạ trước.'},
  cung:{ten:'Cung thủ',mau:190,v:.2,an:60,tam:3.3,st:26,nh:1.7,diem:3,meo:'Đứng xa bắn tới. Quân nấp bụi tre thì nó không thấy. Nhử thì nó bỏ cung chạy vào.'},
  xe:{ten:'Xe phá thành',mau:1250,v:.15,nghien:1,diem:7,meo:'Cán nát mọi thứ. Hố chông hoặc rơm lửa phá được.'},
@@ -64,7 +64,9 @@ const CHANG=[
 // năm thời kì, từ cổ đại tới cận đại
 const THOI=[{ten:'Cổ đại',phu:'Nước Âu Lạc',nam:'Trước Công nguyên',tran:[0]},{ten:'Nghìn năm Bắc thuộc',phu:'Khởi nghĩa giành độc lập',nam:'Năm 40 đến 938',tran:[1,2,3]},{ten:'Thời Lý, Trần',phu:'Chống Tống, chống Nguyên',nam:'1077 đến 1288',tran:[4,5,6,7]},{ten:'Thời Lê, Tây Sơn',phu:'Chống Minh, Xiêm, Thanh',nam:'1427 đến 1789',tran:[8,9,10]},{ten:'Cận đại',phu:'Chống Pháp',nam:'1858 đến 1873',tran:[11,12]}];
 const MAN=TRAN.flatMap((t,a)=>CHANG[a].map((c,b)=>({...t,...c,tran:a,chang:b,khoa:b===2?t.id:t.id+'-'+(b+1)})));
-for(const m of MAN){m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
+// càng về sau giặc càng đông: hệ số theo trận, chỉnh bằng bot.js
+const HE=[1,1,1,1.15,1.2,1.04,1.22,1.15,.7,1.12,1.3,1.1,1.05],HEM={16:.9,25:.95,26:.85,28:.92,38:.9};
+for(const[i,m]of MAN.entries()){if(m.tran>2)m.tang=+(m.tang*HE[m.tran]*(HEM[i]||1)).toFixed(3);m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
 /* kỹ năng hỗ trợ: cây ba nhánh, mỗi nhánh có một chỗ rẽ hai đường. gia: điểm để học. hoi: giây chờ dùng lại. nham: phải chỉ ô */
 const KN={
  muaten:{nhanh:0,bac:0,gia:3,hoi:34,nham:1,ten:'Mưa tên',mo:'Chỉ một ô, tên rơi xuống chín ô quanh đó.'},
@@ -107,7 +109,7 @@ function xetRut(G,q){if(!QUAN[q.k].rut)return'khong';if(G.nghiRut>0)return'cho';
 function rut(G,x,y){const q=taiO(G,x,y);if(!q||G.het)return'';const k=xetRut(G,q);if(k!=='duoc')return k;const ds=keDuoi(G,q);G.bay.push({x:q.x0,y,t:4.5,q});q.x0=cuaLui(G,q);q.chay=1;G.nghiRut=RUT;for(const e of ds)e.duoi=e.k==='tuong'?1.5:3;G.su.push({l:'rut',x,y});return k}
 const themKhi=(G,n)=>{if(G.khi<100&&(G.khi=Math.min(100,G.khi+n))>=100)G.su.push({l:'day'})};
 function sapBay(G,b){const ds=banPhuc(G,b.x,b.y,b.q),o=G.giac.filter(e=>e.hp>0&&e.y===b.y&&Math.abs(e.x-b.x)<.95).sort((a,c)=>Math.abs(a.x-b.x)-Math.abs(c.x-b.x));let n=50;const tu=[];if(b.q.hp>0&&QUAN[b.q.k].st)ds.push(b.q);for(const q of ds){n+=DANH[q.k]*(trongTre(G,q)?2:1);q.giat=.25;tu.push({x:q.x,y:q.y,k:q.k})}
-  o.forEach((e,i)=>{e.so=Math.max(e.so,e.k==='tuong'?.8:1.6);e.ho=4;e.duoi=0;trung(G,e,n*(i?.6:1),{qua:1,cham:ds.some(q=>q.k==='luoi')})});const ben=tu.filter(q=>q.y!==b.y).length;if(ben){G.trungKe++;themKhi(G,14+5*ben)}G.su.push({l:'bay',x:b.x,y:b.y,n:ben,tu})}
+  o.forEach((e,i)=>{e.so=Math.max(e.so,e.k==='tuong'?.8:1.6);e.ho=4;e.duoi=0;trung(G,e,n*(i?.6:1),{qua:1,cham:ds.some(q=>q.k==='luoi')})});const ben=tu.filter(q=>q.y!==b.y).length;if(ben){G.trungKe++;if(!G.t.bang)G.bo.push({x:b.x,y:b.y,n:25,t:0});themKhi(G,14+5*ben)}G.su.push({l:'bay',x:b.x,y:b.y,n:ben,tu})}
 /* Tổng phản công: khí thế đầy thì đánh trống, mỗi trận một đòn */
 const CHAY={voi:[3.2,700],be:[2.6,480],dalan:[3.6,430],hoaho:[3,460]};
 function danhTrong(G){if(G.khi<100||G.het||G.lenh)return false;const k=G.t.chieu;G.khi=0;G.lenh={k,t:{ten:1.7,phao:2.6}[k]||.1,n:0};const a=G.giac.filter(song);
@@ -120,7 +122,7 @@ function danhTrong(G){if(G.khi<100||G.het||G.lenh)return false;const k=G.t.chieu
   G.su.push({l:'tong',k});return true}
 // dùng kỹ năng thứ i vào ô x,y. Trả về true nếu dùng được
 function dungKN(G,i,x,y){const c=G.kn[i];if(!c||c.cho>0||G.het)return false;const k=c.k,co=G.co,t=G.t;if(KN[k].nham&&!t.hang.includes(y))return false;const trong9=(r=1.5)=>G.giac.filter(e=>e.hp>0&&Math.abs(e.y-y)<=1&&Math.abs(e.x-x)<=r);
-  if(k==='muaten'){const a=co.has('tenlua');for(const e of trong9())trung(G,e,a?225:150,{qua:1,lua:a})}
+  if(k==='muaten'){const a=co.has('tenlua');for(const e of trong9())trung(G,e,a?225:150,{qua:1,lua:a,xa:1})}
   else if(k==='khoimu'){for(const e of trong9(co.has('khoirong')?2.5:1.5)){e.so=Math.max(e.so,e.k==='tuong'?1.5:3.5);if(co.has('khoicay'))e.ho=Math.max(e.ho,6)}}
   else if(k==='voixung')G.xong.push({l:'voi',x:-1,y,v:3.2,st:620,da:new Set});
   else if(k==='dunglu'){let n=0;for(const v of[y-1,y,y+1])if(duocDat(G,'luy',x,v)&&!G.giac.some(e=>e.y===v&&Math.abs(e.x-x)<.5)){n++;const m=QUAN.luy.mau*.45*(co.has('luychac')?1.4:1);G.quan.push({id:++G.id,k:'luy',x0:x,x,y:v,hp:m,max:m,cho:.4,giat:0,dau:0,t:0});G.su.push({l:'dat',x,y:v,kn:1})}if(!n)return false}
@@ -129,17 +131,19 @@ function dungKN(G,i,x,y){const c=G.kn[i];if(!c||c.cho>0||G.het)return false;cons
   c.cho=c.hoi;G.su.push({l:'kn',k,x,y,rong:co.has('khoirong'),lua:co.has('tenlua')});return true}
 const nhatLua=(G,b)=>{if(b.lay)return;b.lay=1;G.lua+=b.n;G.su.push({l:'lua',b})};
 const diemDot=(t,i)=>{const d=t.nen+t.tang*i;return Math.round(laCo(t,i)?d*2+3:d)};
-function chiaDot(G){const t=G.t,i=G.dot,co=laCo(t,i);let d=diemDot(t,i),n=0;const R=Math.random,ds=[];
+// số quân tiên phong ở đợt thường: về sau càng dày, để việc nhử luôn có ích
+const TP=(a,i,de)=>a<3||de?i>3&&i%3===0||a===1&&i===2?1:0:i>2&&i%3===0?i>8?2:1:0;
+function chiaDot(G){const t=G.t,i=G.dot,co=laCo(t,i);let d=Math.round(diemDot(t,i)*(G.muc==='de'&&G.tran>2&&!t.bang?.62:1)),n=0;const R=Math.random,ds=[];
   if(t.tuong===i)ds.push('tuong');
   const l=t.loai.filter(q=>q[1]<=i).map(q=>q[0]);if(t.loai.some(q=>q[1]===i&&i)){const k=t.loai.find(q=>q[1]===i)[0];ds.push(k);d-=GIAC[k].diem}
-  const tp=G.tran>0?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:i>3&&i%3===0||G.tran===1&&i===2?1:0:0;for(let j=0;j<tp;j++)ds.push('tien');
+  const tp=G.tran>0?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:TP(G.tran,i,G.muc==='de'):0;for(let j=0;j<tp;j++)ds.push('tien');
   while(d>0&&n++<60){const c=l.filter(k=>GIAC[k].diem<=d),k=c[Math.floor(R()**1.15*c.length)];ds.push(k);d-=GIAC[k].diem}
   let hg=[];ds.forEach((k,j)=>{const hop=t.hang.filter(y=>!(t.nuoc.includes(y)&&(k==='ky'||k==='thang'))&&(k!=='tuong'||y===2));const nua=hg.filter(y=>hop.includes(y));if(!nua.length)hg=[...t.hang].sort(()=>R()-.5);let y=(nua.length?nua:hg.filter(y=>hop.includes(y)))[0];
     if(y===G.hangTruoc&&hop.length>1&&!j)y=hop.filter(q=>q!==y)[Math.floor(R()*(hop.length-1))];hg=hg.filter(q=>q!==y);if(!j)G.hangTruoc=y;G.hangCho.push({k,y,t:G.gio+(co?3:0)+j*(co?.75:1.6)*(.6+R()*.8)})});
   G.dot++;G.ke=NGHI+(co?6:0);G.su.push({l:co?'dotlon':'dot',cuoi:G.dot===t.dot})}
 function sinh(G,k,y,x=MEP){const q=GIAC[k],m=MUC[G.muc].k*(G.t.votan?1+G.dot*.02:1);G.giac.push({id:++G.id,k,y,x,hp:q.mau*m,max:q.mau*m,khien:(q.khien||0)*m,kmax:(q.khien||0)*m,v:q.v*(.92+Math.random()*.16),nhay:q.nhay||0,che:q.che||0,thang:q.thang||0,cham:0,so:0,ho:0,duoi:0,lui:0,ngam:1,dau:0,d:Math.random()*3,goi:8,bo:0,lech:((G.id*37)%5-2)*.035})}
 // da: ném qua khiên. lua: đốt, hết chậm
-function trung(G,e,n,{qua,lua,cham}={}){if(e.hp<=0)return;e.dau=.12;if(e.che){if(qua){e.che=0;e.so=Math.max(e.so,.6);G.su.push({l:'vo',x:e.x,y:e.y,k:e.k})}else n*=.22}if(e.ho>0)n*=1.4;if(e.khien>0&&!qua){const a=Math.min(e.khien,n);e.khien-=a;n-=a;if(e.khien<=0){e.khien=0;if(!e.thang)G.su.push({l:'vo',x:e.x,y:e.y,k:e.k});else e.thang=0}}e.hp-=n;if(lua)e.cham=0;if(cham)e.cham=3;if(e.hp<=0){G.diet++;themKhi(G,GIAC[e.k].diem*.9);G.su.push({l:'chet',x:e.x,y:e.y,k:e.k,lua,bay:e.ho>0})}}
+function trung(G,e,n,{qua,lua,cham,xa}={}){if(e.hp<=0)return;e.dau=.12;if(e.che){if(qua&&!xa){e.che=0;e.so=Math.max(e.so,.6);G.su.push({l:'vo',x:e.x,y:e.y,k:e.k})}else n*=xa?.45:G.tran>3&&G.muc!=='de'?.15:.22}if(e.ho>0)n*=1.4;if(e.khien>0&&!qua){const a=Math.min(e.khien,n);e.khien-=a;n-=a;if(e.khien<=0){e.khien=0;if(!e.thang)G.su.push({l:'vo',x:e.x,y:e.y,k:e.k});else e.thang=0}}e.hp-=n;if(lua)e.cham=0;if(cham)e.cham=3;if(e.hp<=0){G.diet++;themKhi(G,GIAC[e.k].diem*.9);G.su.push({l:'chet',x:e.x,y:e.y,k:e.k,lua,bay:e.ho>0})}}
 const song=e=>e.hp>0;
 const banTen=(G,q,c)=>G.dan.push({l:q.k==='luoi'?'luoi':'ten',x:q.x+.3,y:q.y,st:c.st*(G.co.has('muisat')?1.15:1)});
 function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G.nghiRut-dt);G.hang=Math.max(0,G.hang-dt);G.sang=Math.max(0,G.sang-dt);
@@ -148,7 +152,7 @@ function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G
   for(const c of G.xong){c.x+=c.v*dt;for(const e of G.giac)if(song(e)&&e.y===c.y&&!c.da.has(e)&&Math.abs(e.x-c.x)<.5){c.da.add(e);if(c.l==='dalan')e.so=1.2;trung(G,e,c.st,{qua:1,lua:c.l==='be'||c.l==='hoaho'});G.su.push({l:'trung',x:e.x,y:e.y,lua:c.l!=='dalan'&&c.l!=='voi'})}}G.xong=G.xong.filter(c=>c.x<COT+1);
   for(const c of G.kn)if(c.cho>0)c.cho=Math.max(0,c.cho-dt);
   for(const c of G.the)if(c.cho>0)c.cho=Math.max(0,c.cho-dt);
-  if(t.bang&&(G.bangT-=dt)<=0){G.bangT=G.dot<2?3:5.6;if(G.the.length<7){const k=t.bang[Math.floor(Math.random()*t.bang.length)];G.the.push({k,cho:0,moi:G.gio})}}
+  if(t.bang&&(G.bangT-=dt)<=0){G.bangT=G.dot<2?3:5.6;if(G.the.length<7){const ds=t.bang.filter(k=>G.the.filter(c=>c.k===k).length<2),k=ds[Math.floor(Math.random()*ds.length)];G.the.push({k,cho:0,moi:G.gio})}}
   if(!t.dem&&!t.bang&&(G.roi-=dt)<=0){G.roi=7.5+Math.random()*2;G.bo.push({x:.5+Math.random()*(COT-1.5),y:t.hang[Math.floor(Math.random()*t.hang.length)],n:25,t:0,roi:1})}
   for(const b of G.bo){b.t+=dt;if(b.t>6&&!b.lay)nhatLua(G,b)}G.bo=G.bo.filter(b=>!b.lay);
   if(t.trieu){const c=G.gio%30>=17?1:0;if(c!==G.can){G.can=c;G.su.push({l:'trieu',can:c})}}
@@ -166,11 +170,11 @@ function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G
     const a=G.giac.filter(e=>song(e)&&e.y===q.y&&e.x>q.x-.35&&e.x<COT-.2);if(!a.length)continue;
     if(c.tam){const g=a.filter(e=>e.x-q.x<c.tam);if(!g.length)continue;q.cho=c.nh;q.giat=.25;for(const e of g)trung(G,e,c.st);G.su.push({l:'dam',x:q.x,y:q.y});continue}
     q.cho=c.nh;q.giat=.22;if(q.k==='da'){const e=a.reduce((m,e)=>e.x<m.x?e:m);G.dan.push({l:'da',x:q.x,y:q.y,x0:q.x,x1:Math.max(q.x+.6,e.x-(e.an||e.so>0?0:e.v*.85)),t:0,bay:.95,st:c.st*(G.co.has('muisat')?1.15:1)})}
-    else if(q.k==='phao'){for(const e of a)trung(G,e,c.st*(G.co.has('muisat')?1.15:1),{qua:1});G.su.push({l:'phaoban',x:q.x,y:q.y})}
+    else if(q.k==='phao'){for(const e of a)trung(G,e,c.st*(G.co.has('muisat')?1.15:1),{qua:1,xa:1});G.su.push({l:'phaoban',x:q.x,y:q.y})}
     else{banTen(G,q,c);if(c.hai)q.ban2=.16}}
   G.quan=G.quan.filter(q=>q.hp>0||(['chong','rom','voi'].includes(q.k)||G.su.push({l:'mat',x:q.x,y:q.y}),false));
   // đạn
-  for(const d of G.dan){if(d.l==='da'){d.t+=dt;d.x=d.x0+(d.x1-d.x0)*Math.min(1,d.t/d.bay);if(d.t>=d.bay){d.xong=1;G.su.push({l:'roi',x:d.x1,y:d.y});for(const e of G.giac)if(Math.abs(e.y-d.y)<=1&&Math.hypot(e.x-d.x1,(e.y-d.y)*1.1)<(e.y===d.y?.7:1.2))trung(G,e,e.y===d.y?d.st:d.st*.35,{qua:1})}continue}
+  for(const d of G.dan){if(d.l==='da'){d.t+=dt;d.x=d.x0+(d.x1-d.x0)*Math.min(1,d.t/d.bay);if(d.t>=d.bay){d.xong=1;G.su.push({l:'roi',x:d.x1,y:d.y});for(const e of G.giac)if(Math.abs(e.y-d.y)<=1&&Math.hypot(e.x-d.x1,(e.y-d.y)*1.1)<(e.y===d.y?.7:1.2))trung(G,e,e.y===d.y?d.st:d.st*.35,{qua:1,xa:1})}continue}
     if(d.l==='giac'){d.x-=5*dt;const q=G.quan.find(q=>q.hp>0&&q.y===d.y&&q.k!=='chong'&&!q.chay&&!trongTre(G,q)&&Math.abs(q.x+.15-d.x)<.15);if(q){q.hp-=d.st;q.dau=.12;d.xong=1;G.su.push({l:'trung',x:d.x,y:d.y})}else if(d.x<-.8)d.xong=1;continue}
     const x=d.x;d.x+=6.2*dt;if(d.l==='ten'&&!d.lua&&G.quan.some(q=>q.k==='duoc'&&q.y===d.y&&q.x>x-.01&&q.x<=d.x))d.lua=1;
     const e=G.giac.filter(e=>song(e)&&e.y===d.y&&e.x>x-.3&&e.x-.22<=d.x).sort((a,b)=>a.x-b.x)[0];if(e){d.xong=1;trung(G,e,d.st*(d.lua?2:1),{lua:d.lua,cham:d.l==='luoi'});G.su.push({l:'trung',x:e.x-.15,y:e.y,lua:d.lua,sat:e.khien>0||e.che})}else if(d.x>COT+.6)d.xong=1}

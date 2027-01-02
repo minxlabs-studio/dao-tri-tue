@@ -111,6 +111,8 @@ body.danh{overflow:hidden}
 .dayQ{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center}.dayQ canvas{width:100%;aspect-ratio:1.62;border:3px solid var(--muc);border-radius:14px;display:block}.nhanM{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#a8331f}.nhanM b{background:var(--vang);color:var(--muc);border-radius:9px;padding:1px 10px}#the .chinhD{font-size:19px;font-weight:700;line-height:1.3;margin-top:0}.dayQ dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;line-height:1.35}.dayQ dt{font-weight:800}.dayQ dd{margin:0}.xemQ{display:block;margin:8px 0 14px}
 @media(max-width:620px) and (orientation:portrait){.dayQ{grid-template-columns:1fr;gap:10px}.dayQ canvas{aspect-ratio:1.5}}
 @media(orientation:landscape) and (max-height:520px){#the .chinhD{font-size:17px}.dayQ dl{margin-top:5px;gap:3px 10px}}
+/* cầm dọc: câu nhắc nằm riêng một dòng cao cố định, để sân không co giãn theo chữ */
+@media(orientation:portrait) and (max-width:620px){#duoi{flex-wrap:wrap;row-gap:4px}#tip{order:-1;flex:0 0 100%;height:40px;min-height:40px;max-height:40px;justify-content:center;text-align:center}#kn{margin-left:auto}}
 </style></head><body>
 <div id="tai"><picture><source media="(orientation:portrait)" srcset="hinh/tai.webp"><img alt="" src="hinh/bia.webp"></picture><b>Ý chí Việt Nam</b><div><em>Đang gọi quân…</em><i><img alt="" src="hinh/nhu-chay.webp"></i></div></div>
 <section class="man on" id="mo"><div id="bia"><img src="hinh/bia.webp" alt="Voi chiến và quân ta xông trận"><div><h1>Ý chí Việt Nam</h1><p class="lead" style="text-shadow:0 0 4px #fffaf0,0 0 4px #fffaf0,0 0 6px #fffaf0;font-weight:600">Nhường đất để nhử giặc, rồi đánh úp từ hai bên.</p></div></div>

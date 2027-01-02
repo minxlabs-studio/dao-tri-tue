@@ -111,6 +111,8 @@ body.danh{overflow:hidden}
 .dayQ{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center}.dayQ canvas{width:100%;aspect-ratio:1.62;border:3px solid var(--muc);border-radius:14px;display:block}.nhanM{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#a8331f}.nhanM b{background:var(--vang);color:var(--muc);border-radius:9px;padding:1px 10px}#the .chinhD{font-size:19px;font-weight:700;line-height:1.3;margin-top:0}.dayQ dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;line-height:1.35}.dayQ dt{font-weight:800}.dayQ dd{margin:0}.xemQ{display:block;margin:8px 0 14px}
 @media(max-width:620px) and (orientation:portrait){.dayQ{grid-template-columns:1fr;gap:10px}.dayQ canvas{aspect-ratio:1.5}}
 @media(orientation:landscape) and (max-height:520px){#the .chinhD{font-size:17px}.dayQ dl{margin-top:5px;gap:3px 10px}}
+/* cầm dọc: câu nhắc nằm riêng một dòng cao cố định, để sân không co giãn theo chữ */
+@media(orientation:portrait) and (max-width:620px){#duoi{flex-wrap:wrap;row-gap:4px}#tip{order:-1;flex:0 0 100%;height:40px;min-height:40px;max-height:40px;justify-content:center;text-align:center}#kn{margin-left:auto}}
 </style></head><body>
 <div id="tai"><picture><source media="(orientation:portrait)" srcset="hinh/tai.webp"><img alt="" src="hinh/bia.webp"></picture><b>Ý chí Việt Nam</b><div><em>Đang gọi quân…</em><i><img alt="" src="hinh/nhu-chay.webp"></i></div></div>
 <section class="man on" id="mo"><div id="bia"><img src="hinh/bia.webp" alt="Voi chiến và quân ta xông trận"><div><h1>Ý chí Việt Nam</h1><p class="lead" style="text-shadow:0 0 4px #fffaf0,0 0 4px #fffaf0,0 0 6px #fffaf0;font-weight:600">Nhường đất để nhử giặc, rồi đánh úp từ hai bên.</p></div></div>
@@ -719,7 +721,7 @@ const GIAC={
  ky:{ten:'Kị binh',mau:230,v:.36,an:90,nhay:1,diem:3,meo:'Nhảy qua quân đầu tiên gặp phải. Lính giáo chặn được.'},
  thang:{ten:'Lính vác thang',mau:290,khien:150,v:.3,an:90,thang:1,diem:3,meo:'Bắc thang lên lũy tre cho cả đám trèo qua.'},
  giap:{ten:'Lính giáp sắt',mau:190,khien:880,v:.18,an:100,diem:4,meo:'Rất trâu. Dùng chậu lửa, lính giáo hoặc máy ném đá.'},
- tien:{ten:'Quân tiên phong',mau:560,v:.24,an:120,diem:4,che:1,meo:'Giáp trước dày, tên bắn thẳng gần như vô ích. Nhử vào bẫy để đánh vào sườn là vỡ trận.'},
+ tien:{ten:'Quân tiên phong',mau:560,v:.24,an:120,diem:4,che:1,meo:'Giáp dày, tên với đá gần như vô ích. Nhử vào bẫy là vỡ giáp, còn nhặt được lúa.'},
  co:{ten:'Lính cầm cờ',mau:250,v:.23,an:60,diem:3,meo:'Còn cờ thì cả hàng đi nhanh, đánh mạnh. Nhử vào bẫy để hạ trước.'},
  cung:{ten:'Cung thủ',mau:190,v:.2,an:60,tam:3.3,st:26,nh:1.7,diem:3,meo:'Đứng xa bắn tới. Quân nấp bụi tre thì nó không thấy. Nhử thì nó bỏ cung chạy vào.'},
  xe:{ten:'Xe phá thành',mau:1250,v:.15,nghien:1,diem:7,meo:'Cán nát mọi thứ. Hố chông hoặc rơm lửa phá được.'},
@@ -759,7 +761,9 @@ const CHANG=[
 // năm thời kì, từ cổ đại tới cận đại
 const THOI=[{ten:'Cổ đại',phu:'Nước Âu Lạc',nam:'Trước Công nguyên',tran:[0]},{ten:'Nghìn năm Bắc thuộc',phu:'Khởi nghĩa giành độc lập',nam:'Năm 40 đến 938',tran:[1,2,3]},{ten:'Thời Lý, Trần',phu:'Chống Tống, chống Nguyên',nam:'1077 đến 1288',tran:[4,5,6,7]},{ten:'Thời Lê, Tây Sơn',phu:'Chống Minh, Xiêm, Thanh',nam:'1427 đến 1789',tran:[8,9,10]},{ten:'Cận đại',phu:'Chống Pháp',nam:'1858 đến 1873',tran:[11,12]}];
 const MAN=TRAN.flatMap((t,a)=>CHANG[a].map((c,b)=>({...t,...c,tran:a,chang:b,khoa:b===2?t.id:t.id+'-'+(b+1)})));
-for(const m of MAN){m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
+// càng về sau giặc càng đông: hệ số theo trận, chỉnh bằng bot.js
+const HE=[1,1,1,1.15,1.2,1.04,1.22,1.15,.7,1.12,1.3,1.1,1.05],HEM={16:.9,25:.95,26:.85,28:.92,38:.9};
+for(const[i,m]of MAN.entries()){if(m.tran>2)m.tang=+(m.tang*HE[m.tran]*(HEM[i]||1)).toFixed(3);m.nuoc=m.nuoc.filter(y=>m.hang.includes(y));m.tre=m.tre.filter(d=>m.hang.includes(d[1]))}
 /* kỹ năng hỗ trợ: cây ba nhánh, mỗi nhánh có một chỗ rẽ hai đường. gia: điểm để học. hoi: giây chờ dùng lại. nham: phải chỉ ô */
 const KN={
  muaten:{nhanh:0,bac:0,gia:3,hoi:34,nham:1,ten:'Mưa tên',mo:'Chỉ một ô, tên rơi xuống chín ô quanh đó.'},
@@ -802,7 +806,7 @@ function xetRut(G,q){if(!QUAN[q.k].rut)return'khong';if(G.nghiRut>0)return'cho';
 function rut(G,x,y){const q=taiO(G,x,y);if(!q||G.het)return'';const k=xetRut(G,q);if(k!=='duoc')return k;const ds=keDuoi(G,q);G.bay.push({x:q.x0,y,t:4.5,q});q.x0=cuaLui(G,q);q.chay=1;G.nghiRut=RUT;for(const e of ds)e.duoi=e.k==='tuong'?1.5:3;G.su.push({l:'rut',x,y});return k}
 const themKhi=(G,n)=>{if(G.khi<100&&(G.khi=Math.min(100,G.khi+n))>=100)G.su.push({l:'day'})};
 function sapBay(G,b){const ds=banPhuc(G,b.x,b.y,b.q),o=G.giac.filter(e=>e.hp>0&&e.y===b.y&&Math.abs(e.x-b.x)<.95).sort((a,c)=>Math.abs(a.x-b.x)-Math.abs(c.x-b.x));let n=50;const tu=[];if(b.q.hp>0&&QUAN[b.q.k].st)ds.push(b.q);for(const q of ds){n+=DANH[q.k]*(trongTre(G,q)?2:1);q.giat=.25;tu.push({x:q.x,y:q.y,k:q.k})}
-  o.forEach((e,i)=>{e.so=Math.max(e.so,e.k==='tuong'?.8:1.6);e.ho=4;e.duoi=0;trung(G,e,n*(i?.6:1),{qua:1,cham:ds.some(q=>q.k==='luoi')})});const ben=tu.filter(q=>q.y!==b.y).length;if(ben){G.trungKe++;themKhi(G,14+5*ben)}G.su.push({l:'bay',x:b.x,y:b.y,n:ben,tu})}
+  o.forEach((e,i)=>{e.so=Math.max(e.so,e.k==='tuong'?.8:1.6);e.ho=4;e.duoi=0;trung(G,e,n*(i?.6:1),{qua:1,cham:ds.some(q=>q.k==='luoi')})});const ben=tu.filter(q=>q.y!==b.y).length;if(ben){G.trungKe++;if(!G.t.bang)G.bo.push({x:b.x,y:b.y,n:25,t:0});themKhi(G,14+5*ben)}G.su.push({l:'bay',x:b.x,y:b.y,n:ben,tu})}
 /* Tổng phản công: khí thế đầy thì đánh trống, mỗi trận một đòn */
 const CHAY={voi:[3.2,700],be:[2.6,480],dalan:[3.6,430],hoaho:[3,460]};
 function danhTrong(G){if(G.khi<100||G.het||G.lenh)return false;const k=G.t.chieu;G.khi=0;G.lenh={k,t:{ten:1.7,phao:2.6}[k]||.1,n:0};const a=G.giac.filter(song);
@@ -815,7 +819,7 @@ function danhTrong(G){if(G.khi<100||G.het||G.lenh)return false;const k=G.t.chieu
   G.su.push({l:'tong',k});return true}
 // dùng kỹ năng thứ i vào ô x,y. Trả về true nếu dùng được
 function dungKN(G,i,x,y){const c=G.kn[i];if(!c||c.cho>0||G.het)return false;const k=c.k,co=G.co,t=G.t;if(KN[k].nham&&!t.hang.includes(y))return false;const trong9=(r=1.5)=>G.giac.filter(e=>e.hp>0&&Math.abs(e.y-y)<=1&&Math.abs(e.x-x)<=r);
-  if(k==='muaten'){const a=co.has('tenlua');for(const e of trong9())trung(G,e,a?225:150,{qua:1,lua:a})}
+  if(k==='muaten'){const a=co.has('tenlua');for(const e of trong9())trung(G,e,a?225:150,{qua:1,lua:a,xa:1})}
   else if(k==='khoimu'){for(const e of trong9(co.has('khoirong')?2.5:1.5)){e.so=Math.max(e.so,e.k==='tuong'?1.5:3.5);if(co.has('khoicay'))e.ho=Math.max(e.ho,6)}}
   else if(k==='voixung')G.xong.push({l:'voi',x:-1,y,v:3.2,st:620,da:new Set});
   else if(k==='dunglu'){let n=0;for(const v of[y-1,y,y+1])if(duocDat(G,'luy',x,v)&&!G.giac.some(e=>e.y===v&&Math.abs(e.x-x)<.5)){n++;const m=QUAN.luy.mau*.45*(co.has('luychac')?1.4:1);G.quan.push({id:++G.id,k:'luy',x0:x,x,y:v,hp:m,max:m,cho:.4,giat:0,dau:0,t:0});G.su.push({l:'dat',x,y:v,kn:1})}if(!n)return false}
@@ -824,17 +828,19 @@ function dungKN(G,i,x,y){const c=G.kn[i];if(!c||c.cho>0||G.het)return false;cons
   c.cho=c.hoi;G.su.push({l:'kn',k,x,y,rong:co.has('khoirong'),lua:co.has('tenlua')});return true}
 const nhatLua=(G,b)=>{if(b.lay)return;b.lay=1;G.lua+=b.n;G.su.push({l:'lua',b})};
 const diemDot=(t,i)=>{const d=t.nen+t.tang*i;return Math.round(laCo(t,i)?d*2+3:d)};
-function chiaDot(G){const t=G.t,i=G.dot,co=laCo(t,i);let d=diemDot(t,i),n=0;const R=Math.random,ds=[];
+// số quân tiên phong ở đợt thường: về sau càng dày, để việc nhử luôn có ích
+const TP=(a,i,de)=>a<3||de?i>3&&i%3===0||a===1&&i===2?1:0:i>2&&i%3===0?i>8?2:1:0;
+function chiaDot(G){const t=G.t,i=G.dot,co=laCo(t,i);let d=Math.round(diemDot(t,i)*(G.muc==='de'&&G.tran>2&&!t.bang?.62:1)),n=0;const R=Math.random,ds=[];
   if(t.tuong===i)ds.push('tuong');
   const l=t.loai.filter(q=>q[1]<=i).map(q=>q[0]);if(t.loai.some(q=>q[1]===i&&i)){const k=t.loai.find(q=>q[1]===i)[0];ds.push(k);d-=GIAC[k].diem}
-  const tp=G.tran>0?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:i>3&&i%3===0||G.tran===1&&i===2?1:0:0;for(let j=0;j<tp;j++)ds.push('tien');
+  const tp=G.tran>0?co?[1,1,1,1,2,2,2,2,2,2,3][G.tran]||2:TP(G.tran,i,G.muc==='de'):0;for(let j=0;j<tp;j++)ds.push('tien');
   while(d>0&&n++<60){const c=l.filter(k=>GIAC[k].diem<=d),k=c[Math.floor(R()**1.15*c.length)];ds.push(k);d-=GIAC[k].diem}
   let hg=[];ds.forEach((k,j)=>{const hop=t.hang.filter(y=>!(t.nuoc.includes(y)&&(k==='ky'||k==='thang'))&&(k!=='tuong'||y===2));const nua=hg.filter(y=>hop.includes(y));if(!nua.length)hg=[...t.hang].sort(()=>R()-.5);let y=(nua.length?nua:hg.filter(y=>hop.includes(y)))[0];
     if(y===G.hangTruoc&&hop.length>1&&!j)y=hop.filter(q=>q!==y)[Math.floor(R()*(hop.length-1))];hg=hg.filter(q=>q!==y);if(!j)G.hangTruoc=y;G.hangCho.push({k,y,t:G.gio+(co?3:0)+j*(co?.75:1.6)*(.6+R()*.8)})});
   G.dot++;G.ke=NGHI+(co?6:0);G.su.push({l:co?'dotlon':'dot',cuoi:G.dot===t.dot})}
 function sinh(G,k,y,x=MEP){const q=GIAC[k],m=MUC[G.muc].k*(G.t.votan?1+G.dot*.02:1);G.giac.push({id:++G.id,k,y,x,hp:q.mau*m,max:q.mau*m,khien:(q.khien||0)*m,kmax:(q.khien||0)*m,v:q.v*(.92+Math.random()*.16),nhay:q.nhay||0,che:q.che||0,thang:q.thang||0,cham:0,so:0,ho:0,duoi:0,lui:0,ngam:1,dau:0,d:Math.random()*3,goi:8,bo:0,lech:((G.id*37)%5-2)*.035})}
 // da: ném qua khiên. lua: đốt, hết chậm
-function trung(G,e,n,{qua,lua,cham}={}){if(e.hp<=0)return;e.dau=.12;if(e.che){if(qua){e.che=0;e.so=Math.max(e.so,.6);G.su.push({l:'vo',x:e.x,y:e.y,k:e.k})}else n*=.22}if(e.ho>0)n*=1.4;if(e.khien>0&&!qua){const a=Math.min(e.khien,n);e.khien-=a;n-=a;if(e.khien<=0){e.khien=0;if(!e.thang)G.su.push({l:'vo',x:e.x,y:e.y,k:e.k});else e.thang=0}}e.hp-=n;if(lua)e.cham=0;if(cham)e.cham=3;if(e.hp<=0){G.diet++;themKhi(G,GIAC[e.k].diem*.9);G.su.push({l:'chet',x:e.x,y:e.y,k:e.k,lua,bay:e.ho>0})}}
+function trung(G,e,n,{qua,lua,cham,xa}={}){if(e.hp<=0)return;e.dau=.12;if(e.che){if(qua&&!xa){e.che=0;e.so=Math.max(e.so,.6);G.su.push({l:'vo',x:e.x,y:e.y,k:e.k})}else n*=xa?.45:G.tran>3&&G.muc!=='de'?.15:.22}if(e.ho>0)n*=1.4;if(e.khien>0&&!qua){const a=Math.min(e.khien,n);e.khien-=a;n-=a;if(e.khien<=0){e.khien=0;if(!e.thang)G.su.push({l:'vo',x:e.x,y:e.y,k:e.k});else e.thang=0}}e.hp-=n;if(lua)e.cham=0;if(cham)e.cham=3;if(e.hp<=0){G.diet++;themKhi(G,GIAC[e.k].diem*.9);G.su.push({l:'chet',x:e.x,y:e.y,k:e.k,lua,bay:e.ho>0})}}
 const song=e=>e.hp>0;
 const banTen=(G,q,c)=>G.dan.push({l:q.k==='luoi'?'luoi':'ten',x:q.x+.3,y:q.y,st:c.st*(G.co.has('muisat')?1.15:1)});
 function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G.nghiRut-dt);G.hang=Math.max(0,G.hang-dt);G.sang=Math.max(0,G.sang-dt);
@@ -843,7 +849,7 @@ function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G
   for(const c of G.xong){c.x+=c.v*dt;for(const e of G.giac)if(song(e)&&e.y===c.y&&!c.da.has(e)&&Math.abs(e.x-c.x)<.5){c.da.add(e);if(c.l==='dalan')e.so=1.2;trung(G,e,c.st,{qua:1,lua:c.l==='be'||c.l==='hoaho'});G.su.push({l:'trung',x:e.x,y:e.y,lua:c.l!=='dalan'&&c.l!=='voi'})}}G.xong=G.xong.filter(c=>c.x<COT+1);
   for(const c of G.kn)if(c.cho>0)c.cho=Math.max(0,c.cho-dt);
   for(const c of G.the)if(c.cho>0)c.cho=Math.max(0,c.cho-dt);
-  if(t.bang&&(G.bangT-=dt)<=0){G.bangT=G.dot<2?3:5.6;if(G.the.length<7){const k=t.bang[Math.floor(Math.random()*t.bang.length)];G.the.push({k,cho:0,moi:G.gio})}}
+  if(t.bang&&(G.bangT-=dt)<=0){G.bangT=G.dot<2?3:5.6;if(G.the.length<7){const ds=t.bang.filter(k=>G.the.filter(c=>c.k===k).length<2),k=ds[Math.floor(Math.random()*ds.length)];G.the.push({k,cho:0,moi:G.gio})}}
   if(!t.dem&&!t.bang&&(G.roi-=dt)<=0){G.roi=7.5+Math.random()*2;G.bo.push({x:.5+Math.random()*(COT-1.5),y:t.hang[Math.floor(Math.random()*t.hang.length)],n:25,t:0,roi:1})}
   for(const b of G.bo){b.t+=dt;if(b.t>6&&!b.lay)nhatLua(G,b)}G.bo=G.bo.filter(b=>!b.lay);
   if(t.trieu){const c=G.gio%30>=17?1:0;if(c!==G.can){G.can=c;G.su.push({l:'trieu',can:c})}}
@@ -861,11 +867,11 @@ function buoc(G,dt){if(G.het)return;G.gio+=dt;const t=G.t;G.nghiRut=Math.max(0,G
     const a=G.giac.filter(e=>song(e)&&e.y===q.y&&e.x>q.x-.35&&e.x<COT-.2);if(!a.length)continue;
     if(c.tam){const g=a.filter(e=>e.x-q.x<c.tam);if(!g.length)continue;q.cho=c.nh;q.giat=.25;for(const e of g)trung(G,e,c.st);G.su.push({l:'dam',x:q.x,y:q.y});continue}
     q.cho=c.nh;q.giat=.22;if(q.k==='da'){const e=a.reduce((m,e)=>e.x<m.x?e:m);G.dan.push({l:'da',x:q.x,y:q.y,x0:q.x,x1:Math.max(q.x+.6,e.x-(e.an||e.so>0?0:e.v*.85)),t:0,bay:.95,st:c.st*(G.co.has('muisat')?1.15:1)})}
-    else if(q.k==='phao'){for(const e of a)trung(G,e,c.st*(G.co.has('muisat')?1.15:1),{qua:1});G.su.push({l:'phaoban',x:q.x,y:q.y})}
+    else if(q.k==='phao'){for(const e of a)trung(G,e,c.st*(G.co.has('muisat')?1.15:1),{qua:1,xa:1});G.su.push({l:'phaoban',x:q.x,y:q.y})}
     else{banTen(G,q,c);if(c.hai)q.ban2=.16}}
   G.quan=G.quan.filter(q=>q.hp>0||(['chong','rom','voi'].includes(q.k)||G.su.push({l:'mat',x:q.x,y:q.y}),false));
   // đạn
-  for(const d of G.dan){if(d.l==='da'){d.t+=dt;d.x=d.x0+(d.x1-d.x0)*Math.min(1,d.t/d.bay);if(d.t>=d.bay){d.xong=1;G.su.push({l:'roi',x:d.x1,y:d.y});for(const e of G.giac)if(Math.abs(e.y-d.y)<=1&&Math.hypot(e.x-d.x1,(e.y-d.y)*1.1)<(e.y===d.y?.7:1.2))trung(G,e,e.y===d.y?d.st:d.st*.35,{qua:1})}continue}
+  for(const d of G.dan){if(d.l==='da'){d.t+=dt;d.x=d.x0+(d.x1-d.x0)*Math.min(1,d.t/d.bay);if(d.t>=d.bay){d.xong=1;G.su.push({l:'roi',x:d.x1,y:d.y});for(const e of G.giac)if(Math.abs(e.y-d.y)<=1&&Math.hypot(e.x-d.x1,(e.y-d.y)*1.1)<(e.y===d.y?.7:1.2))trung(G,e,e.y===d.y?d.st:d.st*.35,{qua:1,xa:1})}continue}
     if(d.l==='giac'){d.x-=5*dt;const q=G.quan.find(q=>q.hp>0&&q.y===d.y&&q.k!=='chong'&&!q.chay&&!trongTre(G,q)&&Math.abs(q.x+.15-d.x)<.15);if(q){q.hp-=d.st;q.dau=.12;d.xong=1;G.su.push({l:'trung',x:d.x,y:d.y})}else if(d.x<-.8)d.xong=1;continue}
     const x=d.x;d.x+=6.2*dt;if(d.l==='ten'&&!d.lua&&G.quan.some(q=>q.k==='duoc'&&q.y===d.y&&q.x>x-.01&&q.x<=d.x))d.lua=1;
     const e=G.giac.filter(e=>song(e)&&e.y===d.y&&e.x>x-.3&&e.x-.22<=d.x).sort((a,b)=>a.x-b.x)[0];if(e){d.xong=1;trung(G,e,d.st*(d.lua?2:1),{lua:d.lua,cham:d.l==='luoi'});G.su.push({l:'trung',x:e.x-.15,y:e.y,lua:d.lua,sat:e.khien>0||e.che})}else if(d.x>COT+.6)d.xong=1}
@@ -1129,7 +1135,7 @@ function truoc(i){const t=i<0?VO_TAN:MAN[i],s=i<0?{ten:'Giặc kéo không dứt
 let chonKN=-1,moiK=null,daHoc=giu.get('dahoc',[]);
 let G,I,L,nen,chay=0,nhanh=1,dungLai=false,chonThe=-1,doQ=false,tro=null,hieu=[],keo=null,day=0,theCu=null,gio=0,baoH,rungM=0,cuoiCung=false,intro=null,cham=0,hoc=null,nga=[];
 function vao(i,bo){I=i;const t=i<0?VO_TAN:MAN[i];taiTran(t);luuKN();G=vanMoi(t,muc,bo,i===0?undefined:kn);chonKN=-1;moiK=i>1&&MAN[i-1].mo&&bo.includes(MAN[i-1].mo)&&!daHoc.includes(MAN[i-1].mo)?MAN[i-1].mo:null;veKN();th=i<0?0:THOI_LOI[t.id];mauG={p:daoGiac(t)};chonThe=-1;doQ=false;tro=null;hieu=[];keo=null;dungLai=false;theCu=null;day=i===0?11:i===1&&!sao[t.khoa]?1:0;cuoiCung=false;nga=[];loiNoi=[];hoaCham=0;cham=0;hoc=null;nhac.dat(t.tran+1);$('chieu').classList.remove('on');$('trong').hidden=!coTrong();moMan(t);man('choi');$('bao').classList.remove('on');$('lua').hidden=!!t.bang;do_();veThe();tien();tip();trongKeu();cancelAnimationFrame(chay);gio=performance.now();chay=requestAnimationFrame(vong);bao('<span><b>Giặc kéo tới!</b></span>',0,2000);dayQuanMoi(t,bo)}
-function do_(){{const n=matchMedia('(orientation:landscape) and (min-width:560px)').matches,cha=n?$('duoi'):$('choi');if($('tien').parentNode!==cha)n?cha.insertBefore($('tien'),$('kn')):cha.insertBefore($('tien'),$('nut'))}const c=$('ban'),r=c.getBoundingClientRect(),w=r.width,h=r.height,kieu=getComputedStyle($('san')),sl=parseFloat(kieu.paddingLeft)||0,sr=parseFloat(kieu.paddingRight)||0,d=Math.min(2,devicePixelRatio||1);if(!w)return;c.width=w*d;c.height=h*d;const ngang=w>h*1.15,ox=sl+(ngang?Math.max(80,w*.118):Math.max(50,w*.15)),cw=(w-sr-ox-(ngang?w*.035:4))/COT,ch=Math.min((h-Math.max(h*.13,ngang?h<330?32:38:60))/HANG-1,cw*1.95),oy=h-ch*HANG-5,s=Math.min(cw/55,ch/(ngang?ch<70?58:68:74));L={sl,w,h,cw,ch,ox,oy,s,d};nen=document.createElement('canvas');nen.width=c.width;nen.height=c.height;const x=nen.getContext('2d');x.scale(d,d);veNen(x,L,G.t,G.t.dem);hinhNho($('trong').querySelector('canvas'),()=>ha('mattrong',62,0,6),66);}
+function do_(){{const n=matchMedia('(orientation:landscape) and (min-width:560px)').matches,cha=n?$('duoi'):$('choi');if($('tien').parentNode!==cha)n?cha.insertBefore($('tien'),$('kn')):cha.insertBefore($('tien'),$('nut'))}const c=$('ban'),r=c.getBoundingClientRect(),w=r.width,h=r.height,kieu=getComputedStyle($('san')),sl=parseFloat(kieu.paddingLeft)||0,sr=parseFloat(kieu.paddingRight)||0,d=Math.min(2,devicePixelRatio||1);if(!w)return;c.width=w*d;c.height=h*d;const ngang=w>h*1.15,ox=sl+(ngang?Math.max(80,w*.118):Math.max(50,w*.15)),cw=(w-sr-ox-(ngang?w*.035:4))/COT,ch=Math.min((h-Math.max(h*.13,ngang?h<330?32:38:60))/HANG-1,cw*1.95),oy=h-ch*HANG-5,s=Math.min(cw/55,ch/(ngang?ch<70?58:68:74));L={sl,w,h,cw,ch,ox,oy,s,d};nen=document.createElement('canvas');nen.width=c.width;nen.height=c.height;const x=nen.getContext('2d');x.scale(d,d);veNen(x,L,G.t,G.t.dem);hinhNho($('trong').querySelector('canvas'),()=>ha('mattrong',62,0,6),66);if(G)ve(performance.now()/1000)}
 // mở trận: giặc đứng chờ ở cuối bãi cho thấy mặt, rồi lùi ra, trống lệnh nổi lên
 function moMan(t){const ks=t.loai.map(l=>l[0]).concat(t.tran?['tien']:[],t.tuong>0?['tuong']:[]),ds=[];let n=0;for(const k of [...ks,...ks.slice(0,Math.max(0,7-ks.length)),'bo','bo']){const hg=t.hang.filter(y=>!(t.nuoc.includes(y)&&(k==='ky'||k==='thang')));if(!hg.length)continue;const y=k==='tuong'?2:hg[(n*3+1)%hg.length];ds.push({k,che:k==='tien',y,x:3.7+((n*1.37)%3.1),d:n*2,khien:1,kmax:1,thang:1,hp:1,max:1,lech:0,ho:0,so:0});n++}intro={t:0,ds,b:0}}
 function buocMo(dt){const o=intro;o.t+=dt;if(o.t>1.7)for(const e of o.ds){e.lui=1;e.x+=dt*(3.4+e.d*.05);e.d+=dt*12}else for(const e of o.ds)e.d+=dt*1.4;if(o.b===0&&o.t>2){o.b=1;bao('<span><b>Vào vị trí…</b></span>',0,900);phat('trong',.9)||keu(140,.4,'sine',.4,60)}if(o.b===1&&o.t>2.9){o.b=2;bao('<span><b>Giữ lũy!</b></span>',1,1100);trongKeu();intro=null}}
@@ -1187,7 +1193,7 @@ const DIEN={
 const BAI={
  no:['Bắn thẳng dọc hàng của mình.','Cột 2 hoặc cột 3, phía sau ruộng.','Hàng nào có giặc cũng cần ít nhất một lính nỏ.'],
  ruong:['Cứ 13 giây cho 25 lúa. Bấm bó lúa để nhặt.','Cột 1, sát chân thành.','Trồng sớm trước khi giặc đông.'],
- nhu:['Chặn giặc. Chạm vào là lùi lại, giặc đuổi theo thì sập bẫy.','Cột 5, có lính đánh ở hàng trên và hàng dưới.','Dùng cho quân tiên phong giáp dày, tên bắn thẳng không thủng.'],
+ nhu:['Chặn giặc. Chạm vào là lùi lại, giặc đuổi theo thì sập bẫy.','Cột 5, có lính đánh ở hàng trên và hàng dưới.','Trúng kế thì vỡ giáp quân tiên phong và được thêm 25 lúa.'],
  luy:['Rất dày, đứng chặn cho lính phía sau bắn.','Cột 5 hoặc cột 6, trước mặt lính nỏ.','Lũy không biết đánh, phía sau phải có lính.'],
  chong:['Giặc đầu tiên giẫm vào là sập hố.','Cột 5 hoặc cột 6, trên đường giặc tới.','Đào mất 9 giây, nên đặt trước khi giặc tới gần.'],
  duoc:['Tên bay qua bắt lửa, đau gấp đôi.','Ngay trước mặt lính nỏ, cùng một hàng.','Ban đêm còn soi sáng bãi đánh.'],
