@@ -21,3 +21,10 @@
 
 - `game/bay-tran/`: "Bày trận sử Việt", game chiến thuật theo lượt, không dùng chung code với Mèo Min. Sửa trong `game/bay-tran/src/`, rồi chạy `python3 game/bay-tran/src/ghep.py`.
 - `sw.js` bỏ qua mọi thứ trong `game/`, để trang của game khác không đè lên bản Mèo Min lưu sẵn khi mất mạng.
+
+## Đưa lên web
+
+- Cloudflare chạy web theo `wrangler.jsonc`: mỗi lần `main` đổi, nó tự chạy `npx wrangler deploy`.
+- Chỉ những file `tools/dong-goi.sh` chép vào `.web/` mới lên web. Thêm game hoặc file mới mà người chơi cần thì thêm vào đó.
+- `cloudflare/may-chu.js` trả từng đoạn của file mp3, vì Safari trên iPhone cần vậy mới phát tiếng.
+- `chuyen-nha.js` mang tiến độ của bé từ link GitHub cũ sang link mới. Đổi file này thì cũng phải lên bản mới, vì máy của bé lưu sẵn nó.
