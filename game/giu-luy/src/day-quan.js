@@ -10,7 +10,7 @@ const DIEN={
  luoi:{dai:9,quan:[['luoi',1,2,.9]],giac:[['bo',5.5,2,0,3],['bo',5.5,3,0,3]]},
  da:{dai:9,quan:[['da',1,2,.9]],giac:[['khien',5.4,2,0,.8],['bo',5.5,1,0,.3],['bo',5.4,3,0,.3]]},
  giao:{dai:8,quan:[['giao',3,2,.9]],giac:[['ky',5.7,2,0,1]]},
- lien:{dai:9,quan:[['lien',1,2,.9]],giac:[['bo',5.5,2,0,1]]},
+ lien:{dai:9,quan:[['no',1,2,0],['lien',1,2,1.4]],giac:[['bo',5.5,2,0,1]]},
  rom:{dai:6.5,quan:[['rom',4,2,2]],giac:[['bo',5.1,1,0,1],['giap',5,2,0,1],['bo',5.3,3,0,1],['khien',5.4,2,0,1]]},
  trong:{dai:9,quan:[['trong',1,2,.9],['no',1,1,0],['no',1,3,0],['lien',2,2,0]],giac:[['bo',5.6,1,0,1],['giap',5.6,2,0,.5],['bo',5.6,3,0,1]]},
  phao:{dai:9,quan:[['phao',1,2,.9]],giac:[['khien',4,2,0,.35],['giap',4.8,2,0,.35],['bo',5.5,2,0,1]]},
@@ -25,8 +25,8 @@ const BAI={
  duoc:['Tên bay qua bắt lửa, đau gấp đôi.','Ngay trước mặt lính nỏ, cùng một hàng.','Ban đêm còn soi sáng bãi đánh.'],
  luoi:['Trúng lưới thì giặc đi chậm một nửa.','Cột 3, cùng hàng với lính nỏ.','Giặc chậm lại thì lính nỏ bắn được nhiều hơn.'],
  da:['Ném qua đầu khiên, trúng cả đám.','Cột 2, sau các lính khác.','Dành cho giặc mang khiên đi thành đám.'],
- giao:['Đâm mọi tên giặc ở sát trước mặt.','Cột 5, đứng trước lính nỏ.','Ngựa không nhảy qua được lính giáo.'],
- lien:['Mỗi lần bắn hai mũi.','Cột 2 hoặc cột 3, như lính nỏ.','Đặt sau chậu lửa thì cả hai mũi đều cháy.'],
+ giao:['Đâm mọi tên giặc ở sát trước mặt.','Cột 5, đứng trước lính nỏ.','Ngựa không nhảy qua được. Đặt đè lên quân nhử thì chỉ trả phần chênh.'],
+ lien:['Mỗi lần bắn hai mũi.','Cột 2 hoặc cột 3, như lính nỏ.','Đặt đè lên lính nỏ để nâng cấp, chỉ trả thêm 100 lúa.'],
  rom:['Nổ ngay, cháy sạch chín ô xung quanh.','Giữa đám giặc đông nhất.','Lâu mới dùng lại được, để dành lúc nguy.'],
  trong:['Quân ở tám ô xung quanh đánh nhanh hơn một nửa.','Cột 2 hoặc cột 3, giữa đám lính bắn.','Trống không biết đánh, phải có lính vây quanh.'],
  phao:['Bắn một phát xuyên cả hàng, khiên và giáp không đỡ được.','Cột 2, ở hàng giặc đông nhất.','Bắn chậm, cần lũy hoặc lính giáo chặn phía trước.'],
@@ -41,10 +41,10 @@ function dienMau(c,k){const D=DIEN[k],SU1={trung:.18,no:.75,phaoban:.35,roi:.4,s
  // mượn phần vẽ của trận thật: đổi tạm các biến chung rồi trả lại
  const muon=f=>{const a=[G,L,nen,chonThe,doQ,tro,chonKN,intro,hieu,nga,loiNoi,rungM,mauG,hoc,I,day];[G,L,nen,chonThe,doQ,tro,chonKN,intro,hieu,nga,loiNoi,rungM,mauG,hoc,I,day]=[Gd,Ld,nenD,-1,false,null,-1,null,hi,ng,lo,0,{p:'b'},null,k==='nhu'?5:0,0];try{f();hi=hieu;ng=nga}finally{[G,L,nen,chonThe,doQ,tro,chonKN,intro,hieu,nga,loiNoi,rungM,mauG,hoc,I,day]=a}};
  const buoc1=dt=>{gi+=dt;D.giac.forEach((z,i)=>{if(gi>=z[3]&&!xongG.has(i)){xongG.add(i);sinh(Gd,z[0],z[2],z[1]);const e=Gd.giac[Gd.giac.length-1];e.hp=e.max=e.max*z[4];if(e.khien)e.khien=e.kmax=e.khien*z[4];e.v=GIAC[z[0]].v*1.15}});
-  D.quan.forEach((z,i)=>{if(gi>=z[3]&&!xongQ.has(i)){xongQ.add(i);const q=QUAN[z[0]];Gd.quan.push({id:++Gd.id,k:z[0],x0:z[1],x:z[1],y:z[2],hp:q.mau,max:q.mau,cho:z[0]==='ruong'?D.chin:z[0]==='chong'?D.dao:z[0]==='rom'?q.cho:.4,giat:0,dau:0,t:z[3]?0:1});if(z[3])Gd.su.push({l:'roi',x:z[1],y:z[2]})}});
+  D.quan.forEach((z,i)=>{if(gi>=z[3]&&!xongQ.has(i)){xongQ.add(i);const q=QUAN[z[0]],cuQ=taiO(Gd,z[1],z[2]);if(cuQ){Gd.quan=Gd.quan.filter(u=>u!==cuQ);hi.push({l:'len',x:z[1],y:z[2],n:100,t:0,d:1})}Gd.quan.push({id:++Gd.id,k:z[0],x0:z[1],x:z[1],y:z[2],hp:q.mau,max:q.mau,cho:z[0]==='ruong'?D.chin:z[0]==='chong'?D.dao:z[0]==='rom'?q.cho:.4,giat:0,dau:0,t:z[3]?0:1});if(z[3])Gd.su.push({l:'roi',x:z[1],y:z[2]})}});
   (D.cham||[]).forEach((z,i)=>{if(gi>=z[0]&&!xongC.has(i)){xongC.add(i);if(z[3]==='rut')rut(Gd,z[1],z[2]);else for(const b of Gd.bo)nhatLua(Gd,b)}});
   buoc(Gd,dt);Gd.giac=Gd.giac.filter(e=>e.x>-.3);
-  for(const e of Gd.su){if(e.l==='lua')hi.push({...e,t:0,d:.9,o:[Ld.ox+.5*Ld.cw,Ld.oy+2.5*Ld.ch],n:e.b.n,x:0,y:0});else if(SU1[e.l])hi.push({...e,t:0,d:SU1[e.l]});if(e.l==='chet')ng.push({t:0,d:1.5,x:e.x,y:e.y,lua:e.lua})}Gd.su.length=0};
+  for(const e of Gd.su){if(e.l==='lua')hi.push({...e,t:0,d:.9,o:[Ld.ox+.5*Ld.cw,Ld.oy+2.5*Ld.ch],n:e.b.n,x:0,y:0});else if(SU1[e.l])hi.push({...e,t:0,d:SU1[e.l]});if(e.l==='chet')ng.push({k:e.k,t:0,d:1.5,x:e.x,y:e.y,lua:e.lua})}Gd.su.length=0};
  // bàn tay chỉ chỗ bấm
  const tay=(x,y,p)=>{const a=Ld.ox+(x+.5)*Ld.cw,b=Ld.oy+(y+.55)*Ld.ch,n=Math.abs(p);g.globalAlpha=Math.min(1,(1-n)*3);g.strokeStyle='#c8402b';g.lineWidth=4;if(p>-.25){g.beginPath();g.ellipse(a,b,(10+(p+.25)*22)*Ld.s,(6+(p+.25)*13)*Ld.s,0,0,TAU);g.stroke()}dat(a,b+Math.max(0,-p)*22*Ld.s,Ld.s*1.25,()=>{g.beginPath();g.moveTo(-4,2);g.quadraticCurveTo(0,-5,4,2);g.lineTo(4,15);g.quadraticCurveTo(17,15,17,24);g.lineTo(14,39);g.lineTo(-6,39);g.lineTo(-15,24);g.quadraticCurveTo(-13,18,-4,24);g.closePath();g.fillStyle='#fff8e6';g.fill();g.lineWidth=2.6;g.strokeStyle=MUC_VE;g.stroke()});g.globalAlpha=1};
  const khung=n=>{if(!c.isConnected||!$('phu').classList.contains('on'))return;const dt=Math.min(.05,(n-cu)/1000);cu=n;co();if(Ld){if(gi>D.dai)lai();muon(()=>{buoc1(dt);ve(n/1000,c);for(const z of[...D.quan.filter(z=>z[3]).map(z=>[z[3],z[1],z[2]]),...(D.cham||[])]){const p=(gi-z[0])/.8;if(Math.abs(p)<1)tay(z[1],z[2],p)}})}requestAnimationFrame(khung)};requestAnimationFrame(khung);c._tua=t=>{lai();co();muon(()=>{for(let i=0;i<t*60;i++)buoc1(1/60)})}}

@@ -8,8 +8,8 @@ await p.goto('file://'+__dirname+'/../thu.html');await p.waitForTimeout(600);con
 await p.evaluate(`(${dongHo})()`);
 await E(`${hoc.replace('const hoc','window.hocK').replace(/L\./g,'')};window.LL=()=>{const cham=(el,x,y)=>{const o={clientX:x,clientY:y,bubbles:true,pointerId:1,pointerType:'touch',isPrimary:true};el.dispatchEvent(new PointerEvent('pointerdown',o));el.dispatchEvent(new PointerEvent('pointerup',o));window.__n++},
  o=(x,y)=>{const r=$('ban').getBoundingClientRect();cham($('ban'),r.left+L.ox+(x+.5)*L.cw,r.top+L.oy+(y+.5)*L.ch)},nut=(el)=>{const r=el.getBoundingClientRect();cham(el,r.left+r.width/2,r.top+r.height/2)};
- return{QUAN,GIAC,duocDat,taiO,xetRut,banPhuc,
- datQuan:(G,j,x,y)=>{const t=G.the[j];if(!G.t.bang&&(t.cho>0||G.lua<QUAN[t.k].gia)||!duocDat(G,t.k,x,y))return null;if(chonThe>=0)nut($('thap').querySelectorAll('.qu')[chonThe]);nut($('thap').querySelectorAll('.qu')[j]);const n=G.quan.length;o(x,y);if(G.quan.length===n)window.__truot++;return 1},
+ return{QUAN,GIAC,duocDat,lenDuoc,taiO,xetRut,banPhuc,
+ datQuan:(G,j,x,y)=>{const t=G.the[j];if(!G.t.bang&&(t.cho>0||G.lua<QUAN[t.k].gia)||!duocDat(G,t.k,x,y)&&!lenDuoc(G,t.k,x,y))return null;if(chonThe>=0)nut($('thap').querySelectorAll('.qu')[chonThe]);nut($('thap').querySelectorAll('.qu')[j]);const n=G.id;o(x,y);if(G.id===n)window.__truot++;return 1},
  nhatLua:(G,b)=>{const r=$('ban').getBoundingClientRect(),[a,d]=boO(b);if(!b.lay)cham($('ban'),r.left+a,r.top+d-12*L.s)},
  rut:(G,x,y)=>o(x,y),danhTrong:()=>{if(G.khi>=100&&!G.lenh)$('trong').click()},
  dungKN:(G,z,x,y)=>{nut($('kn').children[z]);if(chonKN>=0)o(x,y)}}};
@@ -20,7 +20,7 @@ for(let i=+A;i<=+B;i++){await E(`for(let j=0;j<${i};j++)sao[MAN[j].khoa]=sao[MAN
   for(let v=0;v<1400;v++){const z=await E(`(()=>{const veG=ve;let het=0;for(let k=0;k<4&&!G.het;k++){__toi(${lan<3?1400:900});if(!intro&&!G.het)nghi('${lan<3?'cham':'tot'}')}return{het:G.het,gio:G.gio,giac:G.giac.length,lua:G.lua,co:G.the.some(c=>!c.cho&&G.lua>=QUAN[c.k].gia),quan:G.quan.length,dot:G.dot}})()`);
    if(z.het)break;if(!z.giac&&!z.co&&z.quan)s.ranh+=5.6,s.ranhMax=Math.max(s.ranhMax,s.ranh);else s.ranh=0;if(z.giac&&s.cho1==null)s.cho1=Math.round(z.gio);s.dong=Math.max(s.dong,z.giac);if(z.lua>500)s.du++;
    if(DIR&&!anh&&lan===1&&z.giac>=4&&z.dot>=3){anh=1;await p.screenshot({path:`${DIR}/m${String(i+1).padStart(2,'0')}.png`})}}
-  const k=await E(`(()=>{const r={het:G.het,dot:G.dot+'/'+G.t.dot,sao:G.het==='thang'?saoDat(G):0,gio:Math.round(G.gio),ke:G.trungKe,cham:__n,truot:__truot,the:G.the.map(c=>c.k).join(' ')};__toi(1500);return{...r,h:$('the').querySelector('h2')?.textContent}})()`);
+  const k=await E(`(()=>{const r={het:G.het,dot:G.dot+'/'+G.t.dot,sao:G.het==='thang'?saoDat(G):0,gio:Math.round(G.gio),ke:G.trungKe,cham:__n,truot:__truot,the:G.the.map(c=>c.k).join(' ')};__toi(2400);return{...r,h:$('the').querySelector('h2')?.textContent}})()`);
   console.log(`màn ${i+1} lần ${lan}${r?' ['+r+']':''} ${k.het||'treo'} ${k.dot} sao ${k.sao} ${k.gio}s nhử ${k.ke} chạm ${k.cham} trượt ${k.truot} giặc đông nhất ${s.dong} gặp giặc lúc ${s.cho1}s rảnh dài nhất ${Math.round(s.ranhMax)}s dư lúa ${Math.round(s.du*5.6)}s | ${k.the}`);
   if(k.het==='thang')break;await E("$('the').querySelector('[data-v=lai]')?.click()||truoc(I)")}}
 console.log('lỗi',loi);await b.close()})()
