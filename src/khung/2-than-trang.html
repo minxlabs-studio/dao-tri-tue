@@ -1,0 +1,134 @@
+</style>
+</head>
+<body>
+
+<section id="splash" class="on"><div class="simg"></div>
+  <div class="ttl"><h1>Mèo Min<br>phiêu lưu ký</h1><span class="sub">Cùng Min đi tìm ngôi sao</span></div>
+  <svg class="scat" id="splashCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
+  <button class="big" id="playBtn">▶ Chơi nào!</button>
+  <small id="verTag" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:700 12px sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none">bản 104</small>
+</section>
+
+<section id="pick"><div class="pkh"><img src="assets/min0.webp" alt="" draggable="false"><h2>Bé chọn một bạn đi cùng Min nhé!</h2></div>
+  <div id="pkg"></div><button class="big" id="pkGo" aria-label="Chơi"></button></section>
+
+<section id="home"><div class="wrap">
+  <div class="top"><img id="muop" alt="Mèo Min"><h1>Mèo Min phiêu lưu ký</h1>
+    <div class="inav"><button class="chip nav" id="islPrev" aria-label="Đảo trước">◀</button><div class="ipill"><b id="islName2"></b><small id="rankMini"></small></div><button class="chip nav" id="islNext" aria-label="Đảo sau">▶</button></div>
+    <button class="chip" id="parBtn" aria-label="Dành cho bố mẹ (giữ để mở)"><span class="pring"></span>⚙️</button></div>
+  <div class="hg"><div class="s1"><div class="rank" id="rank"></div>
+  <div class="isl" id="isl"></div></div>
+  <div class="map" id="map"><div id="mapBlur"></div><div id="mapImg"></div><div class="islName" id="islName"></div><div id="deco"></div><div class="islLock" id="islLock" style="display:none"></div>
+    <svg class="land" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+      <path id="land0" d="M30 380 Q-10 250 40 160 Q60 40 150 20 Q270 10 280 140 Q300 280 250 370 Q150 410 30 380Z" fill="#ffe29a"/>
+      <path id="land1" d="M45 360 Q10 250 55 165 Q75 55 150 38 Q255 30 262 145 Q280 270 238 352 Q150 388 45 360Z" fill="#9be07a"/>
+      <path d="M72 322 C160 300 210 250 216 224 S90 170 90 104" stroke="#fff3c4" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="1 22" />
+      <g fill="#2bb673"><circle cx="35" cy="120" r="14"/><circle cx="265" cy="230" r="12"/><circle cx="240" cy="320" r="10"/></g>
+      <path d="M0 395 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+    </svg>
+    <div class="cloud" style="top:6%;width:22%;height:5%;animation-duration:38s;animation-delay:-8s"></div>
+    <div class="cloud" style="top:30%;width:16%;height:4%;animation-duration:52s;animation-delay:-30s"></div>
+    <svg class="sun" viewBox="0 0 100 100"><g class="rays" stroke="#ffd166" stroke-width="7" stroke-linecap="round"><path d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M17 83l10-10M73 27l10-10"/></g><circle cx="50" cy="50" r="24" fill="#ffd166"/><circle cx="42" cy="46" r="3" fill="#a86b00"/><circle cx="58" cy="46" r="3" fill="#a86b00"/><path d="M42 57q8 7 16 0" stroke="#a86b00" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <svg class="wave" viewBox="0 0 800 20" preserveAspectRatio="none"><path d="M0 10 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V20 H0Z" fill="#fff" opacity=".55"/></svg>
+    <div id="stops"></div>
+    <div id="mapCat"></div><button id="friend" aria-label="Hỏi bạn"></button>
+  </div>
+  <nav class="tabs"><button class="tab heroBtn" data-go="hero" aria-label="Truyện của Min"><span>📖</span><b>Truyện</b></button><button class="tab on" aria-label="Chơi tự do"><span>🎮</span><b>Chơi tự do</b></button><button class="tab roomBtn" data-go="room" aria-label="Phòng của Min"><span>🎀</span><b>Phòng Min</b></button><button class="tab" data-go="dict" aria-label="Học từ"><span>📖</span><b>Học từ</b></button><button class="tab" data-go="book" aria-label="Sổ hình dán"><span>📒<i id="stickerCount">0</i></span><b>Sổ hình</b></button></nav>
+  <div class="s2">
+  <button class="dictBtn" data-go="dict"><span>📖</span><span><b>Học từ cùng Min</b><small>Chạm vào hình, nghe tiếng Việt và tiếng Anh</small></span></button>
+  <div class="hello"><p id="helloTxt">Chào bé! Mình là mèo Min. Mình cùng đi qua bốn hòn đảo, tìm ngôi sao cho các bạn nhé!</p></div></div></div>
+  <details><summary>Dành cho bố mẹ</summary>
+    <div class="vrow"><button class="vb" id="sndBtn">🔊</button><button class="vb" id="musBtn">🎵</button><button class="vb" id="fsBtn">⛶ Toàn màn hình</button><button class="vb" id="introBtn">📖 Xem lại truyện mở đầu</button></div>
+    <p>Game cho bé khoảng 3 đến 5 tuổi, không cần biết đọc. Mèo Min nói bằng giọng tiếng Việt, bé chỉ cần chạm. Không đếm giờ, không trừ điểm, chạm sai thì được thử lại. Khi bé mới chơi hoặc đứng yên một lúc, bàn tay vàng sẽ hiện ra chỉ chỗ cần chạm. Mỗi lần bé làm đúng, Min nói thêm từ tiếng Anh (số đếm, màu, hình, quả, con vật) và hiện chữ tiếng Anh màu đỏ trên màn hình. Mỗi khu có 5 cấp, khó dần theo từng mốc; qua cấp này mới mở cấp sau, và mỗi lần qua cấp bé nhận một hình dán. Tổng số cấp bé vượt qua sẽ đổi danh hiệu: Hạt mầm, Chồi non, Cây con, Bông hoa, Ngôi sao nhỏ, Nhà thám hiểm, Vua của đảo.</p>
+    <p>Hành trình của Min có 4 hòn đảo: Vườn Cây, Biển Xanh, Rừng Xanh và Bầu Trời. Mỗi đảo có 2 đến 3 khu chơi; bé qua đủ số cấp trên một đảo (2 cấp cho mỗi khu) thì tìm được ngôi sao của bạn ở đảo đó và mở đảo tiếp theo. Mỗi cấp bé qua được tính là một ngôi sao, dùng để mở mũ, kính, khăn trong Phòng của Min (không bị trừ khi dùng). Khu mới: Lật thẻ (tìm cặp hình, nghe tiếng Anh), Bóng bay (bắn bóng theo màu, theo số, nghe màu tiếng Anh), Nhà của thú (con vật sống ở biển, rừng, nông trại hay trên trời), Xếp màu (bỏ đồ vào giỏ cùng màu).</p>
+    <p>Các khu cũ: Vườn cây (đếm nhiều loại quả, hoa, bóng bay), Tiếng Anh (nghe từ rồi chạm hình, trò nối hình với từ tiếng Anh), Bờ ao (cho Min ăn cá đúng màu, bánh đúng hình), Rừng trốn tìm (tên con vật), Xưởng xếp hình (ghép hình khối thành nhà, ô tô, tên lửa), Đồi âm nhạc (đàn con vật và trò nghe rồi đánh lại), Xưởng tô màu (tô tự do, học tên màu).</p>
+    <div class="vset" id="installBox">
+      <b>Cài game lên điện thoại</b>
+      <div class="vrow"><button class="vb" id="installBtn" style="display:none">Cài lên màn hình chính</button></div>
+      <p>iPhone, iPad: mở bằng Safari, bấm nút Chia sẻ rồi chọn "Thêm vào MH chính". Android: bấm nút ở trên, hoặc menu ⋮ của Chrome rồi chọn "Cài đặt ứng dụng". Sau khi cài, bé mở game bằng biểu tượng mèo Min và chơi được cả khi không có mạng.</p>
+    </div>
+    <div class="vset">
+      <b>Giọng của Min</b>
+      <label>Giọng tiếng Việt <select id="viSel"></select></label>
+      <label>Giọng tiếng Anh <select id="enSel"></select></label>
+      <div class="vrow"><button class="vb" id="cuteBtn"></button><button class="vb" id="slowBtn"></button><button class="vb" id="testBtn">Nghe thử</button></div>
+      <p>Game tự chọn giọng nghe tự nhiên nhất có trên máy. Muốn giọng hay hơn: trên iPhone, iPad vào Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, tải giọng Tiếng Việt và giọng tiếng Anh loại "Nâng cao" hoặc "Cao cấp", rồi mở lại game. Trên máy tính, trình duyệt Edge có sẵn giọng tiếng Việt tự nhiên (HoaiMy, NamMinh); Chrome có giọng Google.</p>
+    </div>
+    <div class="warn" id="voiceWarn">Máy này chưa có giọng đọc tiếng Việt, bố mẹ đọc giúp bé câu Min nói trên màn hình nhé. Trên iPhone hoặc iPad: Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, chọn Tiếng Việt để tải giọng.</div>
+  </details>
+</div></section>
+
+<section id="hero"><div class="abar"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h2>📖 Truyện của Min</h2></div>
+ <div class="hbody"><div class="hleft"><img class="hmin" id="hMin" alt="" draggable="false"><div class="hmin0" id="hMin0">🦸</div><button id="hCg" aria-label="Đổi bạn đi cùng"><img alt="" draggable="false"><i>↻</i></button></div><div class="hgrid" id="hgrid"></div></div></section>
+<div id="mc" aria-hidden="true"><img src="assets/min0.webp" data-p="0" alt="" draggable="false"></div>
+<div class="hq" id="hq"><p class="hqt" id="hqt"></p><div class="hqr" id="hqr"></div><div class="hqo" id="hqo"></div></div>
+<div class="hst" id="hst"><div class="hbgw"><img class="hbg" id="hstBg" alt=""></div><img class="hcl" id="hstCl" alt=""><img class="hhero" id="hstHero" alt=""><p class="hsub" id="hstT"></p><div class="hdots" id="hstDots"></div><img id="hstCg" alt="" draggable="false"><button class="hgo" id="hstGo" aria-label="Đi thôi">▶</button></div>
+<section id="levels">
+  <div class="abar">
+    <button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button>
+    <h2 id="lvTitle"></h2>
+  </div>
+  <div class="wrap">
+    <div class="talk"><svg id="lvCat" viewBox="0 0 200 205" aria-hidden="true"></svg><div class="bub"><p id="lvSay"></p></div></div>
+    <div class="lpath" id="lpath"></div>
+    <div class="trophy" id="trophy"></div>
+  </div>
+</section>
+
+<section id="dict">
+  <div class="abar">
+    <button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button>
+    <h2>Học từ cùng Min</h2>
+  </div>
+  <div class="wrap">
+    <div class="cats" id="cats"></div>
+    <div class="words" id="words"></div>
+  </div>
+  <div class="zoom" id="zoom"><div class="zc"><span class="ze" id="zE"></span><b id="zVi"></b><span class="zen" id="zEn"></span><div class="row"><button class="big" id="zAgain">Nghe lại</button><button class="big alt" id="zClose">Xong</button></div></div></div>
+</section>
+
+<section id="act">
+  <div class="cloud" style="--t:16vh;width:26vw;height:5vh;animation-duration:44s;animation-delay:-12s"></div>
+  <div class="cloud" style="--t:40vh;width:18vw;height:4vh;animation-duration:60s;animation-delay:-35s"></div>
+  <svg class="hills" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 60 Q80 20 170 55 T400 45 V100 H0Z" fill="#9be07a" opacity=".55"/><path d="M0 80 Q120 50 230 78 T400 70 V100 H0Z" fill="#6fcf5a" opacity=".6"/></svg>
+  <div class="abar">
+    <button class="round" id="backLv" aria-label="Về chọn cấp"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 id="actTitle"></h2>
+  </div>
+  <div class="wrap" style="flex:1;display:flex;flex-direction:column">
+    <div class="talk">
+      <svg id="actCat" viewBox="0 0 200 205" aria-hidden="true"></svg><img class="accg" alt="" draggable="false">
+      <div class="bub"><div><p id="say"></p><span class="en" id="enChip"></span></div><button class="spk" id="sayBtn" aria-label="Nghe lại"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z M15.5 8.5a5 5 0 0 1 0 7 M18 6a8.5 8.5 0 0 1 0 12" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<section id="reward"><div class="reward"><div>
+  <svg viewBox="0 0 200 205" id="rewCat" style="width:130px;margin:0 auto" aria-hidden="true"></svg>
+  <h2 id="rewTitle">Bé giỏi quá!</h2><div class="rstars" id="rewStars"></div>
+  <div id="lvUp"></div>
+  <p style="font-size:20px;margin:8px 0 0">Min tặng bé một món quà bất ngờ!</p>
+  <button class="gift" id="giftBox" aria-label="Hộp quà bất ngờ">🎁</button><span class="sticker" id="newSticker" style="display:none"></span>
+  <div id="newRank"></div>
+  <div class="row"><button class="big" id="nextLvBtn">Cấp tiếp theo</button><button class="big alt" id="againBtn">Chơi lại</button><button class="big alt" data-go="home">Bản đồ</button></div>
+</div></div></section>
+
+<section id="room"><div class="wrap">
+  <div class="top"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h1 style="color:#10233d">Phòng của Min</h1></div>
+  <svg class="roomCat" id="roomCat" viewBox="0 0 200 205" aria-hidden="true"></svg>
+  <div class="stars">Bé có ⭐ <span id="roomStars">0</span> ngôi sao</div>
+  <div class="closet" id="closet"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="top"><button class="round" data-go="home" aria-label="Về bản đồ"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></button><h1>Sổ hình dán của bé</h1></div>
+  <div class="page" id="page"></div>
+</div></section>
+
+<div class="story" id="story"><div class="sc"><div class="sm" id="stM"></div><div class="se" id="stE"></div><p id="stT"></p><button class="big" id="stB">Đi thôi!</button></div></div>
+<div class="confetti" id="confetti"></div>
+<div class="ring" id="ring"></div><div id="hand" aria-hidden="true">👆</div>
+
+<script>
+{
